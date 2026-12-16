@@ -23,20 +23,22 @@
 <!--PWA-HEAD-END-->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c0f15">
+<meta name="theme-color" content="#0F172A">
 <meta name="description" content="원신 7.3 · 붕괴: 스타레일 · 명조 · 젠레스 존 제로 3.4 육성 재료 총합, 스태미나 파밍 일수, 오늘 요일 비경, 유효 리딤코드를 모바일에서 한눈에 계산하는 비공식 팬 도구. 어떤 게임이든 직접 추가해 재료·스태미나로 일수를 계산할 수 있어요.">
 <title>게임 마스터</title>
 <style>
 
 :root{
-  --bg:#f2eee4; --bg2:#e8e2d4; --card:#fffdf8; --card2:#f6f1e6; --ink:#181c24; --muted:#5c6676;
-  --line:rgba(24,28,36,.12); --line2:rgba(24,28,36,.07);
-  --gi:#9a6410; --gi-soft:#f2deb4; --gi-glow:rgba(214,158,54,.20); --gi-ink:#fffaf0;
-  --zzz:#486600; --zzz-soft:#dfeeae; --zzz-glow:rgba(140,190,20,.18); --zzz-ink:#fbffe8;
+  /* 2026-12-16 다크 RPG HUD — 딥 슬레이트(#0F172A) · 카드(#1E293B) · 골드(#F59E0B)/아케이드(#38BDF8) */
+  --bg:#0F172A; --bg2:#111C33; --card:#1E293B; --card2:#243147; --ink:#F8FAFC; --muted:#A3B3C9;
+  --panel:#1E293B; --panel2:#243147; --ink2:#CBD5E1; --ok:#34D399;
+  --line:rgba(248,250,252,.15); --line2:rgba(248,250,252,.09);
+  --gi:#F59E0B; --gi-soft:#3A2C0B; --gi-glow:rgba(245,158,11,.24); --gi-ink:#1A1205;
+  --zzz:#38BDF8; --zzz-soft:#0C2B3F; --zzz-glow:rgba(56,189,248,.22); --zzz-ink:#06202E;
   --accent:var(--gi); --accent-soft:var(--gi-soft); --accent-glow:var(--gi-glow); --accent-ink:var(--gi-ink);
-  --good:#1a7048; --good-soft:#d9efe1; --bad:#b03a2c; --bad-soft:#f8ddd7; --warn:#8a5f00; --warn-soft:#f6e8c4;
-  --dot:rgba(24,28,36,.07);
-  --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 10px 24px -14px rgba(30,24,8,.28);
+  --good:#34D399; --good-soft:#0E3A2B; --bad:#FCA5A5; --bad-soft:#3B1A15; --warn:#FBBF24; --warn-soft:#3A2C10;
+  --dot:rgba(248,250,252,.06);
+  --shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 18px 34px -22px rgba(0,0,0,.85);
   --r:20px; --r2:14px; --pad:16px;
   --sans:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   --disp:"Black Han Sans","Do Hyeon",var(--sans);
@@ -45,14 +47,13 @@
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0b0e14; --bg2:#0f131c; --card:#141a25; --card2:#1b2331; --ink:#eef2f8; --muted:#93a0b4;
-    --line:rgba(238,242,248,.11); --line2:rgba(238,242,248,.06);
-    --gi:#f1c35d; --gi-soft:#3a2f16; --gi-glow:rgba(241,195,93,.22); --gi-ink:#1a1405;
-    --zzz:#c3f23c; --zzz-soft:#243209; --zzz-glow:rgba(195,242,60,.20); --zzz-ink:#121803;
-    --accent:var(--gi); --accent-soft:var(--gi-soft); --accent-glow:var(--gi-glow); --accent-ink:var(--gi-ink);
-    --good:#5fe0a0; --good-soft:#123524; --bad:#ff8f80; --bad-soft:#3b1a15; --warn:#ffd166; --warn-soft:#3a2c10;
-    --dot:rgba(238,242,248,.06);
-    --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 18px 34px -22px rgba(0,0,0,.8);
+    --bg:#0F172A; --bg2:#111C33; --card:#1E293B; --card2:#243147; --ink:#F8FAFC; --muted:#A3B3C9;
+    --line:rgba(248,250,252,.15); --line2:rgba(248,250,252,.09);
+    --gi:#F59E0B; --gi-soft:#3A2C0B; --gi-glow:rgba(245,158,11,.24); --gi-ink:#1A1205;
+    --zzz:#38BDF8; --zzz-soft:#0C2B3F; --zzz-glow:rgba(56,189,248,.22); --zzz-ink:#06202E;
+    --good:#34D399; --good-soft:#0E3A2B; --bad:#FCA5A5; --bad-soft:#3B1A15; --warn:#FBBF24; --warn-soft:#3A2C10;
+    --dot:rgba(248,250,252,.06);
+    --shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 18px 34px -22px rgba(0,0,0,.85);
   }
 }
 html[data-game="zzz"]{ --accent:var(--zzz); --accent-soft:var(--zzz-soft); --accent-glow:var(--zzz-glow); --accent-ink:var(--zzz-ink); }
@@ -351,13 +352,13 @@ details.fold .fd{padding:0 0 12px;font-size:12.5px;color:var(--muted)}
 @media (max-width:640px){ select,.tal select{font-size:16px} .own input{font-size:16px} .promptbox textarea{font-size:16px} .langbar button{font-size:12px} }
 
 /* ── 게임 칩 바 (여러 게임 · 즐겨찾기) ─────────────── */
-html[data-game="hsr"]{ --accent:#7b5bd6; --accent-soft:#e7e0fb; --accent-glow:rgba(123,91,214,.22); --accent-ink:#fbf9ff; }
-html[data-game="wuwa"]{ --accent:#0f7f86; --accent-soft:#d4eef0; --accent-glow:rgba(15,127,134,.20); --accent-ink:#f2ffff; }
-html[data-game="custom"]{ --accent:#a5502f; --accent-soft:#f7e2d8; --accent-glow:rgba(165,80,47,.20); --accent-ink:#fff7f3; }
+html[data-game="hsr"]{ --accent:#A78BFA; --accent-soft:#2A2440; --accent-glow:rgba(167,139,250,.22); --accent-ink:#140F24; }
+html[data-game="wuwa"]{ --accent:#2DD4BF; --accent-soft:#0F2C2F; --accent-glow:rgba(45,212,191,.20); --accent-ink:#04201F; }
+html[data-game="custom"]{ --accent:#FB923C; --accent-soft:#33211A; --accent-glow:rgba(251,146,60,.20); --accent-ink:#210F07; }
 @media (prefers-color-scheme: dark){
-  html[data-game="hsr"]{ --accent:#b39bff; --accent-soft:#2a2440; --accent-glow:rgba(179,155,255,.22); --accent-ink:#140f24; }
-  html[data-game="wuwa"]{ --accent:#5fd7dd; --accent-soft:#0f2c2f; --accent-glow:rgba(95,215,221,.20); --accent-ink:#04201f; }
-  html[data-game="custom"]{ --accent:#f0a184; --accent-soft:#33211a; --accent-glow:rgba(240,161,132,.20); --accent-ink:#210f07; }
+  html[data-game="hsr"]{ --accent:#A78BFA; --accent-soft:#2A2440; --accent-glow:rgba(167,139,250,.22); --accent-ink:#140F24; }
+  html[data-game="wuwa"]{ --accent:#2DD4BF; --accent-soft:#0F2C2F; --accent-glow:rgba(45,212,191,.20); --accent-ink:#04201F; }
+  html[data-game="custom"]{ --accent:#FB923C; --accent-soft:#33211A; --accent-glow:rgba(251,146,60,.20); --accent-ink:#210F07; }
 }
 .gbar-wrap{display:flex;align-items:center;gap:6px;margin-bottom:10px}
 .gbar{flex:1 1 auto;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -590,14 +591,14 @@ details.fold summary{min-height:44px;display:flex;align-items:center}
 .btn-example{display:block;width:100%;min-height:48px;margin:0 0 8px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--accent,#b8862c);background:var(--panel);color:var(--ink);font-size:13.5px;font-weight:800;text-align:left;line-height:1.45;cursor:pointer}
 .rline{margin:0 0 8px;padding:10px 12px;border-radius:14px;border:1px solid var(--line2);background:var(--panel)}
 .btn-line{display:block;width:100%;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line2);background:var(--panel2);color:var(--ink);font-size:13.5px;font-weight:800;cursor:pointer}
-.btn-line.done{border-color:var(--ok,#2e7d32)}
+.btn-line.done{border-color:var(--good)}
 .rl-txt{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);word-break:break-word;user-select:text;-webkit-user-select:text}
 .cc-dday{display:inline-flex;align-items:center;min-height:24px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);font-size:11px;font-weight:800;color:var(--ink2)}
-.cc-dday.soon{border-color:#c9342b;color:#c9342b}
-.cc-dday.today{border-color:#c9342b;background:#c9342b;color:#fff}
+.cc-dday.soon{border-color:#FCA5A5;color:#FCA5A5}
+.cc-dday.today{border-color:#F87171;background:#B91C1C;color:#fff}
 .cc-dday.past{opacity:.6;text-decoration:line-through}
 .cc-dday.na{color:var(--muted)}
-.cc-fill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid #2e7d32;background:var(--panel2);color:var(--ink);font-size:13px;font-weight:800;text-decoration:none}
+.cc-fill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--good);background:var(--panel2);color:var(--ink);font-size:13px;font-weight:800;text-decoration:none}
 .cc-act{flex-wrap:wrap}
 .rd-wuwa{line-height:1.6}
 .ics-box{display:flex;flex-direction:column;gap:6px;margin:14px 0 0;padding:12px;border-radius:14px;border:1px solid var(--line2);background:var(--panel)}
@@ -608,6 +609,37 @@ details.fold summary{min-height:44px;display:flex;align-items:center}
 .ut-tx{flex:1;min-width:0}
 .ut-btn{flex:0 0 auto;min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;background:#fff;color:#1c1a2e;font-size:13px;font-weight:900;cursor:pointer}
 /* UX-2026-12-16 */
+
+
+/* ---------- 2026-12-16 다크 HUD · 오늘 할 일 버튼 · 줄바꿈 정리 ---------- */
+.today-h > div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-width:0;flex:1 1 auto}
+.today-h .tk{margin-right:0;white-space:nowrap}
+.today-h .td{line-height:1.12}
+button.today-line{display:block;width:100%;min-height:44px;text-align:left;font-family:inherit;cursor:pointer;color:var(--ink2);transition:transform .08s ease,border-color .12s ease}
+button.today-line::after{content:' →';color:var(--accent);font-weight:800}
+button.today-line:active{transform:scale(.99)}
+.resume-box{border-color:var(--line);background:var(--panel2)}
+.rb-k{color:var(--accent)}
+.rb-btn{border-color:var(--accent);background:var(--panel);color:var(--ink)}
+.rb-btn:active{transform:scale(.985)}
+.card,.today,.block,.gbar,.gamebar{backdrop-filter:none}
+.gamebar button[aria-selected="true"],.gchip[aria-selected="true"],.langbar button[aria-pressed="true"]{color:var(--accent-ink)}
+/* 몰입형 HUD 포인트 라인 */
+.today{border-color:var(--line);box-shadow:0 0 0 1px rgba(248,250,252,.03) inset,0 18px 34px -24px rgba(0,0,0,.9)}
+.badge.ok{background:rgba(52,211,153,.14);color:var(--good);border-color:rgba(52,211,153,.4)}
+.badge.off{background:rgba(252,165,165,.12);color:var(--bad);border-color:rgba(252,165,165,.35)}
+.badge.every{background:rgba(56,189,248,.14);color:#7DD3FC;border-color:rgba(56,189,248,.4)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
+
+
+/* ---------- 2026-12-16 게임 탭 2×2 그리드 — ZZZ까지 한눈에 (가로 스크롤 잘림 제거) ---------- */
+.gbar{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; overflow:visible; align-items:stretch}
+.gchip{width:100%; min-width:0; justify-content:center; padding:9px 8px; font-size:13px; overflow:hidden; text-overflow:ellipsis}
+.gchip span{min-width:0; overflow:hidden; text-overflow:ellipsis}
+.gbar-wrap{align-items:stretch}
+.gmg{width:44px; height:44px; align-self:center}
+@media (max-width:340px){ .gchip{font-size:12px; padding:8px 6px} }
 
 </style>
 </head>
@@ -1031,9 +1063,9 @@ def('wd3','수 · 토 · 일','Wed · Sat · Sun','水・土・日');
 def('wd1Books','「자유」 「번영」 「부세」 「간언」 「공평」 「각축」 「달빛」 「자애」','Freedom · Prosperity · Transience · Admonition · Equity · Contention · Moonlight · Charity','「自由」「繁栄」「浮世」「訓言」「公平」「競争」「月光」「慈愛」');
 def('wd2Books','「투쟁」 「근면」 「풍아」 「창의」 「정의」 「소각」 「낙원」 「인내」','Struggle · Diligence · Elegance · Ingenuity · Justice · Kindling · Paradise · Endurance','「抗争」「勤勉」「風雅」「創意」「正義」「灼熱」「楽園」「忍耐」');
 def('wd3Books','「시문」 「황금」 「천광」 「실천」 「질서」 「분쟁」 「유랑」 「영광」','Ballad · Gold · Light · Praxis · Order · Conflict · Vagrant · Glory','「詩文」「黄金」「天光」「実践」「秩序」「紛争」「流浪」「栄光」');
-def('wd1W','고탑 왕의 깨진 꿈 · 고운한림의 신체 · 먼바다의 금빛 가지 · 숲의 이슬을 닮은 금 부적 · 오래된 현악의 울림 · 뜨거운 심장 공양의 영광 · 비밀 도구의 참뜻 · 창백한 별군단의 정복');
-def('wd2W','칼바람 울프의 그리운 고향 · 안개구름 속의 전환 · 나루카미 어령의 용맹 · 오아시스 화원의 진리 · 성스러운 이슬의 정수 · 실성한 왕의 신성한 가면 · 긴 밤을 밝히는 불길 · 요정의 방종');
-def('wd3W','라이언 투사의 이념 · 흑운철 덩이 · 금석극화의 귀인 · 흑운철 일각 · 순결한 바다의 금잔 · 신이 깃든 연기의 계시 · 극북 유민의 광휘 · 차르의 결별');
+def('wd1W','고탑 왕의 깨진 꿈 · 고운한림의 신체 · 먼바다의 금빛 가지 · 숲의 이슬을 닮은 금 부적 · 오래된 현악의 울림 · 뜨거운 심장 공양의 영광 · 비밀 도구의 참뜻 · 창백한 별군단의 정복','Broken Dream of the High Tower King · Body of the Graceful Forest · Golden Branch of the Distant Sea · Golden Amulet Like Forest Dew · Echo of Old Strings · Glory of the Burning Heart Offering · True Meaning of the Secret Tool · Conquest of the Pale Star Legion','高塔の王の砕けた夢・美林の体・遠き海の黄金の枝・森の露に似た金の護符・古い弦の響き・熱き心の供物の栄光・秘密の道具の真意・蒼白な星団の征服','高塔之王的碎梦 · 秀林的躯体 · 远海的金枝 · 似林露的金符 · 古弦的回响 · 炽心供物的荣光 · 秘密道具的真意 · 苍白星团的征服');
+def('wd2W','칼바람 울프의 그리운 고향 · 안개구름 속의 전환 · 나루카미 어령의 용맹 · 오아시스 화원의 진리 · 성스러운 이슬의 정수 · 실성한 왕의 신성한 가면 · 긴 밤을 밝히는 불길 · 요정의 방종','Longed-for Homeland of the Gale Wolf · Shift in the Mist · Valor of the Narukami Spirit · Truth of the Oasis Garden · Essence of Holy Dew · Divine Mask of the Mad King · Flame that Lights the Long Night · Indulgence of the Fairy','烈風の狼の懐かしき故郷・霧の中の転換・鳴神の霊の勇猛・オアシスの花園の真理・聖なる露の精髄・狂王の神聖な仮面・長き夜を照らす炎・妖精の放縦','烈风之狼的眷恋故乡 · 雾云中的转变 · 鸣神之灵的勇猛 · 绿洲花园的真理 · 神圣之露的精华 · 失心之王的神圣面具 · 照亮长夜的火焰 · 妖精的放纵');
+def('wd3W','라이언 투사의 이념 · 흑운철 덩이 · 금석극화의 귀인 · 흑운철 일각 · 순결한 바다의 금잔 · 신이 깃든 연기의 계시 · 극북 유민의 광휘 · 차르의 결별','Ideal of the Lion Warrior · Chunk of Aerosiderite · Noble of Corrosion · Bit of Aerosiderite · Golden Goblet of the Pure Sea · Revelation of the Spirit-Laden Smoke · Radiance of the Far-North Wanderers · Tsar\'s Parting','獅子戦士の理念・黒雲鉄の塊・金石極化の貴人・黒雲鉄の一欠片・清らかな海の金杯・神宿る煙の啓示・極北の遊民の輝き・ツァーの別離','狮心战士的理念 · 黑云铁之块 · 金石极化的贵人 · 黑云铁之一角 · 纯净之海的金杯 · 神栖之烟的启示 · 极北游民的荣光 · 察尔的诀别');
 def('gWdNote','지역 순서: 몬드 · 리월 · 이나즈마 · 수메르 · 폰타인 · 나타 · 노드크라이 · 스네즈나야.','Region order: Mondstadt · Liyue · Inazuma · Sumeru · Fontaine · Natlan · Nod-Krai · Snezhnaya.','地域順：モンド・璃月・稲妻・スメール・フォンテーヌ・ナタ・ノードクライ・スネージナヤ。');
 def('gZzzTitle','ZZZ 훈련 스테이지와 3.4 참고','ZZZ training stages & 3.4 notes','ZZZ訓練ステージと3.4の参考');
 def('gZzz1','실전 시뮬레이션룸(진급·스킬·W-엔진·기본 재료)과 전문가 도전룸은 요일 제한 없이 매일 열려요. 요일 비경은 원신에만 있어요.','Combat Simulation (promotion, skills, W-Engine, basic materials) and Expert Challenge are open every day — there is no weekday lock. Weekday domains exist only in Genshin.','実戦シミュレーション室（昇格・スキル・W-エンジン・基本素材）と専門家挑戦室は曜日制限なく毎日開放。曜日秘境は原神だけです。');
@@ -1268,7 +1300,7 @@ gWuwa2:'关卡：锻造挑战 40 · 模拟训练 40 · 首领挑战 60 · 无音
 gWuwa3:'5星共鸣者 1→90：经验 2,438,000 · 贝壳币 170,000(晋升)+853,300(升级)+2,030,000(技能) · 首领材料46 · 地区特产60 · 敌人掉落 4/12/12/4 · 锻造材料 25/28/55/67 · 周材料26。',
 gCgTitle:'自定义游戏', gCg1:'在「游戏管理」里新建游戏，输入名称·每天恢复量·上限，再添加材料（名称·目标·拥有·每次获得·每次体力）。只有「每次体力」大于0的材料会进入天数计算。',
 gCg2:'数值只保存在本机浏览器，可随时修改或删除。最多50个游戏、每个游戏最多40种材料。',
-gI18nTitle:'语言', gI18n1:'界面支持 한국어 · English · 日本語 · 中文。专有名词中官方译名未确认的部分按来源原文（英文或韩文）显示。',
+gI18nTitle:'语言', gI18n1:'界面支持 韩语 · English · 日本語 · 中文。专有名词中官方译名未确认的部分按来源原文（英文或韩文）显示。',
 rdOtherTitle:'这个游戏的兑换码', rdOtherNote:'已核对的兑换码目前只收录原神与绝区零。其他游戏请通过官方兑换页面自行兑换。',
 openOfficial:'打开官方页面', pendingCodes:'尚未收录核对过的兑换码。',
 };
@@ -1359,6 +1391,14 @@ NAMES.ja['광검'] = '長刃'; NAMES.ja['권갑'] = '腕甲'; NAMES.ja['권총']
 NAMES.ja['공허'] = '虚無'; NAMES.ja['파멸'] = '壊滅'; NAMES.ja['조화'] = '調和';
 NAMES.ja['크레딧'] = 'クレジット'; NAMES.ja['셸 크레딧'] = 'シェルコイン';
 
+/* 2026-12-16 잔존 한글 0건 — 미확인 공식 번역은 영문/로마자 표기로 병기 */
+(function(){
+  var EXTRA = {"서늘한 빙옥": "Frostjade", "서늘한 빙옥 가루": "Frostjade Sliver", "서늘한 빙옥 조각": "Frostjade Fragment", "서늘한 빙옥 덩이": "Frostjade Chunk", "요정쑥": "Fairy Mugwort", "부서진 닻": "Broken Anchor", "키메라의 기초 코어": "Chimera Basic Core", "키메라의 이중 코어": "Chimera Dual Core", "키메라의 다중 코어": "Chimera Multi Core", "얼음 심장 조각": "Frozen Heart Shard", "얼음 심장": "Frozen Heart", "공허한 얼음 심장": "Hollow Frozen Heart", "환상의 요정 가루": "Phantom Fairy Dust", "환상의 요정 조각": "Phantom Fairy Shard", "환상의 요정 결정": "Phantom Fairy Crystal", "차르": "Tsar", "차르의 소생": "Tsar's Revival", "차르의 의식": "Tsar's Rite", "차르의 비애": "Tsar's Lament", "차르의 결별": "Tsar's Parting", "은빛 여명": "Silver Dawn", "자애": "Charity", "영광": "Glory", "황금": "Gold", "정의": "Justice", "근면": "Diligence", "뒤틀린 가지": "Twisted Branch", "승리의 자수정": "Victory Amethyst", "복슬풀": "Fluffgrass", "봄의 파도": "Spring Tide", "창백한 별군단": "Pale Star Legion", "창백한 별군단의 결성": "Pale Star Legion: Founding", "창백한 별군단의 집결": "Pale Star Legion: Muster", "창백한 별군단의 명령": "Pale Star Legion: Command", "창백한 별군단의 정복": "Pale Star Legion: Conquest", "부서진 증식체": "Broken Proliferator", "불완전한 증식체": "Incomplete Proliferator", "완전한 증식체": "Complete Proliferator", "단단한 황옥": "Prithiva Topaz", "콜 라피스": "Cor Lapis", "현암의 탑": "Basalt Pillar", "하늘을 삼킨 고래·뿔": "Tusk of Monoceros Caeli", "관홍의 창": "Vortex Vanquisher", "약한 뼛조각": "Fragile Bone Shard", "단단한 뼛조각": "Sturdy Bone Shard", "석화한 뼛조각": "Fossilized Bone Shard", "흑운철": "Aerosiderite", "흑운철 한 알": "Grain of Aerosiderite", "흑운철 조각": "Piece of Aerosiderite", "흑운철 일각": "Bit of Aerosiderite", "흑운철 덩이": "Chunk of Aerosiderite", "불타오르는 마노": "Agnidus Agate", "예상꽃": "Silk Flower", "설익은 옥": "Juvenile Jade", "마왕의 칼날·조각": "Shard of a Foul Legacy", "호마의 지팡이": "Staff of Homa", "지맥의 낡은 가지": "Dead Ley Line Branch", "지맥의 마른 잎": "Dead Ley Line Leaves", "지맥의 새싹": "Ley Line Sprout", "순수한 청금석": "Varunada Lazurite", "호숫빛 은방울꽃": "Lakelight Lily", "초월하지 못한 물": "Water That Failed To Transcend", "구라구라 꽃꿀": "Whopperflower Nectar", "반짝반짝 꽃꿀": "Shimmering Nectar", "원소 꽃꿀": "Energy Nectar", "빛 없는 물질": "Lightless Mass", "고요히 샘솟는 빛": "Splendor of Tranquil Waters", "성스러운 이슬": "Pure Sacred Dewdrop", "성스러운 이슬의 침전": "Pure Sacred Dewdrop: Sediment", "성스러운 이슬의 승화": "Pure Sacred Dewdrop: Sublimation", "성스러운 이슬의 샘물": "Pure Sacred Dewdrop: Spring", "성스러운 이슬의 정수": "Pure Sacred Dewdrop: Essence", "탁한 물 한 방울": "Drop of Tainted Water", "탁한 물 한 움큼": "Scoop of Tainted Water", "갓 태어난 탁한 물의 환령": "Newborn Tainted Hydro Phantasm", "기이한 바다의 방울": "Strange Sea Drop", "기이한 바다의 결정": "Strange Sea Crystal", "이색 결정석": "Iridescent Crystal", "단조": "Danjo", "로스캘리퍼": "Roscalifer", "미지의 영역": "Unknown Territory", "집봉자 휘장": "Seal-Binder Insignia", "수호자 휘장": "Guardian Insignia", "선구자 휘장": "Pioneer Insignia", "통솔자 휘장": "Commander Insignia", "해진 꿈의 베일": "Tattered Dream Veil", "형벌 통지": "Punishment Notice", "잠습하는 그림자": "Lurking Shadow", "번쩍이는 우레": "Sparkling Thunder", "재앙의 날의 흉인": "Calamity Day's Omen", "피바람의 손아귀": "Bloodwind's Grip", "스칼렛 엔진": "Scarlet Engine", "피날레 슈즈": "Finale Shoes", "몽환의 흑염": "Dreaming Black Flame", "은하의 운율": "Galaxy Rhythm", "전용 W-엔진": "Signature W-Engine", "저돌적인 송곳니": "Reckless Fang", "우아한 베니티백": "Elegant Vanity Bag", "기본 화상 칩": "Basic Burn Chip", "심화 화상 칩": "Advanced Burn Chip", "초급 단조 휘장": "Basic Danjo Insignia", "고급 단조 휘장": "Advanced Danjo Insignia", "단조 부품": "Danjo Component", "강화형 단조 부품": "Reinforced Danjo Component", "특화형 단조 부품": "Specialized Danjo Component", "선임 조사원 기록": "Senior Investigator Log", "W-엔진 에너지 모듈": "W-Engine Energy Module", "고차원 데이터: 해진 꿈의 베일": "Higher Dimensional Data: Tattered Dream Veil", "슬라임 응축액": "Slime Condensate", "슬라임청": "Slime Secretions", "슬라임 원액": "Slime Concentrate", "보물찾기 까마귀 휘장": "Treasure Hoarder Insignia", "실버 까마귀 휘장": "Silver Raven Insignia", "골드 까마귀 휘장": "Golden Raven Insignia", "모라": "Mora", "데니": "Dennies"};
+  ['en','ja','zh'].forEach(function(lg){
+    if (!NAMES[lg]) NAMES[lg] = {};
+    for (var k in EXTRA) if (Object.prototype.hasOwnProperty.call(EXTRA, k)) { if (!NAMES[lg][k]) NAMES[lg][k] = EXTRA[k]; }
+  });
+})();
 /* 4번째 언어 병합: def() 에 zh 를 직접 준 키는 그대로, 나머지는 ZH 표에서 채운다 */
 (function(){
   for (var k in ZH) if (Object.prototype.hasOwnProperty.call(ZH, k)){
@@ -1665,7 +1705,7 @@ def('gCgTitle','내 게임 만들기','Custom games','マイゲーム作成','�
 def('gCg1','「게임 관리」에서 새 게임을 만들고 이름·하루 회복량·최대치를 넣은 뒤, 재료(이름·목표·보유·1회 획득·1회 스태미나)를 추가하세요. 「1회 스태미나」가 0보다 큰 재료만 일수 계산에 들어가요.','In Games, create a game with a name, daily recovery and cap, then add materials (name · target · owned · per run · cost per run). Only materials with a cost above 0 count toward days.','「ゲーム管理」で新しいゲームを作り、名前・1日の回復量・上限を入れてから素材（名前・目標・所持・1回獲得・1回スタミナ）を追加します。「1回スタミナ」が0より大きい素材だけ日数計算に入ります。','在「游戏管理」新建游戏，填入名称·每天恢复量·上限，再添加材料（名称·目标·拥有·每次获得·每次体力）。只有「每次体力」大于0的材料计入天数。');
 def('gCg2','값은 이 기기 브라우저에만 저장되고 언제든 고칠 수 있어요. 게임 50개, 게임마다 재료 40종까지.','Values stay in this browser and can be edited anytime. Up to 50 games, 40 materials each.','値はこの端末のブラウザにのみ保存され、いつでも修正できます。ゲーム50個、各素材40種まで。','数值只保存在本机浏览器，可随时修改。最多50个游戏，每个游戏40种材料。');
 def('gI18nTitle','언어','Language','言語','语言');
-def('gI18n1','화면은 한국어 · English · 日本語 · 中文을 지원해요. 공식 표기가 확인되지 않은 고유명사는 원어(영문·한국어)로 표시돼요.','The screen supports 한국어 · English · 日本語 · 中文. Proper nouns whose official localisation is unconfirmed stay in the source language.','画面は 한국어 · English · 日本語 · 中文 に対応。公式表記が未確認の固有名詞は原語のまま表示します。','界面支持 한국어 · English · 日本語 · 中文。官方译名未确认的专有名词按来源原文显示。');
+def('gI18n1','화면은 한국어 · English · 日本語 · 中文을 지원해요. 공식 표기가 확인되지 않은 고유명사는 원어(영문·한국어)로 표시돼요.','The screen supports Korean · English · 日本語 · 中文. Proper nouns whose official localisation is unconfirmed stay in the source language.','画面は 韓国語 · English · 日本語 · 中文 に対応。公式表記が未確認の固有名詞は原語のまま表示します。','界面支持 韩语 · English · 日本語 · 中文。官方译名未确认的专有名词按来源原文显示。');
 def('rdOtherTitle','이 게임의 리딤코드','Redeem codes for this game','このゲームのリディームコード','这个游戏的兑换码');
 def('rdOtherNote','확인해서 정리한 코드는 지금 원신·젠레스 존 제로만 있어요. 다른 게임은 공식 교환 페이지에서 직접 입력해 주세요.','Verified codes are tracked for Genshin and ZZZ only. For other games, redeem on the official page.','確認済みコードは現在 原神・ZZZ のみです。他のゲームは公式交換ページで入力してください。','已核对的兑换码目前只有原神·绝区零。其他游戏请到官方兑换页面输入。');
 def('openOfficial','공식 페이지 열기','Open official page','公式ページを開く','打开官方页面');
@@ -1685,6 +1725,9 @@ def('noStamina','이 게임은 스태미나가 없어요. 재료만 계산해요
 def('resumeK', '어제 하던 거 이어서', 'Continue where you left off', '前回の続きから', '继续上次查看');
 def('resumeBtn', '{g} 육성 이어서 보기 →', 'Open your {g} build →', '{g}の育成を続けて見る →', '继续查看{g}养成 →');
 def('todayOne', '오늘 할 일 딱 1개: {task}', "Today's one thing: {task}", '今日やることは1つだけ：{task}', '今天只做一件事：{task}');
+def('firstK', '처음이신가요? 인기 캐릭터로 1탭 체험', 'First time here? Try a popular character in one tap', '初めてですか？人気キャラクターを1タップで体験', '第一次来？一键体验人气角色');
+def('firstBtn', '✨ 인기 캐릭터 {name} 1탭 체험', '✨ Try {name} in one tap', '✨ 人気キャラ {name} を1タップ体験', '✨ 一键体验人气角色 {name}');
+def('taskFirst', '인기 캐릭터로 1탭 체험 시작하기', 'Start with a one-tap popular-character example', '人気キャラクターで1タップ体験を始める', '用人气角色一键开始体验');
 def('taskPlan', '{name} 부족 재료 {n}종 확인하기', 'Check {n} missing materials for {name}', '{name}の不足素材{n}種を確認する', '查看 {name} 缺少的 {n} 种材料');
 def('taskPick', '캐릭터 1명 골라 육성 계획 만들어 보기', 'Pick one character and make a build plan', 'キャラクター1人を選んで育成計画を作る', '选择 1 个角色制定养成计划');
 def('taskToday', '오늘 파밍 가능한 부족 재료 {n}종 확인하기', 'Check the {n} missing materials farmable today', '今日ファーム可能な不足素材{n}種を確認する', '查看今天可刷取的 {n} 种缺少材料');
@@ -2372,7 +2415,7 @@ function buildGiGlance(wd){
     var box = E('div', { cls:'gchips' });
     open.forEach(function(x){
       var c = E('span', { cls:'gchip2' });
-      c.appendChild(E('b', { text:x.name }));
+      c.appendChild(E('b', { text:N(x.name) }));
       if (x.chars.length) c.appendChild(E('small', { text:' · ' + x.chars.map(N).join(', ') }));
       box.appendChild(c);
     });
@@ -2855,21 +2898,32 @@ function buildShareLine(){
   wrap.appendChild(E('p', { cls:'rl-txt', text:oneLineText() }));
   return wrap;
 }
+function hasSavedSlots(g){
+  for (var i = 0; i < 4; i++) if (lsGet('hp.slot.' + g + '.' + i) !== null) return true;
+  return false;
+}
 function buildAssist(plan, roster, id, m, now){
   var root = E('div', { cls:'assist' });
   var cnt = rosterCount(roster);
+  var saved = hasSavedSlots(id);
+  var nm = firstCharName(id, roster);
   if (m && m.kind !== 'custom' && cnt > 0){
     var rb = E('div', { cls:'resume-box', attrs:{ id:'resumeBox' } });
-    rb.appendChild(E('span', { cls:'rb-k', text:T('resumeK') }));
-    rb.appendChild(E('button', { cls:'rb-btn', text:T('resumeBtn').replace('{g}', gameName(id)), attrs:{ type:'button', 'data-act2':'resume' } }));
+    if (saved){
+      rb.appendChild(E('span', { cls:'rb-k', text:T('resumeK') }));
+      rb.appendChild(E('button', { cls:'rb-btn', text:T('resumeBtn').replace('{g}', gameName(id)), attrs:{ type:'button', 'data-act2':'resume' } }));
+    } else {
+      rb.appendChild(E('span', { cls:'rb-k', text:T('firstK') }));
+      rb.appendChild(E('button', { cls:'rb-btn', text:T('firstBtn').replace('{name}', nm), attrs:{ type:'button', 'data-act2':'example' } }));
+    }
     root.appendChild(rb);
   }
-  var nm = firstCharName(id, roster);
   var task;
   if (!m || m.kind === 'custom') task = T('taskPick');
+  else if (!saved) task = T('taskFirst');
   else if (cnt > 0 && plan && plan.shortCount > 0) task = state.todayOnly ? T('taskToday').replace('{n}', String(plan.shortCount)) : T('taskPlan').replace('{name}', nm).replace('{n}', String(plan.shortCount));
   else task = T('taskPick');
-  root.appendChild(E('p', { cls:'today-line', attrs:{ id:'todayLine' }, text:T('todayOne').replace('{task}', task) }));
+  root.appendChild(E('button', { cls:'today-line', attrs:{ id:'todayLine', type:'button', 'data-act2':'today' }, text:T('todayOne').replace('{task}', task) }));
   if (m && m.kind !== 'custom' && cnt === 0){
     root.appendChild(E('button', { cls:'btn-example', attrs:{ type:'button', 'data-act2':'example' }, text:T('exampleBtn') + ' — ' + T('exampleSub') }));
   }
@@ -3862,6 +3916,14 @@ function onClick(e){
     }
     if (how === 'resume'){ if (state.tab !== 'calc') state.tab = 'calc'; render(); var vc = document.getElementById('view-calc'); if (vc && vc.scrollIntoView){ try { vc.scrollIntoView({ block:'start' }); } catch (e) {} } return; }
     if (how === 'example'){ exampleFill(); return; }
+    if (how === 'today'){
+      var gT = state.game, mT = metaOf(gT);
+      if (mT && mT.kind !== 'custom' && !hasSavedSlots(gT)){ exampleFill(); return; }
+      if (state.tab !== 'calc'){ state.tab = 'calc'; render(); }
+      var colRT = document.querySelector('#view-calc .col-r') || document.getElementById('view-calc');
+      if (colRT && colRT.scrollIntoView){ try { colRT.scrollIntoView({ block:'start' }); } catch (e0) {} }
+      return;
+    }
     if (how === 'undo'){ undoApply(); return; }
     if (how === 'ics-add'){
       var okIcs = icsDownload();
@@ -5102,7 +5164,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
    외부 요청 0 · 개인정보 0 · 동작 감지만 하고 아무것도 전송하지 않는다. */
 (function () {
   'use strict';
-  var CFG = {"id": "planner", "theme": "#2a2550"};
+  var CFG = {"id": "planner", "theme": "#0F172A", "chip": {"bg": "#1E293B", "fg": "#F8FAFC", "goBg": "#F59E0B", "goFg": "#1A1205"}, "chipMount": ""};
   if (!CFG) return;
   var STR = {
     ko: { install: '📲 앱으로 설치', ios: '공유(□↑) → 홈 화면에 추가로 앱처럼 써요', inapp: '카톡 등 인앱 브라우저예요 · 사파리/크롬으로 열기: 우측 상단 ⋯ 메뉴', close: '닫기', copy: '링크 복사', copied: '복사됨', copyFail: '주소창의 링크를 복사해 사파리/크롬에 붙여넣어 주세요' },
@@ -5147,7 +5209,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   var deferred = null;
   var chipEl = null;
 
-  function closeChip() { safe(function () { store('pwa.chip.dismiss', '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
+  function dismissKey() { return 'pwa.chip.dismiss.' + ((CFG && CFG.id) || 'site'); }
+  function closeChip() { safe(function () { store(dismissKey(), '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
 
   function copyLink(btn) {
     var url = '';
@@ -5171,11 +5234,12 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       if (!st) {
         st = document.createElement('style');
         st.setAttribute('id', 'pwaChipStyle');
-        st.textContent = '#pwaChip{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:520px;margin:0 auto;padding:8px 8px 8px 14px;border-radius:16px;background:#17191f;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 14px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
+        var cb = (CFG && CFG.chip) || {};
+        st.textContent = '#pwaChip{position:relative;display:flex;align-items:center;gap:8px;width:calc(100% - 20px);max-width:520px;margin:8px auto 0;padding:6px 6px 6px 14px;border-radius:14px;background:' + (cb.bg || '#17191f') + ';color:' + (cb.fg || '#fff') + ';border:1px solid ' + (cb.bd || 'rgba(255,255,255,.16)') + ';box-shadow:0 4px 14px rgba(0,0,0,.14);font:600 13.5px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
           '#pwaChip .pwa-tx{flex:1;min-width:0;word-break:keep-all}' +
           '#pwaChip button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;font:700 14px/1.2 inherit;cursor:pointer}' +
-          '#pwaChip .pwa-go{background:#ffd54a;color:#17191f;white-space:nowrap}' +
-          '#pwaChip .pwa-x{background:transparent;color:#fff;padding:0;font-size:18px}';
+          '#pwaChip .pwa-go{background:' + (cb.goBg || '#ffd54a') + ';color:' + (cb.goFg || '#17191f') + ';white-space:nowrap}' +
+          '#pwaChip .pwa-x{background:transparent;color:' + (cb.fg || '#fff') + ';padding:0;font-size:18px}';
         (document.head || document.documentElement || document.body).appendChild(st);
       }
       chipEl = document.createElement('div');
@@ -5202,7 +5266,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       x.setAttribute('type', 'button'); x.setAttribute('class', 'pwa-x'); x.setAttribute('aria-label', S('close')); x.textContent = '✕';
       x.addEventListener('click', closeChip);
       chipEl.appendChild(x);
-      document.body.appendChild(chipEl);
+      /* 하단 고정 대신 본문 맨 위 인플로우 배너 — 어떤 하단 버튼·내비도 가리지 않는다.
+         고정 레이아웃 사이트는 CFG.chipMount(예: #screenHome) 안에 넣어 흐름을 밀어낸다. */
+      var host = document.body;
+      if (CFG && CFG.chipMount) { try { var mh = document.querySelector(CFG.chipMount); if (mh) host = mh; } catch (eH) {} }
+      if (host.firstChild) host.insertBefore(chipEl, host.firstChild); else host.appendChild(chipEl);
     });
   }
 
@@ -5210,7 +5278,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     safe(registerSW);
     if (!document || !document.body) return;
     if (isStandalone()) return;
-    if (store('pwa.chip.dismiss') === '1') return;
+    if (store(dismissKey()) === '1') return;
     var u = ua();
     var inapp = /KAKAOTALK|FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Snapchat|TikTok|MicroMessenger/i.test(u);
     if (inapp) { mountChip('inapp'); return; }
@@ -5221,7 +5289,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       window.addEventListener('beforeinstallprompt', function (ev) {
         try { ev.preventDefault(); } catch (e) {}
         deferred = ev;
-        if (store('pwa.chip.dismiss') === '1' || isStandalone()) return;
+        if (store(dismissKey()) === '1' || isStandalone()) return;
         mountChip('install', function () {
           safe(function () {
             if (!deferred) return;
