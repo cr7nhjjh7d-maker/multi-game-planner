@@ -3353,6 +3353,8 @@ function hideUndo(){
   if (undoTimer){ clearTimeout(undoTimer); undoTimer = null; }
   var el = document.getElementById('undoToast');
   if (el) el.hidden = true;
+  var tb = document.getElementById('btnTop');
+  if (tb && topBtnOn) tb.hidden = false;
 }
 function showUndo(msg, fn){
   try {
@@ -3366,6 +3368,8 @@ function showUndo(msg, fn){
     var tx = document.getElementById('undoTx');
     if (tx) tx.textContent = msg;
     el.hidden = false;
+    var tbTop = document.getElementById('btnTop');
+    if (tbTop) tbTop.hidden = true;
     undoFn = fn || null;
     if (undoTimer) clearTimeout(undoTimer);
     undoTimer = setTimeout(function(){ hideUndo(); }, 3800);
