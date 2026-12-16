@@ -2,7 +2,26 @@
 <html lang="ko" data-game="genshin" data-wide>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none';">
+<!--PWA-HEAD-START-->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="application-name" content="게임 마스터">
+<meta name="apple-mobile-web-app-title" content="게임 마스터">
+<meta property="og:title" content="게임 마스터 — 원신·스타레일·명조·ZZZ 육성 플래너">
+<meta property="og:description" content="원신·붕괴: 스타레일·명조·젠레스 존 제로 육성 재료 계산, 스태미나 계획, 리딤코드, 오늘의 파밍을 한 곳에서 보는 무료 게임 플래너. 로그인·개인정보 없음.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cr7nhjjh7d-maker.github.io/multi-game-planner/">
+<meta property="og:image" content="https://cr7nhjjh7d-maker.github.io/multi-game-planner/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="게임 마스터">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="게임 마스터 — 원신·스타레일·명조·ZZZ 육성 플래너">
+<meta name="twitter:description" content="원신·붕괴: 스타레일·명조·젠레스 존 제로 육성 재료 계산, 스태미나 계획, 리딤코드, 오늘의 파밍을 한 곳에서 보는 무료 게임 플래너. 로그인·개인정보 없음.">
+<meta name="twitter:image" content="https://cr7nhjjh7d-maker.github.io/multi-game-planner/og-image.png">
+<!--PWA-HEAD-END-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0f15">
 <meta name="description" content="원신 7.3 · 붕괴: 스타레일 · 명조 · 젠레스 존 제로 3.4 육성 재료 총합, 스태미나 파밍 일수, 오늘 요일 비경, 유효 리딤코드를 모바일에서 한눈에 계산하는 비공식 팬 도구. 어떤 게임이든 직접 추가해 재료·스태미나로 일수를 계산할 수 있어요.">
@@ -560,6 +579,35 @@ details.fold summary{min-height:44px;display:flex;align-items:center}
 .sw input{pointer-events:auto;top:50%;left:0;transform:translateY(-50%)}
 #view-redeem a, #view-guide .gcard a{min-width:44px;justify-content:flex-start}
 .sw input{z-index:1;margin:0}
+
+
+/* ---------- 2026-12-16 무마찰 UX (이어하기 · 오늘 할 일 · 1탭 예시 · 1줄 복사 · Undo · 리딤 1탭 · .ics) ---------- */
+.assist{margin:0 0 12px}
+.resume-box{display:flex;flex-direction:column;gap:6px;margin:0 0 8px;padding:10px 12px;border-radius:14px;border:1px solid var(--line2);background:var(--panel2)}
+.rb-k{font-size:11px;font-weight:800;color:var(--accent,#b8862c);letter-spacing:.02em}
+.rb-btn{min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--accent,#b8862c);background:var(--panel);color:var(--ink);font-size:13.5px;font-weight:800;text-align:left;cursor:pointer}
+.today-line{margin:0 0 8px;padding:9px 12px;border-radius:12px;border:1px dashed var(--line2);background:var(--panel2);font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.5}
+.btn-example{display:block;width:100%;min-height:48px;margin:0 0 8px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--accent,#b8862c);background:var(--panel);color:var(--ink);font-size:13.5px;font-weight:800;text-align:left;line-height:1.45;cursor:pointer}
+.rline{margin:0 0 8px;padding:10px 12px;border-radius:14px;border:1px solid var(--line2);background:var(--panel)}
+.btn-line{display:block;width:100%;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line2);background:var(--panel2);color:var(--ink);font-size:13.5px;font-weight:800;cursor:pointer}
+.btn-line.done{border-color:var(--ok,#2e7d32)}
+.rl-txt{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);word-break:break-word;user-select:text;-webkit-user-select:text}
+.cc-dday{display:inline-flex;align-items:center;min-height:24px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);font-size:11px;font-weight:800;color:var(--ink2)}
+.cc-dday.soon{border-color:#c9342b;color:#c9342b}
+.cc-dday.today{border-color:#c9342b;background:#c9342b;color:#fff}
+.cc-dday.past{opacity:.6;text-decoration:line-through}
+.cc-dday.na{color:var(--muted)}
+.cc-fill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid #2e7d32;background:var(--panel2);color:var(--ink);font-size:13px;font-weight:800;text-decoration:none}
+.cc-act{flex-wrap:wrap}
+.rd-wuwa{line-height:1.6}
+.ics-box{display:flex;flex-direction:column;gap:6px;margin:14px 0 0;padding:12px;border-radius:14px;border:1px solid var(--line2);background:var(--panel)}
+.btn-ics{min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--accent,#b8862c);background:var(--panel2);color:var(--ink);font-size:13.5px;font-weight:800;cursor:pointer;text-align:left}
+.ics-note{font-size:11.5px;color:var(--muted);line-height:1.5}
+.undo-toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:10px;max-width:92vw;padding:6px 6px 6px 14px;border-radius:16px;background:#1c1a2e;color:#fff;font-size:13px;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.undo-toast[hidden]{display:none!important}
+.ut-tx{flex:1;min-width:0}
+.ut-btn{flex:0 0 auto;min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;background:#fff;color:#1c1a2e;font-size:13px;font-weight:900;cursor:pointer}
+/* UX-2026-12-16 */
 
 </style>
 </head>
@@ -1633,6 +1681,41 @@ def('planEmptyCg','재료를 추가하면 파밍 횟수가 여기에 나와요.'
 def('matEmptyCg','재료를 추가하면 필요·보유·부족이 여기에 정리돼요.','Add materials to list needed, owned and missing amounts.','素材を追加すると必要・所持・不足がここに整理されます。','添加材料后，这里会整理需要·拥有·缺少。');
 def('noStamina','이 게임은 스태미나가 없어요. 재료만 계산해요.','This game has no stamina; only materials are counted.','このゲームはスタミナがありません。素材のみ計算します。','这个游戏没有体力，只计算材料。');
 
+/* 2026-12-16 무마찰 UX · 리딤 1탭 · .ics 어휘 */
+def('resumeK', '어제 하던 거 이어서', 'Continue where you left off', '前回の続きから', '继续上次查看');
+def('resumeBtn', '{g} 육성 이어서 보기 →', 'Open your {g} build →', '{g}の育成を続けて見る →', '继续查看{g}养成 →');
+def('todayOne', '오늘 할 일 딱 1개: {task}', "Today's one thing: {task}", '今日やることは1つだけ：{task}', '今天只做一件事：{task}');
+def('taskPlan', '{name} 부족 재료 {n}종 확인하기', 'Check {n} missing materials for {name}', '{name}の不足素材{n}種を確認する', '查看 {name} 缺少的 {n} 种材料');
+def('taskPick', '캐릭터 1명 골라 육성 계획 만들어 보기', 'Pick one character and make a build plan', 'キャラクター1人を選んで育成計画を作る', '选择 1 个角色制定养成计划');
+def('taskToday', '오늘 파밍 가능한 부족 재료 {n}종 확인하기', 'Check the {n} missing materials farmable today', '今日ファーム可能な不足素材{n}種を確認する', '查看今天可刷取的 {n} 种缺少材料');
+def('copyLineBtn', '📋 내 결과 1줄 복사', '📋 Copy my result as one line', '📋 結果を1行でコピー', '📋 复制一行结果');
+def('lineTpl', '[게임 마스터] {g} · 목표 {goals} · 부족 재료 {short}종 · 예상 {days}일 · {d} 기준', '[Game Master] {g} · Goals: {goals} · {short} materials short · {days} days est. · as of {d}', '【ゲームマスター】{g}・目標 {goals}・不足素材 {short}種・見込み {days}日・{d}基準', '【游戏大师】{g} · 目标 {goals} · 缺少材料 {short}种 · 预计 {days}天 · 截至 {d}');
+def('lineNone', '목표 없음', 'no goals yet', '目標なし', '尚无目标');
+def('lineCustom', '내 게임', 'custom game', 'マイゲーム', '自定义游戏');
+def('lineCopied', '결과 1줄을 복사했어요 ✓', 'One-line result copied ✓', '結果1行をコピーしました ✓', '已复制一行结果 ✓');
+def('lineFail', '길게 눌러 복사해 주세요', 'Press & hold to copy', '長押しでコピー', '长按复制');
+def('undoDeleted', '삭제됨', 'Deleted', '削除しました', '已删除');
+def('undoBtn', '되돌리기', 'Undo', '元に戻す', '撤销');
+def('undoDone', '되돌렸어요 ✓', 'Restored ✓', '元に戻しました ✓', '已恢复 ✓');
+def('exampleBtn', '✨ 1탭 예시로 바로 보기', '✨ Try a one-tap example', '✨ 1タップ例ですぐ見る', '✨ 1 键示例立即查看');
+def('exampleSub', '인기 캐릭터 1명의 육성 예시를 채워 드려요', 'Fills in a sample build for one popular character', '人気キャラ1人の育成例を入力します', '为一位热门角色填入养成示例');
+def('exampleDone', '예시로 {name}을(를) 채웠어요. 수치는 탭해서 바꿀 수 있어요.', 'Filled in {name} as an example. Tap to change any value.', '例として{name}を入れました。数値はタップで変更できます。', '已填入示例 {name}，点击即可修改数值。');
+def('fillBtn', '🎁 코드 채워서 바로 열기', '🎁 Open with code filled in', '🎁 コードを入れて開く', '🎁 填入兑换码并打开');
+def('rdDday', 'D-{n}', 'D-{n}', 'D-{n}', 'D-{n}');
+def('rdToday', 'D-DAY · 오늘 만료', 'D-DAY · expires today', 'D-DAY・本日期限', 'D-DAY · 今日到期');
+def('rdPast', '만료됨', 'Expired', '期限切れ', '已过期');
+def('rdNoExp', '만료일 미표기 · 주의', 'No expiry listed · check', '期限未記載・要確認', '未标注期限 · 注意');
+def('rdSumHsr', '붕괴: 스타레일 리딤코드', 'Honkai: Star Rail redeem codes', 'スターレイル リディームコード', '星穹铁道兑换码');
+def('rdSumHsrSub', '확인된 코드 0개 · 공식 리딤 페이지에서 직접 입력하세요 (2026-12-16 기준)', 'No verified codes yet · enter them on the official redeem page (as of 2026-12-16)', '確認済みコード0個・公式リディームページで直接入力してください（2026-12-16時点）', '已核对兑换码 0 个 · 请在官方兑换页面直接输入（截至 2026-12-16）');
+def('rdHsrNote', '새 스타레일 코드가 확인되면 여기에 코드별 [🎁 코드 채워서 바로 열기] 버튼이 생겨요. 공식 페이지: hsr.hoyoverse.com/gift', 'When new Star Rail codes are verified, a [🎁 Open with code filled in] button appears for each. Official page: hsr.hoyoverse.com/gift', '新しいスターレイルコードが確認されると、コードごとに［🎁 コードを入れて開く］ボタンが表示されます。公式ページ：hsr.hoyoverse.com/gift', '核对到新的星穹铁道兑换码后，每个码旁会出现［🎁 填入兑换码并打开］按钮。官方页面：hsr.hoyoverse.com/gift');
+def('rdHowtoHsr', '입력 방법 — 스타레일: 공식 리딤 페이지(hsr.hoyoverse.com/gift)에 로그인 후 코드 입력, 또는 게임 내 영상통화 메뉴 → 리딤 코드. 보상은 우편함에서 30일 안에 받아야 해요.', 'How to redeem — Star Rail: sign in on the official page (hsr.hoyoverse.com/gift) and enter the code, or in-game Phone → Redeem Code. Rewards must be claimed from the mailbox within 30 days.', '入力方法 — スターレイル：公式ページ（hsr.hoyoverse.com/gift）にログインしてコード入力、またはゲーム内の携帯メニュー→リディームコード。報酬は30日以内にメールで受け取ってください。', '输入方法 — 星穹铁道：登录官方页面（hsr.hoyoverse.com/gift）输入兑换码，或在游戏内手机菜单 → 兑换码。奖励须在 30 天内在邮箱领取。');
+def('rdWuwaHowto', '명조는 웹 리딤 페이지가 없어 게임 안에서 교환해요: 게임 내 [설정 → 기타 → 교환 코드]에 복사한 코드를 붙여넣으세요. 위 [복사]를 누르면 1탭으로 복사돼요.', 'WuWa has no web redeem page — redeem in-game: Settings → Other → Redeem Code, then paste the copied code. Tap [Copy] above for a one-tap copy.', '鳴潮はウェブ交換ページがなくゲーム内で交換します：設定 → その他 → 交換コードにコピーしたコードを貼り付けてください。上の［コピー］で1タップコピーできます。', '鸣潮没有网页兑换页，请在游戏内兑换：设置 → 其他 → 兑换码，粘贴复制的兑换码。点击上方［复制］即可一键复制。');
+def('icsBtn', '📅 다음 점검·갱신 일정 캘린더에 추가 (.ics)', '📅 Add next check/update to calendar (.ics)', '📅 次の点検・更新日程をカレンダーに追加 (.ics)', '📅 将下次检查·更新时间添加到日历 (.ics)');
+def('icsNote', '로그인·개인정보 없이 표준 .ics 파일 하나를 내려받아요. 오늘부터 7일 뒤 오전 9시에 알림이 울려요.', 'Downloads one standard .ics file — no login, no personal data. It reminds you 7 days from today at 9:00 AM.', 'ログイン・個人情報なしで標準.icsファイルを1つダウンロードします。今日から7日後の午前9時に通知します。', '无需登录或个人信息，下载一个标准 .ics 文件。7 天后上午 9 点提醒。');
+def('icsWhat', '게임 마스터 데이터·리딤코드 점검', 'Game Master data & redeem code check', 'ゲームマスター データ・リディームコード点検', '游戏大师 数据·兑换码检查');
+def('icsDetail', '게임 마스터에서 새 버전·리딤코드 변동이 있는지 확인하는 날이에요. 게임을 열어 리딤코드 탭을 확인해 보세요.', 'A day to check Game Master for a new version or redeem code changes. Open the game and check the Codes tab.', 'ゲームマスターで新バージョン・リディームコードの変動がないか確認する日です。ゲームを開いてリディームコードタブを見てみましょう。', '这一天检查游戏大师是否有新版本或兑换码变动。打开游戏查看兑换码标签页。');
+def('icsDone', '캘린더 파일(.ics)을 만들었어요 ✓', 'Calendar file (.ics) created ✓', '.icsカレンダーファイルを作成しました ✓', '已生成 .ics 日历文件 ✓');
+def('icsFail', '캘린더 파일을 만들 수 없어요', 'Could not create the calendar file', 'カレンダーファイルを作成できません', '无法生成日历文件');
 /* ─────────────────────────────────────────────
    리딤코드 데이터 (2026-12-16 확인 · [ko, en, ja])
    ───────────────────────────────────────────── */
@@ -1644,7 +1727,7 @@ var RD = {
     { code:'AMONGSNEZHNAYA', url:'https://genshin.hoyoverse.com/ko/gift?code=AMONGSNEZHNAYA',
       tags:[{c:'new', t:['NEW · 12/16','NEW · 12/16','NEW・12/16']},{c:'', t:['만료일 미표기','expiry unlisted','期限未記載']}],
       rw:['보상 미표기 · 2026-12-16 공식 게시 후 3분 만에 등록된 신규 코드','Rewards unlisted · new code listed 3 minutes after the official post on 2026-12-16','報酬未記載・2026-12-16の公式投稿から3分後に登録された新コード'] },
-    { code:'TSARITSASCALLTOARMS', url:'https://genshin.hoyoverse.com/ko/gift?code=TSARITSASCALLTOARMS',
+    { code:'TSARITSASCALLTOARMS', exp:'2027-01-15', url:'https://genshin.hoyoverse.com/ko/gift?code=TSARITSASCALLTOARMS',
       tags:[{c:'new', t:['NEW · 12/16','NEW · 12/16','NEW・12/16']},{c:'', t:['기한 2027-01-15 23:59 (UTC+8)','expires 2027-01-15 23:59 (UTC+8)','期限 2027-01-15 23:59 (UTC+8)']}],
       rw:['원석 40 · 모라 20,000 · 영웅의 경험 3 (공식 이벤트 「여왕의 소집령」 보상)','Primogems ×40 · Mora ×20,000 · Hero’s Wit ×3 (official event reward)','原石×40・モラ×20,000・大英雄の経験×3（公式イベント報酬）'] },
     { code:'BDDXLL2RKD9S', url:'https://genshin.hoyoverse.com/ko/gift?code=BDDXLL2RKD9S',
@@ -1653,7 +1736,7 @@ var RD = {
     { code:'QYJWFB784MFL', url:'https://genshin.hoyoverse.com/ko/gift?code=QYJWFB784MFL',
       tags:[{c:'', t:['원석 60','60 Primogems','原石60']},{c:'', t:['만료일 미표기','expiry unlisted','期限未記載']}],
       rw:['원석 60 · 모험가의 경험 5','Primogems ×60 · Adventurer’s Experience ×5','原石×60・冒険者の経験×5'] },
-    { code:'PJ2KEBRAYSRM', url:'https://genshin.hoyoverse.com/ko/gift?code=PJ2KEBRAYSRM',
+    { code:'PJ2KEBRAYSRM', exp:'2026-12-29', url:'https://genshin.hoyoverse.com/ko/gift?code=PJ2KEBRAYSRM',
       tags:[{c:'', t:['원석 60','60 Primogems','原石60']},{c:'', t:['기한 2026-12-29','expires 2026-12-29','期限 2026-12-29']},{c:'warn', t:['일부 계정 작동 제보','reported not working on some accounts','一部アカウントで不具合報告']}],
       rw:['원석 60 · 모험가의 경험 5','Primogems ×60 · Adventurer’s Experience ×5','原石×60・冒険者の経験×5'] },
     { code:'GS73XIABBB', url:'https://genshin.hoyoverse.com/ko/gift?code=GS73XIABBB',
@@ -1705,7 +1788,9 @@ var RD = {
     ['INKSHIFT33', ['12/02 만료','expired 12/02','12/02 終了']],
     ['HOLLOWRUN33', ['12/02 만료','expired 12/02','12/02 終了']],
     ['SUNCHASER', ['11/22 만료 (방송 코드)','expired 11/22 (livestream)','11/22 終了（放送コード）']]
-  ]
+  ],
+  hsr: [],
+  wuwa: []
 };
 
 
@@ -2707,10 +2792,16 @@ function buildCalcView(now){
   now = now || new Date();
   var id = state.game, m = metaOf(id);
   if (!m) return E('div');
-  if (m.kind === 'custom') return buildCgView(m.cg, m, now);
+  if (m.kind === 'custom'){
+    var cgWrap = E('div');
+    cgWrap.appendChild(buildAssist(null, null, id, m, now));
+    cgWrap.appendChild(buildCgView(m.cg, m, now));
+    return cgWrap;
+  }
   var roster = loadRoster(id);
   var plan = compute(id, roster, now);
   var root = E('div');
+  root.appendChild(buildAssist(plan, roster, id, m, now));
   if (m.kind === 'ar') root.appendChild(buildArToday(m, now));
   else root.appendChild(buildToday(plan, plan.wd, m.kind === 'genshin', now));
   var cols = E('div', { cls:'cols' });
@@ -2729,19 +2820,176 @@ function buildCalcView(now){
 /* ─────────────────────────────────────────────
    리딤코드 화면
    ───────────────────────────────────────────── */
-function buildCodeCard(item){
+
+/* ─────────────────────────────────────────────
+   2026-12-16 무마찰 UX: 이어하기 · 오늘 할 일 · 1탭 예시 · 1줄 복사 · Undo · redeem 1탭 · .ics
+   ───────────────────────────────────────────── */
+function rosterCount(roster){ var n = 0; for (var i = 0; i < (roster || []).length; i++) if (roster[i]) n++; return n; }
+function charNameOfSlot(id, s){
+  if (!s) return '';
+  try {
+    var list = id === 'genshin' ? GI_CHARS : (id === 'zzz' ? ZZZ_AGENTS : (ARDEF[id] ? ARDEF[id].chars : null));
+    if (list){ var ch = findById(list, s.char); if (ch) return N(ch.name); }
+  } catch (e) {}
+  return String(s.char || '');
+}
+function firstCharName(id, roster){
+  for (var i = 0; i < (roster || []).length; i++) if (roster[i]) return charNameOfSlot(id, roster[i]);
+  return '';
+}
+function oneLineText(){
+  var id = state.game, m = metaOf(id);
+  if (!m) return '';
+  var roster = (m.kind === 'custom') ? [] : loadRoster(id);
+  var plan = compute(id, roster, currentNow());
+  var goals = [];
+  if (m.kind !== 'custom' && !state.todayOnly){
+    for (var i = 0; i < roster.length; i++) if (roster[i]){ var nm = charNameOfSlot(id, roster[i]); if (nm) goals.push(nm); }
+  }
+  var goalsTxt = m.kind === 'custom' ? T('lineCustom') : (goals.length ? goals.slice(0, 2).join(', ') + (goals.length > 2 ? ' +' + (goals.length - 2) : '') : T('lineNone'));
+  return T('lineTpl').replace('{g}', gameName(id)).replace('{goals}', goalsTxt).replace('{short}', String(plan.shortCount || 0)).replace('{days}', String(plan.days || 0)).replace('{d}', '2026-12-16');
+}
+function buildShareLine(){
+  var wrap = E('section', { cls:'rline', attrs:{ id:'shareLineCard' } });
+  wrap.appendChild(E('button', { cls:'btn-line', text:T('copyLineBtn'), attrs:{ type:'button', 'data-act2':'copy-line' } }));
+  wrap.appendChild(E('p', { cls:'rl-txt', text:oneLineText() }));
+  return wrap;
+}
+function buildAssist(plan, roster, id, m, now){
+  var root = E('div', { cls:'assist' });
+  var cnt = rosterCount(roster);
+  if (m && m.kind !== 'custom' && cnt > 0){
+    var rb = E('div', { cls:'resume-box', attrs:{ id:'resumeBox' } });
+    rb.appendChild(E('span', { cls:'rb-k', text:T('resumeK') }));
+    rb.appendChild(E('button', { cls:'rb-btn', text:T('resumeBtn').replace('{g}', gameName(id)), attrs:{ type:'button', 'data-act2':'resume' } }));
+    root.appendChild(rb);
+  }
+  var nm = firstCharName(id, roster);
+  var task;
+  if (!m || m.kind === 'custom') task = T('taskPick');
+  else if (cnt > 0 && plan && plan.shortCount > 0) task = state.todayOnly ? T('taskToday').replace('{n}', String(plan.shortCount)) : T('taskPlan').replace('{name}', nm).replace('{n}', String(plan.shortCount));
+  else task = T('taskPick');
+  root.appendChild(E('p', { cls:'today-line', attrs:{ id:'todayLine' }, text:T('todayOne').replace('{task}', task) }));
+  if (m && m.kind !== 'custom' && cnt === 0){
+    root.appendChild(E('button', { cls:'btn-example', attrs:{ type:'button', 'data-act2':'example' }, text:T('exampleBtn') + ' — ' + T('exampleSub') }));
+  }
+  root.appendChild(buildShareLine());
+  return root;
+}
+function exampleFill(){
+  var g = state.game, m = metaOf(g);
+  if (!m || m.kind === 'custom') return;
+  ensureGameState(g);
+  var slot = defaultSlot(g);
+  saveSlot(g, 0, slot);
+  state.open[g][0] = true;
+  markDirty();
+  render();
+  var line = document.getElementById('todayLine');
+  if (line) line.textContent = T('todayOne').replace('{task}', T('exampleDone').replace('{name}', charNameOfSlot(g, slot)));
+}
+var undoFn = null, undoTimer = null;
+function hideUndo(){
+  undoFn = null;
+  if (undoTimer){ clearTimeout(undoTimer); undoTimer = null; }
+  var el = document.getElementById('undoToast');
+  if (el) el.hidden = true;
+}
+function showUndo(msg, fn){
+  try {
+    var el = document.getElementById('undoToast');
+    if (!el){
+      el = E('div', { cls:'undo-toast', attrs:{ id:'undoToast', role:'status' } });
+      el.appendChild(E('span', { cls:'ut-tx', attrs:{ id:'undoTx' } }));
+      el.appendChild(E('button', { cls:'ut-btn', attrs:{ type:'button', 'data-act2':'undo' }, text:T('undoBtn') }));
+      document.body.appendChild(el);
+    }
+    var tx = document.getElementById('undoTx');
+    if (tx) tx.textContent = msg;
+    el.hidden = false;
+    undoFn = fn || null;
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = setTimeout(function(){ hideUndo(); }, 3800);
+  } catch (e) {}
+}
+function undoApply(){ var f = undoFn; hideUndo(); if (typeof f === 'function'){ try { f(); } catch (e) {} } }
+
+/* 리딤코드 1탭: 공식 페이지에 코드를 미리 채워 연다 (비공식 대리 로그인 아님) */
+function prefillRedeemUrl(game, code){
+  if (!code || typeof code !== 'string' || code.length > 40) return '';
+  var c = encodeURIComponent(code);
+  if (game === 'genshin') return 'https://genshin.hoyoverse.com/en/gift?code=' + c;
+  if (game === 'hsr') return 'https://hsr.hoyoverse.com/gift?code=' + c;
+  if (game === 'zzz') return 'https://zenless.hoyoverse.com/redemption?code=' + c;
+  return '';
+}
+function codeDdayInfo(item){
+  if (!item || !item.exp) return { text:T('rdNoExp'), cls:' na' };
+  var p = item.exp.split('-');
+  var exp = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  var n = currentNow();
+  var today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  var d = Math.round((exp.getTime() - today.getTime()) / 86400000);
+  if (d > 0) return { text:T('rdDday').replace('{n}', String(d)), cls: d <= 3 ? ' soon' : '' };
+  if (d === 0) return { text:T('rdToday'), cls:' today' };
+  return { text:T('rdPast'), cls:' past' };
+}
+function buildIcsBox(){
+  var wrap = E('div', { cls:'ics-box', attrs:{ id:'icsBox' } });
+  wrap.appendChild(E('button', { cls:'btn-ics', text:T('icsBtn'), attrs:{ type:'button', 'data-act2':'ics-add' } }));
+  wrap.appendChild(E('span', { cls:'ics-note', text:T('icsNote') }));
+  return wrap;
+}
+function icsDateStr(d){
+  function p(x){ return (x < 10 ? '0' : '') + x; }
+  return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + 'T' + p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + 'Z';
+}
+function icsEsc(s){ return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+function icsText(){
+  var now = currentNow();
+  var start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7, 9, 0, 0);
+  var end = new Date(start.getTime() + 30 * 60 * 1000);
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Game Master//Check//KO', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    'UID:game-master-check-' + start.getTime() + '@local', 'DTSTAMP:' + icsDateStr(now), 'DTSTART:' + icsDateStr(start), 'DTEND:' + icsDateStr(end),
+    'SUMMARY:' + icsEsc(T('icsWhat')), 'DESCRIPTION:' + icsEsc(T('icsDetail')),
+    'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(T('icsWhat')), 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+}
+function icsDownload(){
+  try {
+    if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return false;
+    var blob = new Blob([icsText()], { type:'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var d = currentNow();
+    function p(x){ return (x < 10 ? '0' : '') + x; }
+    var a = document.createElement('a');
+    a.href = url; a.download = 'game-master-check-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.ics';
+    document.body.appendChild(a);
+    try { if (a.click) a.click(); } catch (e) {}
+    document.body.removeChild(a);
+    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e2) {} }, 1500);
+    return true;
+  } catch (e3) { return false; }
+}
+
+/* UX-2026-12-16 */
+function buildCodeCard(item, gameId){
   var card = E('article', { cls:'code-card', attrs:{ 'data-code': item.code } });
   var top = E('div', { cls:'cc-top' });
   item.tags.forEach(function(tg){
     top.appendChild(E('span', { cls:'cc-tag rw-tag' + (tg.c ? ' ' + tg.c : ''), text: LX4(tg.t) }));
   });
   card.appendChild(top);
+  var ddy = codeDdayInfo(item);
+  top.appendChild(E('span', { cls:'cc-dday' + ddy.cls, text: ddy.text }));
   card.appendChild(E('code', { cls:'cc-code', text: item.code }));
   card.appendChild(E('p', { cls:'cc-rw', text: LX4(item.rw) }));
   var act = E('div', { cls:'cc-act' });
   act.appendChild(E('button', { cls:'btn-copy', text:T('copyBtn'), attrs:{ type:'button', 'data-copy': item.code } }));
   var used = getUsed(item.code);
   act.appendChild(E('button', { cls:'btn-used' + (used ? ' on' : ''), text: used ? T('btnUsedDone') : T('btnUsed'), attrs:{ type:'button', 'data-used': item.code, 'aria-pressed': used ? 'true' : 'false' } }));
+  var fillUrl = prefillRedeemUrl(gameId, item.code);
+  if (fillUrl && !used) act.appendChild(E('a', { cls:'cc-fill', text:T('fillBtn'), attrs:{ href: fillUrl, target:'_blank', rel:'noopener noreferrer', 'data-fill': item.code } }));
   act.appendChild(E('a', { cls:'cc-link', text:T('openRedeemPage'), attrs:{ href: item.url } }));
   card.appendChild(act);
   return card;
@@ -2771,6 +3019,7 @@ function buildRedeemOther(m){
   var card = E('div', { cls:'code-card' });
   card.appendChild(E('code', { cls:'cc-code', text:gameName(state.game) }));
   card.appendChild(E('p', { cls:'cc-rw', text:T('pendingCodes') }));
+  if (state.game === 'wuwa') card.appendChild(E('p', { cls:'cc-rw rd-wuwa', text:T('rdWuwaHowto') }));
   var op = OFFICIAL_PAGES[state.game];
   if (op){
     var act = E('div', { cls:'cc-act' });
@@ -2778,12 +3027,13 @@ function buildRedeemOther(m){
     card.appendChild(act);
   }
   root.appendChild(card);
+  root.appendChild(buildIcsBox());
   return root;
 }
 function buildRedeemView(){
   var g = state.game;
   var mv = metaOf(g);
-  if (!mv || (mv.kind !== 'genshin' && mv.kind !== 'zzz')) return buildRedeemOther(mv);
+  if (!mv || (mv.kind !== 'genshin' && mv.kind !== 'zzz' && mv.kind !== 'hsr')) return buildRedeemOther(mv);
   var root = E('div');
   var head = bh(T('rdTitle'), '');
   head.appendChild(E('span', { cls:'rd-stamp', text:T('rdStamp') }));
@@ -2791,19 +3041,31 @@ function buildRedeemView(){
   root.appendChild(E('p', { cls:'lead', text:T('rdLead') }));
   var seg = E('div', { cls:'seg', attrs:{ role:'tablist', 'aria-label':T('rdTitle') } });
   seg.appendChild(E('button', { text:T('rdGenshinName'), attrs:{ type:'button', role:'tab', 'data-game':'genshin', 'aria-selected': g === 'genshin' ? 'true' : 'false' } }));
+  seg.appendChild(E('button', { text:T('gHsr'), attrs:{ type:'button', role:'tab', 'data-game':'hsr', 'aria-selected': g === 'hsr' ? 'true' : 'false' } }));
   seg.appendChild(E('button', { text:T('rdZzzName'), attrs:{ type:'button', role:'tab', 'data-game':'zzz', 'aria-selected': g === 'zzz' ? 'true' : 'false' } }));
   root.appendChild(seg);
 
-  var isGI = g === 'genshin';
+  var isGI = g === 'genshin', isHsr = g === 'hsr';
   var sum = E('div', { cls:'rd-sum' });
-  sum.appendChild(E('b', { text:T(isGI ? 'rdSumGi' : 'rdSumZzz') }));
-  sum.appendChild(E('span', { text:T(isGI ? 'rdSumGiSub' : 'rdSumZzzSub') }));
+  sum.appendChild(E('b', { text:T(isGI ? 'rdSumGi' : (isHsr ? 'rdSumHsr' : 'rdSumZzz')) }));
+  sum.appendChild(E('span', { text:T(isGI ? 'rdSumGiSub' : (isHsr ? 'rdSumHsrSub' : 'rdSumZzzSub')) }));
   root.appendChild(sum);
 
-  var list = isGI ? RD.genshin : RD.zzz;
-  list.forEach(function(item){ root.appendChild(buildCodeCard(item)); });
-  root.appendChild(buildExpired(isGI ? RD.genshinExpired : RD.zzzExpired, isGI ? 'expGi' : 'expZzz'));
-  root.appendChild(E('div', { cls:'rd-more', text:T('rdHowto') }));
+  var list = isGI ? RD.genshin : (isHsr ? RD.hsr : RD.zzz);
+  list.forEach(function(item){ root.appendChild(buildCodeCard(item, g)); });
+  if (!list.length){
+    var pc = E('div', { cls:'code-card' });
+    pc.appendChild(E('p', { cls:'cc-rw', text:T('pendingCodes') }));
+    if (isHsr) pc.appendChild(E('p', { cls:'cc-rw', text:T('rdHsrNote') }));
+    var pact = E('div', { cls:'cc-act' });
+    if (isHsr) pact.appendChild(E('a', { cls:'cc-link', text:T('openOfficial'), attrs:{ href:'https://hsr.hoyoverse.com/gift', target:'_blank', rel:'noopener noreferrer' } }));
+    pc.appendChild(pact);
+    root.appendChild(pc);
+  }
+  if (!isHsr) root.appendChild(buildExpired(isGI ? RD.genshinExpired : RD.zzzExpired, isGI ? 'expGi' : 'expZzz'));
+  root.appendChild(E('div', { cls:'rd-more', text:T(isHsr ? 'rdHowtoHsr' : 'rdHowto') }));
+
+  root.appendChild(buildIcsBox());
 
   var off = E('div', { cls:'official-links foot-note' });
   off.appendChild(document.createTextNode('✓ '));
@@ -3070,7 +3332,14 @@ function switchGame(g){
 function switchTab(t){ if (['calc','redeem','guide','mastery'].indexOf(t) < 0) return; state.tab = t; ssSet('hp.tab', t); render(); }
 function switchLang(l){ if (LANGS.indexOf(l) < 0) return; setLang(l); markDirty(); render(); }
 function toggleOpen(g, i){ if (i < 0 || i > 3) return; ensureGameState(g); state.open[g][i] = !state.open[g][i]; render(); }
-function removeSlot(g, i){ if (i < 0 || i > 3) return; ensureGameState(g); saveSlot(g, i, null); state.open[g][i] = false; markDirty(); render(); }
+function removeSlot(g, i){
+  if (i < 0 || i > 3) return;
+  ensureGameState(g);
+  var prevSlot = null;
+  try { var rr = loadRoster(g); prevSlot = rr[i] ? JSON.parse(JSON.stringify(rr[i])) : null; } catch (e) { prevSlot = null; }
+  saveSlot(g, i, null); state.open[g][i] = false; markDirty(); render();
+  if (prevSlot) showUndo(T('undoDeleted'), function(){ saveSlot(g, i, prevSlot); markDirty(); render(); });
+}
 function addChar(g, id){
   if (typeof id !== 'string') return false;
   ensureGameState(g);
@@ -3585,6 +3854,21 @@ function onClick(e){
   if (a2){
     var how = a2.getAttribute('data-act2');
     var gid = a2.getAttribute('data-id');
+    if (how === 'copy-line'){
+      var rLine = copyText(oneLineText(), function(){ var cardL = document.getElementById('shareLineCard'); if (cardL) selectNodeText(cardL.querySelector ? cardL.querySelector('.rl-txt') : null); });
+      if (rLine && rLine.ok){ a2.classList.add('done'); a2.textContent = T('lineCopied'); setTimeout(function(){ a2.classList.remove('done'); a2.textContent = T('copyLineBtn'); }, 1800); }
+      else { a2.textContent = T('lineFail'); setTimeout(function(){ a2.textContent = T('copyLineBtn'); }, 2400); }
+      return;
+    }
+    if (how === 'resume'){ if (state.tab !== 'calc') state.tab = 'calc'; render(); var vc = document.getElementById('view-calc'); if (vc && vc.scrollIntoView){ try { vc.scrollIntoView({ block:'start' }); } catch (e) {} } return; }
+    if (how === 'example'){ exampleFill(); return; }
+    if (how === 'undo'){ undoApply(); return; }
+    if (how === 'ics-add'){
+      var okIcs = icsDownload();
+      a2.textContent = okIcs ? T('icsDone') : T('icsFail');
+      setTimeout(function(){ a2.textContent = T('icsBtn'); }, 2200);
+      return;
+    }
     if (how === 'mgr'){ state.mgr = !state.mgr; state.confirm = ''; render(); return; }
     if (how === 'mgr-close'){ state.mgr = false; state.confirm = ''; render(); return; }
     if (how === 'fav'){ toggleFav(gid); state.confirm = ''; render(); return; }
@@ -3602,7 +3886,19 @@ function onClick(e){
     }
     if (how === 'cg-edit'){ if (isValidGame(gid)){ state.game = gid; ensureGameState(gid); lsSet('hp.game', gid); } state.confirm = ''; render(); return; }
     if (how === 'cg-del'){
-      if (state.confirm === 'del:' + gid){ cgDelete(gid); state.confirm = ''; if (!isValidGame(state.game)) state.game = 'genshin'; render(); return; }
+      if (state.confirm === 'del:' + gid){
+        var savedCg = null;
+        try { savedCg = cgGet(gid); } catch (e) { savedCg = null; }
+        cgDelete(gid); state.confirm = ''; if (!isValidGame(state.game)) state.game = 'genshin'; render();
+        if (savedCg){
+          showUndo(T('undoDeleted'), function(){
+            cgPut(gid, savedCg);
+            var l2 = cgIds(); if (l2.indexOf(gid) < 0){ l2.push(gid); lsSet('hp.cgl', JSON.stringify(l2)); }
+            markDirty(); render();
+          });
+        }
+        return;
+      }
       state.confirm = 'del:' + gid; render(); return;
     }
     if (how === 'cg-preset'){
@@ -3618,9 +3914,19 @@ function onClick(e){
     }
     if (how === 'cg-delmat'){
       var miD = Number(a2.getAttribute('data-mi'));
-      var cgD = cgGet(state.game);
-      if (cgD && miD >= 0 && miD < cgD.m.length){ cgD.m.splice(miD, 1); cgPut(state.game, cgD); }
-      render(); return;
+      var gidD = state.game;
+      var cgD = cgGet(gidD);
+      var rmMat = null;
+      if (cgD && miD >= 0 && miD < cgD.m.length){ rmMat = JSON.parse(JSON.stringify(cgD.m[miD])); cgD.m.splice(miD, 1); cgPut(gidD, cgD); }
+      render();
+      if (rmMat){
+        showUndo(T('undoDeleted'), function(){
+          var c2 = cgGet(gidD); if (!c2) return;
+          if (miD >= 0 && miD <= c2.m.length) c2.m.splice(miD, 0, rmMat); else c2.m.push(rmMat);
+          cgPut(gidD, c2); markDirty(); render();
+        });
+      }
+      return;
     }
     if (how === 'backup-open'){ openBackup(); return; }
     if (how === 'backup-close'){ closeBackup(); return; }
@@ -4790,6 +5096,153 @@ window.HP = {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
+/*PWA-JS-START*/
+/* 공개 웹 PWA 도우미 — 홈 화면 설치 칩 · iOS/인앱 브라우저 안내 · Service Worker 등록
+   공개 웹(dist)에만 들어간다. 미니앱 버전에는 넣지 않는다.
+   외부 요청 0 · 개인정보 0 · 동작 감지만 하고 아무것도 전송하지 않는다. */
+(function () {
+  'use strict';
+  var CFG = {"id": "planner", "theme": "#2a2550"};
+  if (!CFG) return;
+  var STR = {
+    ko: { install: '📲 앱으로 설치', ios: '공유(□↑) → 홈 화면에 추가로 앱처럼 써요', inapp: '카톡 등 인앱 브라우저예요 · 사파리/크롬으로 열기: 우측 상단 ⋯ 메뉴', close: '닫기', copy: '링크 복사', copied: '복사됨', copyFail: '주소창의 링크를 복사해 사파리/크롬에 붙여넣어 주세요' },
+    en: { install: '📲 Install app', ios: 'Share (□↑) → Add to Home Screen to use it like an app', inapp: 'In-app browser · Open in Safari/Chrome: top-right ⋯ menu', close: 'Close', copy: 'Copy link', copied: 'Copied', copyFail: 'Copy the address bar link and paste it in Safari/Chrome' },
+    ja: { install: '📲 アプリとしてインストール', ios: '共有(□↑) → ホーム画面に追加でアプリのように使えます', inapp: 'アプリ内ブラウザです · Safari/Chromeで開く：右上の ⋯ メニュー', close: '閉じる', copy: 'リンクをコピー', copied: 'コピーしました', copyFail: 'アドレスバーのリンクをコピーしてSafari/Chromeに貼り付けてください' },
+    zh: { install: '📲 安装为应用', ios: '分享(□↑) → 添加到主屏幕，像应用一样使用', inapp: '应用内浏览器 · 在 Safari/Chrome 中打开：右上角 ⋯ 菜单', close: '关闭', copy: '复制链接', copied: '已复制', copyFail: '请复制地址栏链接并粘贴到 Safari/Chrome' }
+  };
+  function pickLang() {
+    var l = '';
+    try { l = String((document.documentElement && document.documentElement.getAttribute && document.documentElement.getAttribute('lang')) || '').toLowerCase(); } catch (e) {}
+    if (!l) { try { l = String(navigator.language || '').toLowerCase(); } catch (e2) {} }
+    if (l.indexOf('zh') === 0) return 'zh';
+    if (l.indexOf('ja') === 0) return 'ja';
+    if (l.indexOf('en') === 0) return 'en';
+    return 'ko';
+  }
+  var LANG = pickLang();
+  function S(k) { return (STR[LANG] && STR[LANG][k]) || STR.ko[k]; }
+  function safe(fn) { try { fn(); } catch (e) {} }
+  function store(key, val) { try { if (val === undefined) return window.localStorage.getItem(key); window.localStorage.setItem(key, val); } catch (e) {} return null; }
+
+  function registerSW() {
+    safe(function () {
+      if (typeof navigator === 'undefined' || !navigator.serviceWorker) return;
+      if (typeof location === 'undefined') return;
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  function isStandalone() {
+    var r = false;
+    safe(function () {
+      if (window.navigator && window.navigator.standalone === true) r = true;
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) r = true;
+      if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) r = true;
+    });
+    return r;
+  }
+  function ua() { try { return String(navigator.userAgent || ''); } catch (e) { return ''; } }
+
+  var deferred = null;
+  var chipEl = null;
+
+  function closeChip() { safe(function () { store('pwa.chip.dismiss', '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
+
+  function copyLink(btn) {
+    var url = '';
+    try { url = String(location.href); } catch (e) { return; }
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select(); try { ta.setSelectionRange(0, url.length); } catch (e2) {}
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e3) { ok = false; }
+    try { btn.textContent = ok ? S('copied') : S('copyFail'); } catch (e4) {}
+  }
+
+  function mountChip(kind, onClick) {
+    safe(function () {
+      if (chipEl || !document.body) return;
+      var st = document.getElementById('pwaChipStyle');
+      if (!st) {
+        st = document.createElement('style');
+        st.setAttribute('id', 'pwaChipStyle');
+        st.textContent = '#pwaChip{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:520px;margin:0 auto;padding:8px 8px 8px 14px;border-radius:16px;background:#17191f;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 14px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
+          '#pwaChip .pwa-tx{flex:1;min-width:0;word-break:keep-all}' +
+          '#pwaChip button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;font:700 14px/1.2 inherit;cursor:pointer}' +
+          '#pwaChip .pwa-go{background:#ffd54a;color:#17191f;white-space:nowrap}' +
+          '#pwaChip .pwa-x{background:transparent;color:#fff;padding:0;font-size:18px}';
+        (document.head || document.documentElement || document.body).appendChild(st);
+      }
+      chipEl = document.createElement('div');
+      chipEl.setAttribute('id', 'pwaChip');
+      chipEl.setAttribute('role', 'region');
+      chipEl.setAttribute('aria-label', 'PWA');
+      var tx = document.createElement('span');
+      tx.setAttribute('class', 'pwa-tx');
+      tx.textContent = kind === 'install' ? S('install') : kind === 'ios' ? S('ios') : S('inapp');
+      chipEl.appendChild(tx);
+      if (kind === 'install' && onClick) {
+        var go = document.createElement('button');
+        go.setAttribute('type', 'button'); go.setAttribute('class', 'pwa-go'); go.textContent = S('install');
+        go.addEventListener('click', function () { onClick(); });
+        chipEl.appendChild(go);
+      }
+      if (kind === 'inapp') {
+        var cp = document.createElement('button');
+        cp.setAttribute('type', 'button'); cp.setAttribute('class', 'pwa-go'); cp.textContent = S('copy');
+        cp.addEventListener('click', function () { copyLink(cp); });
+        chipEl.appendChild(cp);
+      }
+      var x = document.createElement('button');
+      x.setAttribute('type', 'button'); x.setAttribute('class', 'pwa-x'); x.setAttribute('aria-label', S('close')); x.textContent = '✕';
+      x.addEventListener('click', closeChip);
+      chipEl.appendChild(x);
+      document.body.appendChild(chipEl);
+    });
+  }
+
+  function init() {
+    safe(registerSW);
+    if (!document || !document.body) return;
+    if (isStandalone()) return;
+    if (store('pwa.chip.dismiss') === '1') return;
+    var u = ua();
+    var inapp = /KAKAOTALK|FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Snapchat|TikTok|MicroMessenger/i.test(u);
+    if (inapp) { mountChip('inapp'); return; }
+    var ios = /iPhone|iPad|iPod/i.test(u);
+    if (ios) { mountChip('ios'); return; }
+    /* Android·PC(크로미움): 설치 이벤트가 오면 설치 버튼 칩을 띄운다 */
+    safe(function () {
+      window.addEventListener('beforeinstallprompt', function (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+        deferred = ev;
+        if (store('pwa.chip.dismiss') === '1' || isStandalone()) return;
+        mountChip('install', function () {
+          safe(function () {
+            if (!deferred) return;
+            deferred.prompt();
+            var p = deferred.userChoice;
+            deferred = null;
+            if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl);
+            chipEl = null;
+            if (p && p.then) p.then(function () {}, function () {});
+          });
+        });
+      });
+      window.addEventListener('appinstalled', function () { if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; });
+    });
+  }
+
+  if (typeof document !== 'undefined' && document && document.addEventListener) document.addEventListener('DOMContentLoaded', init);
+  safe(function () { if (document && (document.readyState === 'interactive' || document.readyState === 'complete')) init(); });
+})();
+
+/*PWA-JS-END*/
 </script>
 </body>
 </html>
