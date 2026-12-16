@@ -804,6 +804,49 @@ html[data-theme="light"] .msmodal,html[data-theme="light"] .bkmodal{ background:
 .btn-top:active{transform:scale(.95)}
 @media (min-width:900px){ .btn-top{right:max(18px, calc(50% - 566px)); bottom:calc(96px + env(safe-area-inset-bottom))} }
 
+/* ── 2026-12-16 ⭐ 즐겨찾기 모아보기 (캐릭터·성유물 · 오늘 필요한 파밍 재료 · 진행률) ── */
+.favbtn{flex:none;width:44px;height:44px;min-width:44px;padding:0;border-radius:12px;border:1px solid var(--line2);
+  background:var(--card);color:var(--muted);font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.favbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.favbtn:active{transform:scale(.95)}
+.favblock{margin-top:14px;padding:14px 15px 13px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.favblock .bh{margin-bottom:8px}
+.favchars{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.favchar{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);font-size:12px;font-weight:800;line-height:1.35}
+.favprog .favprog-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.favprog .fk{font-size:12px;font-weight:800;color:var(--muted)}
+.favprog .fv{font-family:var(--num);font-size:20px;font-weight:800;color:var(--accent)}
+.favbar{height:7px;margin-top:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.favbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px}
+.favprog-s{margin:5px 0 0;font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.45}
+.favmats{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.favmats-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:12.5px;font-weight:800}
+.favmats-h .fcnt{font-size:11.5px;color:var(--muted);font-weight:700}
+.favchips{display:flex;flex-direction:column;gap:5px}
+.favmat{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.favmat b{font-size:12px;font-weight:800;line-height:1.35;min-width:0;word-break:keep-all}
+.favmat small{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--accent);white-space:nowrap}
+.favmore,.favnone{margin:6px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+.favarts{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.favah{display:block;font-size:12.5px;font-weight:800;margin-bottom:6px}
+.favart{display:flex;align-items:center;gap:8px;padding:5px 0 5px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--line);margin-bottom:5px}
+.favart-t{flex:1;min-width:0;font-size:12px;font-weight:700;line-height:1.4;color:var(--ink)}
+
+/* ── 2026-12-16 긴 안내문 → SVG 미니 도식 ── */
+.dayflow{margin-top:4px}
+.dayflow-svg{display:block;width:100%;max-width:360px;height:auto}
+.df-b{fill:var(--card2);stroke:var(--line2);stroke-width:1.4}
+.df-b.on{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8}
+.df-t{font-size:9px;font-weight:800;fill:var(--ink2)}
+.df-b.on + .df-t, .df-b.on ~ .df-t{fill:var(--ink)}
+.df-a,.af-a{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ainote .aiflow{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.aiflow-svg{display:block;width:100%;max-width:330px;height:auto}
+.af-b{fill:var(--card2);stroke:var(--line2);stroke-width:1.4}
+.af-b.on{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8}
+.af-t{font-size:9.5px;font-weight:800;fill:var(--ink2)}
+.aiflow-kw{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.5}
+
 </style>
 </head>
 <body>
@@ -2126,6 +2169,36 @@ def('planEmptyCg','재료를 추가하면 파밍 횟수가 여기에 나와요.'
 def('matEmptyCg','재료를 추가하면 필요·보유·부족이 여기에 정리돼요.','Add materials to list needed, owned and missing amounts.','素材を追加すると必要・所持・不足がここに整理されます。','添加材料后，这里会整理需要·拥有·缺少。');
 def('noStamina','이 게임은 스태미나가 없어요. 재료만 계산해요.','This game has no stamina; only materials are counted.','このゲームはスタミナがありません。素材のみ計算します。','这个游戏没有体力，只计算材料。');
 
+
+/* 2026-12-16 ⭐ 내 즐겨찾기 모아보기 (로스터·저장 성유물 · 오늘 필요한 파밍 재료 · 진행률) */
+def('favViewTitle', '⭐ 내 즐겨찾기 모아보기', '⭐ My favourites at a glance', '⭐ お気に入りまとめ', '⭐ 我的收藏一览');
+def('favViewSub', '즐겨찾기 {n}개 · 오늘 필요한 파밍 재료', '{n} favourites · needed farming today', 'お気に入り{n}件・今日必要なファーム素材', '收藏 {n} 个 · 今日所需刷取材料');
+def('favViewEmpty', '캐릭터·저장 성유물의 ☆를 누르면 여기에 오늘 필요한 파밍 재료와 진행률이 모여요.', 'Tap ☆ on a character or saved artifact to gather today’s needed materials and progress here.', 'キャラ・保存聖遺物の☆を押すと、今日必要なファーム素材と進捗がここにまとまります。', '点击角色或已保存圣遗物的☆，今日所需材料与进度就会汇总在这里。');
+def('favCharAdd', '즐겨찾기 추가: {name}', 'Add to favourites: {name}', 'お気に入りに追加：{name}', '添加到收藏：{name}');
+def('favCharRemove', '즐겨찾기 해제: {name}', 'Remove from favourites: {name}', 'お気に入り解除：{name}', '取消收藏：{name}');
+def('favArtAdd', '성유물 즐겨찾기 추가: {part}', 'Favourite this artifact: {part}', '聖遺物をお気に入りに追加：{part}', '收藏该圣遗物：{part}');
+def('favArtRemove', '성유물 즐겨찾기 해제: {part}', 'Remove artifact favourite: {part}', '聖遺物のお気に入り解除：{part}', '取消圣遗物收藏：{part}');
+def('favProgress', '진행률', 'Progress', '進捗率', '进度率');
+def('favPct', '{p}%', '{p}%', '{p}%', '{p}%');
+def('favProgSub', '보유 {own} / 필요 {need} · 부족 재료 {kinds}종', 'Owned {own} / needed {need} · {kinds} materials short', '所持 {own} / 必要 {need}・不足素材 {kinds}種', '拥有 {own} / 需要 {need} · 缺少材料 {kinds}种');
+def('favTodayMats', '오늘 필요한 파밍 재료', 'Farming materials needed today', '今日必要なファーム素材', '今日所需刷取材料');
+def('favMatCount', '{n}종', '{n} kinds', '{n}種', '{n}种');
+def('favMatShort', '부족 {short} / 필요 {need}', 'Short {short} / need {need}', '不足 {short} / 必要 {need}', '缺 {short} / 需 {need}');
+def('favNoMats', '지금은 부족한 재료가 없어요. 모두 모았어요!', 'Nothing is short right now — all set!', 'いま不足している素材はありません。全部集まりました！', '目前没有缺少的材料，都齐了！');
+def('favNoMatsTodayOnly', '오늘 열리는 비경에 필요한 부족 재료가 없어요. 필터를 끄면 전체를 볼 수 있어요.', 'No short materials in domains open today. Turn off the filter to see all.', '今日開放の秘境に必要な不足素材はありません。フィルターをオフにすると全体が見られます。', '今天开放的秘境中没有所需缺少材料。关闭筛选可查看全部。');
+def('favMore', '{n}종 더', '{n} more', '他{n}種', '还有{n}种');
+def('favArts', '즐겨찾기 성유물 {n}개', 'Favourite artifacts ({n})', 'お気に入り聖遺物 {n}個', '收藏的圣遗物 {n}个');
+def('favArtLine', '{part} · {main} · CV {grade} · 점수 {score}', '{part} · {main} · CV {grade} · score {score}', '{part}・{main}・CV {grade}・スコア {score}', '{part} · {main} · CV {grade} · 分数 {score}');
+def('favAria', '즐겨찾기 모아보기', 'Favourites at a glance', 'お気に入りまとめ', '收藏一览');
+
+
+/* 2026-12-16 긴 안내문 → SVG 미니 도식 + 1줄 키워드 */
+def('todayEmptyGiKw', '캐릭터를 추가하면 오늘 열리는 비경을 바로 보여드려요', 'Add a character to see which domains open today', 'キャラを追加すると今日開く秘境がすぐわかります', '添加角色后即可看到今天开放的秘境');
+def('aiS1', '캐릭터·부족 재료', 'Character·short', 'キャラ・不足素材', '角色·缺少材料');
+def('aiS2', '질문 문장 복사', 'Copy question', '質問文をコピー', '复制提问');
+def('aiS3', '챗봇에 붙여넣기', 'Paste in chatbot', 'チャットに貼付', '粘贴到对话');
+def('aiNoteKw', '복사한 문장을 원하는 챗봇에 붙여넣기 · 외부 전송 없음', 'Paste the copied text into any chatbot · nothing sent automatically', 'コピーした文を好きなチャットに貼り付け・外部送信なし', '将复制的文字粘贴到任意对话 · 不会自动外传');
+
 /* 2026-12-16 무마찰 UX · 리딤 1탭 · .ics 어휘 */
 def('resumeK', '어제 하던 거 이어서', 'Continue where you left off', '前回の続きから', '继续上次查看');
 def('resumeBtn', '{g} 육성 이어서 보기 →', 'Open your {g} build →', '{g}の育成を続けて見る →', '继续查看{g}养成 →');
@@ -2853,6 +2926,35 @@ function todayFilterBar(isGI, roster){
   return bar;
 }
 
+/* 2026-12-16 긴 안내문 → 인라인 SVG 3~4컷 흐름 + 1줄 키워드 */
+function dayFlowSvg(wd){
+  var labels = [T('todayRot1'), T('todayRot2'), T('todayRot3'), T('todayRot0')];
+  var active = wd === 0 ? 3 : ((wd === 1 || wd === 4) ? 0 : ((wd === 2 || wd === 5) ? 1 : 2));
+  var xs = [1, 94, 187, 280], w = 78;
+  var svg = S('svg', { 'class':'dayflow-svg', viewBox:'0 0 360 40', 'aria-hidden':'true' });
+  for (var i = 0; i < 4; i++){
+    svg.appendChild(S('rect', { x:xs[i], y:3, width:w, height:34, rx:10, 'class':'df-b' + (i === active ? ' on' : '') }));
+    var tx = S('text', { x: xs[i] + w / 2, y: 25, 'text-anchor':'middle', 'class':'df-t' });
+    tx.textContent = labels[i] + (i === active ? ' · ' + T('todayRotNow') : '');
+    svg.appendChild(tx);
+    if (i < 3) svg.appendChild(S('path', { d:'M' + (xs[i] + w + 1) + ' 20h7m0 0-2.6-2.6M' + (xs[i] + w + 8) + ' 20l-2.6 2.6', 'class':'df-a' }));
+  }
+  return E('div', { cls:'dayflow' }, [ svg ]);
+}
+function aiFlowEl(){
+  var labels = [T('aiS1'), T('aiS2'), T('aiS3')];
+  var xs = [1, 114, 227], w = 100;
+  var svg = S('svg', { 'class':'aiflow-svg', viewBox:'0 0 328 42', 'aria-hidden':'true' });
+  for (var i = 0; i < 3; i++){
+    svg.appendChild(S('rect', { x:xs[i], y:3, width:w, height:36, rx:10, 'class':'af-b' + (i === 1 ? ' on' : '') }));
+    var tx = S('text', { x: xs[i] + w / 2, y: 26, 'text-anchor':'middle', 'class':'af-t' });
+    tx.textContent = labels[i];
+    svg.appendChild(tx);
+    if (i < 2) svg.appendChild(S('path', { d:'M' + (xs[i] + w + 1) + ' 21h9m0 0-3.2-3.2M' + (xs[i] + w + 10) + ' 21l-3.2 3.2', 'class':'af-a' }));
+  }
+  return E('span', { cls:'aiflow' }, [ svg, E('span', { cls:'aiflow-kw', text:T('aiNoteKw') }) ]);
+}
+
 function buildToday(plan, wd, isGI, now){
   var sec = E('section', { cls:'today', attrs:{ 'aria-label':T('todayTag') } });
   var dateStr = now ? (now.getMonth() + 1) + '.' + now.getDate() : '';
@@ -2876,8 +2978,8 @@ function buildToday(plan, wd, isGI, now){
       sec.appendChild(list);
       sec.appendChild(E('p', { cls:'tnote', text:T('todayNoteGi') }));
     } else {
-      sec.appendChild(E('p', { cls:'tnote first', text:T('todayEmptyGi') }));
-      sec.appendChild(weekStrip(null, wd, true));
+      sec.appendChild(E('p', { cls:'tnote first', text:T('todayEmptyGiKw') }));
+      sec.appendChild(dayFlowSvg(wd));
     }
   } else {
     var tl = E('div', { cls:'today-list' });
@@ -2900,6 +3002,7 @@ function giSlotNode(s, i, open){
     E('b', { text:N(ch.name) }),
     E('span', { text:'★' + (ch.rar || 5) + ' · ' + N(ch.el) + ' · ' + N(ch.wtype) + ' · ' + N(ch.region) + (ch.mark ? ' · ' + T('newTag', { v:ch.mark }) : '') })
   ]));
+  top.appendChild(favSlotBtn(state.game, i, N(ch.name)));
   top.appendChild(E('button', { cls:'mini-btn', text: open ? T('collapseBtn') : T('editBtn'), attrs:{ type:'button', 'data-act':'toggle', 'data-i':String(i) } }));
   top.appendChild(E('button', { cls:'xbtn', attrs:{ type:'button', 'data-act':'rm', 'data-i':String(i), 'aria-label': T('removeAria', { name:N(ch.name) }) } }, [ ico('ic-x') ]));
   art.appendChild(top);
@@ -2968,6 +3071,7 @@ function zzSlotNode(s, i, open){
     E('b', { text:N(ag.name) }),
     E('span', { text:'S · ' + N(ag.el) + ' · ' + N(ag.role) + ' · ' + N(ag.region) + (ag.mark ? ' · ' + T('newTag', { v:ag.mark }) : '') })
   ]));
+  top.appendChild(favSlotBtn(state.game, i, N(ag.name)));
   top.appendChild(E('button', { cls:'mini-btn', text: open ? T('collapseBtn') : T('editBtn'), attrs:{ type:'button', 'data-act':'toggle', 'data-i':String(i) } }));
   top.appendChild(E('button', { cls:'xbtn', attrs:{ type:'button', 'data-act':'rm', 'data-i':String(i), 'aria-label': T('removeAria', { name:N(ag.name) }) } }, [ ico('ic-x') ]));
   art.appendChild(top);
@@ -3250,6 +3354,8 @@ function buildCalcView(now){
   var plan = compute(id, roster, now);
   var root = E('div');
   root.appendChild(buildAssist(plan, roster, id, m, now));
+  var favV = buildFavView(now);
+  if (favV) root.appendChild(favV);
   if (m.kind === 'ar') root.appendChild(buildArToday(m, now));
   else root.appendChild(buildToday(plan, plan.wd, m.kind === 'genshin', now));
   var cols = E('div', { cls:'cols' });
@@ -3708,7 +3814,8 @@ function render(){
   setText('mTitleA', T('titleA'));
   setText('mTitleB', T('titleB'));
   setText('copyPromptTxt', T('copyPrompt'));
-  setText('aiNote', T('aiNote'));
+  var ain = document.getElementById('aiNote');
+  if (ain){ clearNode(ain); ain.appendChild(aiFlowEl()); }
   setText('promptHint', T('manualCopy'));
   setText('pageFoot', T('pageFoot'));
   setText('feedbackBtnTxt', T('feedbackBtn'));
@@ -3805,8 +3912,9 @@ function removeSlot(g, i){
   ensureGameState(g);
   var prevSlot = null;
   try { var rr = loadRoster(g); prevSlot = rr[i] ? JSON.parse(JSON.stringify(rr[i])) : null; } catch (e) { prevSlot = null; }
+  var wasFav = isSlotFav(g, i); if (wasFav) lsDel(slotFavKey(g, i));
   saveSlot(g, i, null); state.open[g][i] = false; markDirty(); render();
-  if (prevSlot) showUndo(T('undoDeleted'), function(){ saveSlot(g, i, prevSlot); markDirty(); render(); });
+  if (prevSlot) showUndo(T('undoDeleted'), function(){ saveSlot(g, i, prevSlot); if (wasFav) lsSet(slotFavKey(g, i), '1'); markDirty(); render(); });
 }
 function addChar(g, id){
   if (typeof id !== 'string') return false;
@@ -3941,6 +4049,8 @@ var BK_PATTERNS = [
   /^hp\.cgl$/,
   /^hp\.cg\.c[1-9][0-9]?$/,
   /^hp\.fav\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)$/,
+  /^hp\.slotfav\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)\.[0-3]$/,
+  /^hp\.ginvfav\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)\.[A-Za-z0-9]{1,24}$/,
   /^hp\.slot\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)\.[0-3]$/,
   /^hp\.cur\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)$/,
   /^hp\.own\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)\..{1,80}$/,
@@ -3967,6 +4077,7 @@ function bkValOk(k, v){
   if (/^hp\.own\./.test(k)) return /^[0-9]{1,7}$/.test(v);
   if (/^hp\.cur\./.test(k)) return /^[0-9]{1,6}$/.test(v);
   if (/^hp\.fav\./.test(k)) return /^[1-9][0-9]?$/.test(v);
+  if (/^hp\.(slotfav|ginvfav)\./.test(k)) return v === '1';
   if (/^hp\.opt\./.test(k)) return v === '0' || v === '1';
   if (/^hp\.(used|mastery)\./.test(k)) return v === '1';
   if (/^hp\.(gear|ginv)\./.test(k)) return v.length <= 40000;
@@ -4344,6 +4455,8 @@ function onClick(e){
     if (how === 'gear-clear'){ gearClear(); return; }
     if (how === 'gear-copy'){ gearCopyLine(); return; }
     if (how === 'gear-del'){ gearDelete(gid); return; }
+    if (how === 'gear-fav'){ toggleGearFav(state.game, gid); return; }
+    if (how === 'slot-fav'){ toggleSlotFav(state.game, Number(a2.getAttribute('data-i'))); return; }
     if (how === 'copy-line'){
       var rLine = copyText(oneLineText(), function(){ var cardL = document.getElementById('shareLineCard'); if (cardL) selectNodeText(cardL.querySelector ? cardL.querySelector('.rl-txt') : null); });
       if (rLine && rLine.ok){ a2.classList.add('done'); a2.textContent = T('lineCopied'); setTimeout(function(){ a2.classList.remove('done'); a2.textContent = T('copyLineBtn'); }, 1800); }
@@ -4813,6 +4926,116 @@ function toggleFav(id){
   lsSet('hp.fav.' + id, String(mx + 1));
 }
 function setStart(id){ if (isValidGame(id)) lsSet('hp.start', id); }
+
+/* ── 2026-12-16 ⭐ 로스터 캐릭터·저장 성유물 즐겨찾기 (키 하나에 하나씩) ── */
+function slotFavKey(g, i){ return 'hp.slotfav.' + g + '.' + i; }
+function isSlotFav(g, i){ return lsGet(slotFavKey(g, i)) === '1'; }
+function toggleSlotFav(g, i){
+  if (!isValidGame(g) || !(i >= 0 && i <= 3)) return;
+  var k = slotFavKey(g, i);
+  if (lsGet(k) === '1') lsDel(k); else lsSet(k, '1');
+  markDirty(); render();
+}
+function gearFavKey(g, id){ return 'hp.ginvfav.' + g + '.' + id; }
+function isGearFav(g, id){ return lsGet(gearFavKey(g, id)) === '1'; }
+function toggleGearFav(g, id){
+  if (!isValidGame(g) || typeof id !== 'string' || !/^g[0-9]{6,16}$/.test(id)) return;
+  var k = gearFavKey(g, id);
+  if (lsGet(k) === '1') lsDel(k); else lsSet(k, '1');
+  markDirty(); render();
+}
+function favSlotBtn(g, i, name){
+  var on = isSlotFav(g, i);
+  return E('button', { cls:'favbtn' + (on ? ' on' : ''), text: on ? '★' : '☆', attrs:{ type:'button', 'data-act2':'slot-fav', 'data-i':String(i),
+    'aria-pressed': on ? 'true' : 'false', 'aria-label': T(on ? 'favCharRemove' : 'favCharAdd', { name: name }) } });
+}
+function buildFavView(now){
+  var g = state.game, m = metaOf(g);
+  if (!m || m.kind === 'custom') return null;
+  now = now || new Date();
+  var wd = now.getDay(), isGI = m.kind === 'genshin';
+  var roster = loadRoster(g);
+  var favIdx = [], favRoster = [null, null, null, null], arts = [];
+  for (var i = 0; i < 4; i++){
+    if (!roster[i] || !isSlotFav(g, i)) continue;
+    if (state.todayOnly && isGI && !giCharToday(roster[i], wd).ok) continue;
+    favIdx.push(i); favRoster[i] = roster[i];
+  }
+  var inv = gearInv(g);
+  for (var j = 0; j < inv.length; j++) if (isGearFav(g, inv[j].i)) arts.push(inv[j]);
+  var sec = E('section', { cls:'block favblock', attrs:{ 'aria-label': T('favAria') } });
+  sec.appendChild(bh(T('favViewTitle'), T('favViewSub', { n: favIdx.length + arts.length })));
+  if (!favIdx.length && !arts.length){
+    sec.appendChild(E('div', { cls:'emptynote', text:T('favViewEmpty') }));
+    return sec;
+  }
+  if (favIdx.length){
+    var prow = E('div', { cls:'favchars' });
+    favIdx.forEach(function(i){
+      prow.appendChild(E('span', { cls:'favchar' }, [ E('b', { text:'★ ' + charNameOfSlot(g, roster[i]) }) ]));
+    });
+    sec.appendChild(prow);
+    var plan = compute(g, favRoster, now);
+    var needT = 0, haveT = 0, shortKinds = 0, todayList = [];
+    var mdays = plan.matDays || {};
+    (plan.groups || []).forEach(function(gr){
+      (gr.items || []).forEach(function(it){
+        needT += (it.need || 0);
+        haveT += Math.min(it.own || 0, it.need || 0);
+        if ((it.short || 0) > 0){
+          shortKinds++;
+          var dd = mdays[it.name];
+          if (!dd || isOpen(dd, wd)) todayList.push(it);
+        }
+      });
+    });
+    var pct = needT ? Math.round(haveT * 100 / needT) : 0;
+    var prog = E('div', { cls:'favprog' });
+    prog.appendChild(E('div', { cls:'favprog-h' }, [
+      E('span', { cls:'fk', text:T('favProgress') }),
+      E('b', { cls:'fv', text:T('favPct', { p: pct }) })
+    ]));
+    var bar = E('div', { cls:'favbar', attrs:{ role:'progressbar', 'aria-valuemin':'0', 'aria-valuemax':'100', 'aria-valuenow':String(pct), 'aria-label':T('favProgress') } });
+    var fill = E('i'); if (fill.style) fill.style.width = pct + '%'; bar.appendChild(fill);
+    prog.appendChild(bar);
+    prog.appendChild(E('p', { cls:'favprog-s', text:T('favProgSub', { own: fmt(haveT), need: fmt(needT), kinds: shortKinds }) }));
+    sec.appendChild(prog);
+    var tbox = E('div', { cls:'favmats' });
+    tbox.appendChild(E('div', { cls:'favmats-h' }, [
+      E('b', { text:T('favTodayMats') }),
+      E('span', { cls:'fcnt', text:T('favMatCount', { n: todayList.length }) })
+    ]));
+    if (todayList.length){
+      var cwrap = E('div', { cls:'favchips' });
+      todayList.slice(0, 8).forEach(function(it){
+        cwrap.appendChild(E('span', { cls:'favmat' }, [
+          E('b', { text:N(it.name) }),
+          E('small', { text:T('favMatShort', { short: fmt(it.short), need: fmt(it.need) }) })
+        ]));
+      });
+      tbox.appendChild(cwrap);
+      if (todayList.length > 8) tbox.appendChild(E('p', { cls:'favmore', text:T('favMore', { n: todayList.length - 8 }) }));
+    } else {
+      tbox.appendChild(E('p', { cls:'favnone', text:T(state.todayOnly ? 'favNoMatsTodayOnly' : 'favNoMats') }));
+    }
+    sec.appendChild(tbox);
+  }
+  if (arts.length){
+    var abox = E('div', { cls:'favarts' });
+    abox.appendChild(E('b', { cls:'favah', text:T('favArts', { n: arts.length }) }));
+    arts.forEach(function(it){
+      var c = gearCalc(g, { part: it.p, main: it.m, role: it.ro, subs: it.s });
+      var line = E('div', { cls:'favart' });
+      line.appendChild(E('span', { cls:'favart-t', text: T('favArtLine', { part: partName(g, it.p), main: it.m ? gstatName(g, it.m) : T('gNone'), grade: c.cgrade, score: c.score }) }));
+      line.appendChild(E('button', { cls:'favbtn on', text:'★', attrs:{ type:'button', 'data-act2':'gear-fav', 'data-id': it.i,
+        'aria-pressed':'true', 'aria-label': T('favArtRemove', { part: partName(g, it.p) }) } }));
+      abox.appendChild(line);
+    });
+    sec.appendChild(abox);
+  }
+  return sec;
+}
+
 function resetFavs(){
   var ids = allGameIds();
   for (var i = 0; i < ids.length; i++) lsDel('hp.fav.' + ids[i]);
@@ -5125,6 +5348,7 @@ function arSlotNode(def, s, i, open){
     E('b', { text:N(ch.name) }),
     E('span', { text:'★5 · ' + N(ch.el) + ' · ' + N(ch.role) + (ch.mark ? ' · ' + T('newTag', { v:ch.mark }) : '') })
   ]));
+  top.appendChild(favSlotBtn(def.id, i, N(ch.name)));
   top.appendChild(E('button', { cls:'mini-btn', text: open ? T('collapseBtn') : T('editBtn'),
     attrs:{ type:'button', 'data-act':'toggle', 'data-i':String(i) } }));
   top.appendChild(E('button', { cls:'xbtn', attrs:{ type:'button', 'data-act':'rm', 'data-i':String(i),
@@ -5921,12 +6145,14 @@ function gearDelete(id){
     if (inv[i].i === id){ removed = inv[i]; at = keep.length; } else keep.push(inv[i]);
   }
   if (!removed) return false;
+  var wasFavG = isGearFav(g, removed.i); if (wasFavG) lsDel(gearFavKey(g, removed.i));
   gearInvStore(g, keep);
   render();
   showUndo(T('gRemoved'), function(){
     var cur = gearInv(g);
     if (at >= 0 && at <= cur.length) cur.splice(at, 0, removed); else cur.push(removed);
     gearInvStore(g, cur);
+    if (wasFavG) lsSet(gearFavKey(g, removed.i), '1');
     render();
   });
   return true;
@@ -6071,6 +6297,8 @@ function buildGearInv(g){
     sc.appendChild(E('span', { cls:'grbadge ' + gclass(c.cgrade), text:c.cgrade }));
     sc.appendChild(E('span', { cls:'grmini', text:c.fit + '%' }));
     row.appendChild(sc);
+    var gfOn = isGearFav(g, it.i);
+    row.appendChild(E('button', { cls:'favbtn' + (gfOn ? ' on' : ''), text: gfOn ? '★' : '☆', attrs:{ type:'button', 'data-act2':'gear-fav', 'data-id':it.i, 'aria-pressed': gfOn ? 'true' : 'false', 'aria-label':T(gfOn ? 'favArtRemove' : 'favArtAdd', { part:partName(g, it.p) }) } }));
     row.appendChild(E('button', { cls:'grdel', attrs:{ type:'button', 'data-act2':'gear-del', 'data-id':it.i, 'aria-label':T('gDelAria', { part:partName(g, it.p) }) } }, [ico('ic-x')]));
     sec.appendChild(row);
   }
@@ -6728,6 +6956,7 @@ window.HP = {
   arPlan: arPlan, finalizeAr: finalizeAr, cgPlan: cgPlan, finalizeCg: finalizeCg,
   metaOf: metaOf, gameName: gameName, allGameIds: allGameIds, isValidGame: isValidGame,
   isFav: isFav, favList: favList, toggleFav: toggleFav, setStart: setStart, resetFavs: resetFavs,
+  isSlotFav: isSlotFav, toggleSlotFav: toggleSlotFav, isGearFav: isGearFav, toggleGearFav: toggleGearFav, buildFavView: buildFavView,
   cgIds: cgIds, cgGet: cgGet, cgPut: cgPut, cgCreate: cgCreate, cgDelete: cgDelete, sanitizeCg: sanitizeCg,
   cgSave: cgSave, cgAddPreset: cgAddPreset, buildGameBar: buildGameBar, buildManager: buildManager, buildCgView: buildCgView,
   buildArRoster: buildArRoster, buildRedeemView: buildRedeemView, buildGuideView: buildGuideView,
