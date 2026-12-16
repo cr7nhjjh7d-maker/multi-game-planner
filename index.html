@@ -424,7 +424,7 @@ html[data-game="custom"]{ --accent:#FB923C; --accent-soft:#33211A; --accent-glow
 }
 
 /* ── 🎓 초보→고수 플레이어 육성관 ─────────────── */
-.tabbar .tb-in, .tb-in{grid-template-columns:repeat(4,1fr)}
+.tabbar .tb-in, .tb-in{grid-template-columns:repeat(5,1fr)}
 .mshero{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:15px 16px 14px;margin-top:2px}
 .mshero::after{content:"";position:absolute;inset:-45% -25% auto auto;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,var(--accent-glow),transparent 68%);pointer-events:none}
 .mshero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;position:relative}
@@ -641,6 +641,169 @@ a{color:var(--accent)}
 .gmg{width:44px; height:44px; align-self:center}
 @media (max-width:340px){ .gchip{font-size:12px; padding:8px 6px} }
 
+/* ── 💎 성유물·장비 점수 계산기 (v2.5) ─────────────────
+   다크 RPG HUD 유지: 카드(#1E293B) · 골드/아케이드 강조 · 숫자는 --num
+   터치 영역 44px 이상 · 가로 넘침 0 (minmax(0,1fr) + min-width:0) */
+.tabbar .tb-in{grid-template-columns:repeat(5,1fr)}
+.grsubtxt{margin:-2px 2px 10px}
+.grhero{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:15px 16px 13px}
+.grhero::after{content:"";position:absolute;inset:-45% -25% auto auto;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,var(--accent-glow),transparent 68%);pointer-events:none}
+.grhero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative}
+.grbig{min-width:0}
+.glbl{display:block;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.grnumrow{display:flex;align-items:baseline;gap:8px;margin-top:2px;flex-wrap:wrap}
+.grnum{font-family:var(--num);font-weight:800;font-size:clamp(31px,10vw,42px);line-height:1;letter-spacing:.01em;color:var(--accent)}
+.grform{display:block;margin-top:4px;font-size:11px;font-weight:700;color:var(--muted)}
+.grside{display:grid;gap:4px;justify-items:end;text-align:right;min-width:0;padding-bottom:2px}
+.grside .grstat{display:flex;align-items:baseline;justify-content:flex-end;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.grside .grstat b{font-family:var(--num);font-weight:800;font-size:17px;line-height:1;color:var(--ink)}
+.grfitw{font-size:11.5px;font-weight:800;color:var(--muted)}
+.grfitw.good{color:var(--good)}
+.grfitw.mid{color:var(--warn)}
+.grfitw.bad{color:var(--bad)}
+.grbadge{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--num);font-weight:800;font-size:11.5px;line-height:1.15;padding:2px 7px;border-radius:999px;background:var(--card2);color:var(--muted);border:1px solid var(--line2);white-space:nowrap}
+.grbadge.s1{background:var(--good-soft);color:var(--good);border-color:color-mix(in srgb,var(--good) 45%, transparent)}
+.grbadge.a{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%, transparent)}
+.grbadge.b{background:var(--card2);color:var(--ink2);border-color:var(--line)}
+.grbadge.c{background:var(--bad-soft);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%, transparent)}
+.grbars{display:grid;gap:6px;margin-top:13px;position:relative}
+.grbarrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center}
+.grblbl{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+.grbar{height:8px;border-radius:999px;background:var(--card2);border:1px solid var(--line2);overflow:hidden}
+.grbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 60%, var(--good)));transition:width .25s}
+.grbar.alt i{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 45%, var(--good)),var(--good))}
+.grwhy{margin:12px 0 0;font-size:13px;line-height:1.6;font-weight:700;color:var(--ink);position:relative;word-break:break-word}
+.gradv{margin:9px 0 0;padding:9px 11px;border-radius:12px;font-size:12.5px;font-weight:800;line-height:1.55;background:var(--accent-soft);color:var(--accent)}
+.gradv.mid{background:var(--warn-soft);color:var(--warn)}
+.gradv.stop{background:var(--bad-soft);color:var(--bad)}
+.gradv.done{background:var(--good-soft);color:var(--good)}
+.grmeta{margin:8px 0 0;font-size:11.5px;font-weight:700;color:var(--muted)}
+.grempty{margin:0;padding:16px 12px;border-radius:12px;background:var(--card2);font-size:13px;font-weight:700;color:var(--muted);text-align:center;line-height:1.6}
+.grempty2{margin:0 2px;padding:14px 12px;border-radius:12px;background:var(--card2);font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.6}
+.grgames{display:flex;gap:6px;flex-wrap:wrap;margin:0 2px 10px}
+.grgame[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.gract{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.grbtn{flex:1 1 calc(50% - 4px);min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:0 10px;font-size:12.5px;font-weight:800;box-shadow:var(--shadow);cursor:pointer;line-height:1.2}
+.grbtn.main{flex:1 1 100%;background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.grbtn svg{width:17px;height:17px;flex:none}
+.grbtn span{white-space:nowrap}
+.grbtn:active{transform:scale(.98)}
+.grmsg{margin:9px 2px 0;font-size:12px;font-weight:800;color:var(--good)}
+.grcard{margin-top:12px}
+.grh{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}
+.grh b{font-family:var(--disp);font-weight:400;font-size:17px;letter-spacing:.01em}
+.grfield{margin-top:11px}
+.grflbl{display:block;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin-bottom:6px}
+.grchips{display:flex;gap:6px;flex-wrap:wrap}
+.grnone{font-size:12px;font-weight:700;color:var(--muted);line-height:1.6}
+.grchip{min-height:44px;min-width:44px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:12px;font-size:12.5px;font-weight:800;cursor:pointer;line-height:1.2}
+.grchip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.grchip:active{transform:scale(.98)}
+.grsubrow{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:7px;margin-bottom:7px}
+.grsubrow select{min-height:44px;width:100%;min-width:0}
+.grnum2{position:relative;min-width:0}
+.grnum2 input{min-height:44px;width:100%;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:0 26px 0 8px;font-family:var(--num);font-weight:700;font-size:15px;text-align:right;-moz-appearance:textfield}
+.grnum2 input::-webkit-outer-spin-button,.grnum2 input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.grnum2 .gru{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:11.5px;font-weight:800;color:var(--muted);pointer-events:none}
+.grcopy{margin-top:12px}
+.grcopybtn{width:100%}
+.grline{margin:8px 2px 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6;word-break:break-word;-webkit-user-select:text;user-select:text}
+.grinv{margin-top:16px}
+.gritem{display:flex;align-items:center;gap:9px;background:var(--card2);border:1px solid var(--line2);border-radius:13px;padding:10px 10px 10px 12px;margin-bottom:7px}
+.gritem .grtx{flex:1;min-width:0}
+.gritem .grtx b{display:block;font-size:13px;font-weight:800;line-height:1.4;word-break:break-word}
+.gritem .grtx small{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.5;word-break:break-word}
+.gritem .grsc{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.gritem .grmini{font-family:var(--num);font-weight:800;font-size:11.5px;color:var(--muted)}
+.grdel{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:12px;cursor:pointer}
+.grdel svg{width:16px;height:16px}
+.grdel:active{transform:scale(.96)}
+@media (min-width:900px){
+  .grsubrow{grid-template-columns:minmax(0,1fr) 120px}
+  .gract .grbtn{flex:0 1 auto;min-width:150px}
+}
+@media (max-width:380px){
+  .grsubrow{grid-template-columns:minmax(0,1fr) 92px}
+  .grbtn{font-size:12px;padding:0 8px}
+  .grside .grstat{font-size:11px}
+  .grside .grstat b{font-size:16px}
+}
+
+/* ── v2.6 도구 탭 (천장·스태미나·파티) ───────────────── */
+.grseg{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 12px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.grsegbtn{flex:1 1 0;min-height:44px;min-width:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;cursor:pointer;padding:0 6px;line-height:1.2}
+.grsegbtn[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.grsegbtn:active{transform:scale(.98)}
+.grunit{font-family:var(--num);font-weight:800;font-size:14px;color:var(--muted);white-space:nowrap}
+.grtime{display:block;margin-top:4px;font-family:var(--num);font-weight:800;font-size:clamp(23px,7vw,31px);line-height:1.15;color:var(--accent);letter-spacing:.01em;position:relative;word-break:keep-all}
+.grpairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.grfield2{min-width:0}
+.grfield2 span{display:block;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.01em;margin-bottom:4px;line-height:1.3}
+.grfield2 input{min-height:44px;width:100%;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:0 10px;font-family:var(--num);font-weight:700;font-size:15px;text-align:right;-moz-appearance:textfield}
+.grfield2 input::-webkit-outer-spin-button,.grfield2 input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.grkv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;color:var(--muted);position:relative}
+.grkv b{font-family:var(--num);font-weight:800;font-size:14px;color:var(--ink);text-align:right;line-height:1.35}
+.grcomp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:13px 14px;margin-bottom:10px}
+.grcomp-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.grcomp-h b{font-family:var(--disp);font-weight:400;font-size:16.5px;letter-spacing:.01em}
+.grcomp-h .grmeta{margin:0;flex:1 1 100%;font-size:11px;line-height:1.45}
+.grslots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.grslot{min-height:34px;display:inline-flex;align-items:center;padding:0 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line2);font-size:12px;font-weight:800;color:var(--ink2);line-height:1.25}
+.grslot.self{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%, transparent);color:var(--accent)}
+.grcomp p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.grbtnrow{display:flex;gap:8px;margin-top:10px}
+@media (max-width:360px){
+  .grsegbtn{font-size:11.5px;padding:0 4px}
+  .grpairs{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ── v2.7 마감 3종: 테마 전환 · 누적 기록 · 맨 위로 ───────── */
+
+/* 라이트 테마 — 다크 HUD와 같은 구조, 대비 4.5:1 이상 (본문 #17202B / 흰 카드) */
+html[data-theme="light"]{
+  --bg:#F6F4EE; --bg2:#EFECE3; --card:#FFFFFF; --card2:#F2EFE7;
+  --ink:#17202B; --ink2:#2C3A46; --muted:#54636F;
+  --panel:#FFFFFF; --panel2:#F2EFE7;
+  --line:rgba(23,32,43,.16); --line2:rgba(23,32,43,.09);
+  --gi:#B45309; --gi-soft:#FEF3C7; --gi-glow:rgba(180,83,9,.16); --gi-ink:#FFFFFF;
+  --zzz:#0369A1; --zzz-soft:#E0F2FE; --zzz-glow:rgba(3,105,161,.16); --zzz-ink:#FFFFFF;
+  --good:#047857; --good-soft:#DCFCE7; --bad:#B91C1C; --bad-soft:#FEE2E2; --warn:#B45309; --warn-soft:#FEF3C7;
+  --dot:rgba(23,32,43,.05);
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 12px 26px -22px rgba(23,32,43,.5);
+}
+html[data-theme="light"][data-game="hsr"]{ --accent:#6D28D9; --accent-soft:#EDE9FE; --accent-glow:rgba(109,40,217,.16); --accent-ink:#FFFFFF; }
+html[data-theme="light"][data-game="wuwa"]{ --accent:#0F766E; --accent-soft:#CCFBF1; --accent-glow:rgba(15,118,110,.16); --accent-ink:#FFFFFF; }
+html[data-theme="light"][data-game="zzz"]{ --accent:#0369A1; --accent-soft:#E0F2FE; --accent-glow:rgba(3,105,161,.16); --accent-ink:#FFFFFF; }
+html[data-theme="light"][data-game="custom"]{ --accent:#C2410C; --accent-soft:#FFEDD5; --accent-glow:rgba(194,65,12,.16); --accent-ink:#FFFFFF; }
+html[data-theme="light"] .grbadge.s1{ background:#DCFCE7; color:#047857; border-color:rgba(4,120,87,.4); }
+html[data-theme="light"] .grbadge.a{ background:var(--accent-soft); color:var(--accent); border-color:rgba(23,32,43,.16); }
+html[data-theme="light"] .grbadge.b{ background:#EFECE3; color:#2C3A46; }
+html[data-theme="light"] .grbadge.c{ background:#FEE2E2; color:#B91C1C; }
+html[data-theme="light"] .undo-toast{ background:#FFFFFF; color:#17202B; border-color:rgba(23,32,43,.16); }
+html[data-theme="light"] .tabbar{ background:linear-gradient(to top,var(--bg) 55%, transparent); }
+html[data-theme="light"] .msmodal,html[data-theme="light"] .bkmodal{ background:rgba(23,32,43,.35); }
+
+/* 헤더 도구 줄 + 테마 버튼 */
+.hdr-row{display:flex;align-items:center;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.btn-theme{width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--accent);border-radius:12px;box-shadow:var(--shadow);cursor:pointer}
+.btn-theme svg{width:20px;height:20px}
+.btn-theme:active{transform:scale(.96)}
+.btn-theme[aria-pressed="true"]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%, transparent)}
+
+/* 누적 기록 배지 — 한 줄, 0이면 숨김 */
+.achbar{display:flex;gap:6px;flex-wrap:wrap;margin:2px 2px 12px}
+.achbar[hidden]{display:none}
+.achchip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 9px;border-radius:999px;background:var(--card);border:1px solid var(--line2);font-size:11.5px;font-weight:800;color:var(--muted)}
+.achchip svg{width:14px;height:14px;color:var(--accent);flex:none}
+.achchip b{font-family:var(--num);font-weight:800;font-size:13px;color:var(--ink);line-height:1}
+
+/* 맨 위로 — 하단 탭바 위, 44×44 */
+.btn-top{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:25;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--accent);box-shadow:0 10px 24px -14px rgba(0,0,0,.6);cursor:pointer;opacity:.96}
+.btn-top[hidden]{display:none}
+.btn-top svg{width:20px;height:20px}
+.btn-top:active{transform:scale(.95)}
+@media (min-width:900px){ .btn-top{right:max(18px, calc(50% - 566px)); bottom:calc(96px + env(safe-area-inset-bottom))} }
+
 </style>
 </head>
 <body>
@@ -671,6 +834,11 @@ a{color:var(--accent)}
   <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M4.8 7h14.4M9 7V4.6h6V7M6.6 7l.9 12.2h9l.9-12.2M10.2 10.4v6M13.8 10.4v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ic-grad" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.5 11.6v4.2c1.5 1.5 3.4 2.3 5.5 2.3s4-.8 5.5-2.3v-4.2M21.5 9.5v5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-relic" viewBox="0 0 24 24"><path d="M12 2.7l7.3 4.2v8.5L12 21.3l-7.3-5.9V6.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7.4l3.6 2.1v4.2L12 15.8l-3.6-2.1V9.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20 14.4A8.6 8.6 0 019.6 4a8.8 8.8 0 100 17.6 8.6 8.6 0 0010.4-7.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-up" viewBox="0 0 24 24"><path d="M12 19.4V5.2M6 11.2L12 5l6 6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M8 4.4h8v4.4a4 4 0 01-8 0zM8 5.6H5.2v1.6a3.2 3.2 0 003.2 3.2M16 5.6h2.8v1.6a3.2 3.2 0 01-3.2 3.2M12 12.8v4.2M8.6 19.6h6.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div class="wrap">
@@ -681,14 +849,18 @@ a{color:var(--accent)}
     </div>
     <div class="hdr-r">
       <div class="vers" id="vers" aria-label="Data version"></div>
+      <div class="hdr-row">
+      <button type="button" class="btn-theme" id="btnTheme" data-act2="theme-toggle"><svg><use href="#ic-sun"/></svg></button>
       <div class="langbar" role="group" id="langbar" aria-label="Language">
         <button type="button" data-lang="ko">한국어</button>
         <button type="button" data-lang="en">English</button>
         <button type="button" data-lang="ja">日本語</button>
         <button type="button" data-lang="zh">中文</button>
       </div>
+      </div>
     </div>
   </header>
+  <div class="achbar" id="achBar" hidden></div>
 
   <section id="tab-calc" class="tab" aria-label="calc">
     <div id="gamebar"></div>
@@ -704,6 +876,7 @@ a{color:var(--accent)}
     </div>
   </section>
 
+  <section id="tab-gear" class="tab" aria-label="gear" hidden><div id="view-gear"></div></section>
   <section id="tab-redeem" class="tab" aria-label="codes" hidden><div id="view-redeem"></div></section>
   <section id="tab-guide" class="tab" aria-label="guide" hidden><div id="view-guide"></div></section>
   <section id="tab-mastery" class="tab" aria-label="mastery" hidden><div id="view-mastery"></div></section>
@@ -718,9 +891,12 @@ a{color:var(--accent)}
 </div>
 <div id="modal-root"></div>
 
+<button type="button" class="btn-top" id="btnTop" data-act2="top" hidden><svg><use href="#ic-up"/></svg></button>
+
 <nav class="tabbar">
   <div class="tb-in" role="tablist">
     <button type="button" role="tab" data-tab="calc" aria-selected="true"><svg><use href="#ic-calc"/></svg><span data-tablabel="calc"></span></button>
+    <button type="button" role="tab" data-tab="gear" aria-selected="false"><svg><use href="#ic-gear"/></svg><span data-tablabel="gear"></span></button>
     <button type="button" role="tab" data-tab="redeem" aria-selected="false"><svg><use href="#ic-gift"/></svg><span data-tablabel="redeem"></span></button>
     <button type="button" role="tab" data-tab="guide" aria-selected="false"><svg><use href="#ic-info"/></svg><span data-tablabel="guide"></span></button>
     <button type="button" role="tab" data-tab="mastery" aria-selected="false"><svg><use href="#ic-grad"/></svg><span data-tablabel="mastery"></span></button>
@@ -1585,6 +1761,235 @@ def('backupErrJson','JSON 형식이 올바르지 않아요. 게임 마스터에�
 def('backupErrApp','게임 마스터의 백업 파일이 아니에요. 다른 파일을 선택해 주세요.','This is not a Game Master backup file. Please choose another file.','ゲームマスターのバックアップファイルではありません。別のファイルを選んでください。','这不是游戏大师的备份文件，请选择其他文件。');
 def('backupErrData','백업 안에 복원할 수 있는 설정이 없어요.','The backup contains no restorable settings.','バックアップに復元できる設定がありません。','备份中没有可恢复的设置。');
 
+/* ─────────────────────────────────────────────
+   v2.5 성유물·장비 점수 계산기 사전 (ko / en / ja / zh)
+   ───────────────────────────────────────────── */
+def('tabGear','도구','Tools','ツール','工具');
+def('gTitle','장비 점수 계산기','Gear score calculator','装備スコア計算機','装备评分计算器');
+def('gTitleGi','원신 · 성유물','Genshin · Artifacts','原神・聖遺物','原神 · 圣遗物');
+def('gTitleHsr','붕괴: 스타레일 · 유물 / 장신구','Star Rail · Relics / Ornaments','スターレイル・遺物／オーナメント','星穹铁道 · 遗器／位面饰品');
+def('gTitleWuwa','명조 · 에코','Wuthering Waves · Echoes','鳴潮・エコー','鸣潮 · 声骸');
+def('gTitleZzz','젠레스 존 제로 · 디스크','ZZZ · Drive Discs','ゼンレスゾーンゼロ・ディスク','绝区零 · 驱动盘');
+def('gTitleCustom','내 게임 · 장비','My game · Gear','マイゲーム・装備','自定义游戏 · 装备');
+def('gItemGi','성유물','artifact','聖遺物','圣遗物');
+def('gItemHsr','유물·장신구','relic / ornament','遺物・オーナメント','遗器・位面饰品');
+def('gItemWuwa','에코','echo','エコー','声骸');
+def('gItemZzz','디스크','drive disc','ディスク','驱动盘');
+def('gItemCustom','장비','gear','装備','装备');
+def('gSub','부위·주옵션·부옵션을 넣으면 치명타 점수(CV)와 유효 부옵 점수를 바로 계산해요.','Pick a slot, main stat and four substats to get the CRIT value and roll score right away.','部位・メインOP・サブOPを入れると会心値（CV）と有効サブOPスコアをすぐ計算します。','选好部位、主词条与四个副词条，立刻算出暴击值（CV）和有效副词条分数。');
+def('gEmpty','부위와 부옵션을 고르면 여기에 점수가 나와요. 예시 버튼으로 1탭에 채워 볼 수 있어요.','Pick a slot and substats and the score appears here. The example button fills it in one tap.','部位とサブOPを選ぶとここにスコアが出ます。例ボタンで1タップ入力できます。','选好部位与副词条，分数就显示在这里。用示例按钮可一键填入。');
+def('gExample','예시로 채우기','Fill example','例を入れる','填入示例');
+def('gSave','보관함에 저장','Save to box','保管庫に保存','存入保管箱');
+def('gClear','입력 지우기','Clear input','入力を消す','清空输入');
+def('gCopy','내 결과 1줄 복사','Copy one line','結果を1行コピー','复制一行结果');
+def('gRoleLbl','역할','Role','役割','定位');
+def('gPartLbl','부위','Slot','部位','部位');
+def('gMainLbl','주옵션','Main stat','メインOP','主词条');
+def('gSubLbl','부옵션 4줄','Four substats','サブOP 4行','副词条4行');
+def('gNone','없음','None','なし','无');
+def('gInputTitle','입력','Input','入力','输入');
+def('gMainPick','부위를 먼저 고르면 주옵션이 나와요','Pick a slot first to see its main stats','先に部位を選ぶとメインOPが出ます','先选部位，主词条才会出现');
+def('gGameAria','게임 선택','Choose game','ゲームを選ぶ','选择游戏');
+def('gCvLbl','치명타 점수 CV','CRIT value CV','会心値 CV','暴击值 CV');
+def('gCvForm','치확 × 2 + 치피','CRIT Rate × 2 + CRIT DMG','会心率×2＋会心ダメージ','暴击率×2＋暴击伤害');
+def('gScoreLbl','유효 부옵 점수','Roll score','有効サブOPスコア','有效副词条分数');
+def('gFitLbl','캐릭터 맞춤','Character fit','キャラ適合度','角色契合度');
+def('gRollsLbl','롤 {a} / {b}','rolls {a} / {b}','ロール {a} / {b}','词条 {a} / {b}');
+def('gLvLbl','최대 강화 {lv}','max {lv}','最大強化 {lv}','最大强化 {lv}');
+def('gFitBest','아주 잘 맞아요','Great fit','とても合います','非常契合');
+def('gFitGood','잘 맞아요','Good fit','合います','较为契合');
+def('gFitMid','보통이에요','Average','ふつう','一般');
+def('gFitBad','안 맞아요','Poor fit','合いません','不契合');
+def('gWhyBase','{role} · {name} 기준: 부옵 {n}줄 중 {u}줄이 유효해요.','For {role} {name}: {u} of {n} substats are useful.','{role}・{name}基準：サブOP{n}行中{u}行が有効です。','以{role}·{name}为基准：{n}条副词条中{u}条有效。');
+def('gWhyRoleOnly','캐릭터를 아직 고르지 않아 역할만으로 판단했어요. 육성 계산에서 캐릭터를 고르면 더 정확해져요.','No character picked yet, so this uses the role only. Pick one in the planner for a sharper read.','キャラ未選択のため役割のみで判定しました。育成計算で選ぶとより正確になります。','尚未选择角色，仅按定位判断。在养成计算里选择角色会更准确。');
+def('gNoCharShort','캐릭터','your character','キャラ','角色');
+def('gMainGood','주옵션 {stat}도 이 역할에 잘 맞아요.','The {stat} main stat fits this role too.','メインOP {stat} もこの役割に合います。','主词条{stat}也契合这个定位。');
+def('gMainBad','주옵션 {stat}은(는) 이 역할과 어울리지 않아요.','The {stat} main stat does not suit this role.','メインOP {stat} はこの役割に合いません。','主词条{stat}不适合这个定位。');
+def('gAdvKeep','지금 점수면 {lv}까지 계속 강화하세요. 남은 롤이 유효 부옵에 붙으면 더 올라가요.','At this score keep enhancing to {lv}; more rolls on useful substats will raise it.','このスコアなら{lv}まで強化を続けましょう。残りのロールが有効サブOPに付くとさらに上がります。','这个分数值得继续强化到{lv}，剩余词条命中有效副词条还能更高。');
+def('gAdvMid','여기서 멈추지 말고 다음 강화 구간까지만 올린 뒤 다시 판단하세요.','Do not stop yet: go one more upgrade step, then judge again.','まだ止めず、次の強化区間まで上げてから再判定しましょう。','先别停，再强化一个区间后重新判断。');
+def('gAdvStop','여기서 멈추고 다른 장비에 재료를 쓰는 편이 좋아요.','Stop here and spend the materials on another piece.','ここで止めて、別の装備に素材を使うのがおすすめです。','建议停在这里，把材料用在别的装备上。');
+def('gAdvDone','이미 최대치에 가까워요. 그대로 쓰면 됩니다.','Already close to max. Use it as it is.','すでに最大付近です。そのまま使えます。','已接近满值，直接使用即可。');
+def('gAdvEmpty','부위와 부옵션을 먼저 입력해 주세요.','Enter a slot and substats first.','まず部位とサブOPを入力してください。','请先输入部位与副词条。');
+def('gInvTitle','보관함','Saved box','保管庫','保管箱');
+def('gInvSub','이 기기에만 저장돼요 · 삭제는 되돌릴 수 있어요','Saved on this device only · a delete can be undone','この端末にのみ保存 · 削除は元に戻せます','仅保存在本机 · 删除可以撤销');
+def('gInvEmpty','아직 저장한 장비가 없어요. 마음에 드는 장비를 저장해 두면 나중에 비교할 수 있어요.','No saved pieces yet. Save the good ones to compare later.','まだ保存した装備はありません。良い装備を保存すると後で比べられます。','还没有保存的装备。把满意的存起来方便以后比较。');
+def('gSaved','보관함에 저장했어요 ✓','Saved to your box ✓','保管庫に保存しました ✓','已存入保管箱 ✓');
+def('gSaveNeed','부위와 부옵션을 먼저 넣어야 저장할 수 있어요.','Add a slot and substats before saving.','先に部位とサブOPを入れてください。','请先填入部位与副词条再保存。');
+def('gSaveFull','보관함이 가득 찼어요. 하나를 지우고 다시 저장해 주세요.','Your box is full. Delete one and save again.','保管庫がいっぱいです。1つ消してから保存してください。','保管箱已满，请删掉一个再存。');
+def('gRemoved','장비를 삭제했어요','Piece deleted','装備を削除しました','已删除装备');
+def('gCopyDone','1줄 결과를 복사했어요 ✓','One line copied ✓','1行をコピーしました ✓','已复制一行 ✓');
+def('gCopyFail','복사가 막혔어요. 아래 문장을 길게 눌러 직접 복사해 주세요.','Copy was blocked. Press and hold the line below to copy it.','コピーがブロックされました。下の文を長押ししてコピーしてください。','复制被拦截，请长按下面这句手动复制。');
+def('gLineTpl','{g} {item} {part}({main}) | CV {cv} {cg} · 롤 {sc} {sg} · 맞춤 {fit}% | {subs}','{g} {item} {part} ({main}) | CV {cv} {cg} · roll {sc} {sg} · fit {fit}% | {subs}','{g} {item} {part}（{main}） | CV {cv} {cg}・ロール {sc} {sg}・適合 {fit}% | {subs}','{g} {item} {part}（{main}） | CV {cv} {cg} · 词条 {sc} {sg} · 契合 {fit}% | {subs}');
+def('gLineEmpty','부위와 부옵션을 입력하면 1줄 결과가 여기에 만들어져요.','Enter a slot and substats and your one-line result appears here.','部位とサブOPを入れると1行結果がここに作られます。','填入部位与副词条后，这里会生成一行结果。');
+def('gNote','점수는 입력한 부옵션 값만으로 계산한 참고값이에요. 롤 기준값은 5성 최대 강화 수치의 근사치라 실제 게임 수치와 다를 수 있어요.','The score uses the substat values you enter and is only a guide. Roll reference values approximate maxed 5-star gear, so the game may differ.','スコアは入力したサブOP値だけで計算した参考値です。ロール基準値は5★最大強化値の近似のため、実際のゲーム値と異なる場合があります。','分数仅按你输入的副词条数值估算，仅供参考。词条基准值取自五星最大强化的近似值，可能与游戏实际数值不同。');
+def('gPartAria','부위 선택','Choose slot','部位を選ぶ','选择部位');
+def('gMainAria','주옵션 선택','Choose main stat','メインOPを選ぶ','选择主词条');
+def('gRoleAria','역할 선택','Choose role','役割を選ぶ','选择定位');
+def('gSubTypeAria','부옵션 {n} 종류','Substat {n} type','サブOP{n}の種類','副词条{n}种类');
+def('gSubValAria','부옵션 {n} 값','Substat {n} value','サブOP{n}の値','副词条{n}数值');
+def('gDelAria','{part} 삭제','Delete {part}','{part}を削除','删除{part}');
+def('gLvMaxTxt','최대 강화 단계','max level','最大強化','最大强化');
+def('gFixedMain','고정 주옵션','Fixed main stat','固定メインOP','固定主词条');
+def('stCr','치명타 확률','CRIT Rate','会心率','暴击率');
+def('stCd','치명타 피해','CRIT DMG','会心ダメージ','暴击伤害');
+def('stAtkP','공격력%','ATK%','攻撃力%','攻击力%');
+def('stAtk','공격력','ATK','攻撃力','攻击力');
+def('stHpP','HP%','HP%','HP%','生命值%');
+def('stHp','HP','HP','HP','生命值');
+def('stDefP','방어력%','DEF%','防御力%','防御力%');
+def('stDef','방어력','DEF','防御力','防御力');
+def('stEm','원소 마스터리','Elemental Mastery','元素熟知','元素精通');
+def('stEr','원소 충전 효율','Energy Recharge','元素チャージ効率','元素充能效率');
+def('stErHsr','에너지 회복 효율','Energy Regen Rate','EP回復効率','能量恢复效率');
+def('stErWuwa','공명 효율','Energy Regen','共鳴効率','共鸣效率');
+def('stErZzz','에너지 자동 회복','Energy Regen','エネルギー自動回復','能量自动回复');
+def('stSpd','속도','SPD','速度','速度');
+def('stBrk','격파 특효','Break Effect','撃破特効','击破特攻');
+def('stEhit','효과 명중','Effect Hit Rate','効果命中','效果命中');
+def('stEres','효과 저항','Effect RES','効果抵抗','效果抗性');
+def('stDmg','속성 피해 보너스','Elemental DMG Bonus','属性ダメージバフ','属性伤害加成');
+def('stPhys','물리 피해 보너스','Physical DMG Bonus','物理ダメージバフ','物理伤害加成');
+def('stHeal','치유 보너스','Healing Bonus','治癒バフ','治疗加成');
+def('stPen','관통률','PEN Ratio','貫通率','穿透率');
+def('stAnom','이상 장악력','Anomaly Proficiency','異常掌握','异常掌控');
+def('stImp','충격력','Impact','衝撃力','冲击力');
+def('partFlower','꽃','Flower','花','花');
+def('partPlume','깃털','Plume','羽','羽');
+def('partSands','시계','Sands','砂','时之沙');
+def('partGoblet','성배','Goblet','杯','空之杯');
+def('partCirclet','왕관','Circlet','冠','理之冠');
+def('partHead','머리','Head','頭部','头部');
+def('partHands','손','Hands','手部','手部');
+def('partBody','몸통','Body','胴体','躯干');
+def('partFeet','다리','Feet','脚部','脚部');
+def('partSphere','구체','Planar Sphere','次元界オーブ','位面球');
+def('partRope','매듭','Link Rope','縛り縄','连结绳');
+def('partEcho4','4코스트 에코','4-cost Echo','4コスト音骸','4费声骸');
+def('partEcho3','3코스트 에코','3-cost Echo','3コスト音骸','3费声骸');
+def('partEcho1','1코스트 에코','1-cost Echo','1コスト音骸','1费声骸');
+def('partDisc1','1번 디스크','Disc 1','1番ディスク','1号驱动盘');
+def('partDisc2','2번 디스크','Disc 2','2番ディスク','2号驱动盘');
+def('partDisc3','3번 디스크','Disc 3','3番ディスク','3号驱动盘');
+def('partDisc4','4번 디스크','Disc 4','4番ディスク','4号驱动盘');
+def('partDisc5','5번 디스크','Disc 5','5番ディスク','5号驱动盘');
+def('partDisc6','6번 디스크','Disc 6','6番ディスク','6号驱动盘');
+def('partGear1','장비 1','Gear 1','装備1','装备1');
+def('partGear2','장비 2','Gear 2','装備2','装备2');
+def('partGear3','장비 3','Gear 3','装備3','装备3');
+def('partGear4','장비 4','Gear 4','装備4','装备4');
+def('partGear5','장비 5','Gear 5','装備5','装备5');
+def('roleCrit','치명타 딜러','CRIT DPS','会心アタッカー','暴击输出');
+def('roleSupport','원충 서포터','Energy support','チャージ支援','充能辅助');
+def('roleTank','HP·방어 탱커·힐러','HP / DEF tank and healer','HP・防御タンク＆ヒーラー','生命·防御坦克/治疗');
+def('roleBreak','격파·이상 딜러','Break / anomaly DPS','撃破・異常アタッカー','击破·异常输出');
+
+/* ─────────────────────────────────────────────
+   v2.6 도구 탭 사전 — 천장 계산 · 스태미나 · 파티 조합 (ko / en / ja / zh)
+   ───────────────────────────────────────────── */
+def('toolScore','성유물 점수','Relic score','聖遺物スコア','圣遗物评分');
+def('toolPity','천장 계산','Pity','天井計算','保底计算');
+def('toolStam','스태미나','Stamina','スタミナ','体力');
+def('toolParty','파티 조합','Party','パーティ','队伍');
+def('toolAria','도구 선택','Choose a tool','ツールを選ぶ','选择工具');
+def('pitySub','보유 재화·남은 일수·수급량을 넣으면 총 뽑기 수와 반천장·확정 도달 여부를 계산해요.','Enter your currency, days left and income to see total pulls and whether the 50/50 or the guarantee is reachable.','所持通貨・残り日数・収入を入れると、合計ガチャ数と天井／確定到達を計算します。','填入持有货币、剩余天数和收入，算出总抽数与能否到达小保底／大保底。');
+def('pityOwn','보유 재화','Currency','所持通貨','持有货币');
+def('pityTk','뽑기권','Tickets','チケット','抽卡券');
+def('pityDays','남은 일수','Days left','残り日数','剩余天数');
+def('pityDaily','하루 수급','Daily income','1日の収入','每日收入');
+def('pityMonth','월간 추가 수급','Monthly extra','月間の追加収入','每月额外收入');
+def('pityMode','수급 기준','Income preset','収入プリセット','收入预设');
+def('pityFree','무과금','Free to play','無課金','零氪');
+def('pitySubMode','월정액','Monthly pass','月パス','月卡');
+def('pityCount','현재 천장 카운트','Pity count','天井カウント','保底计数');
+def('pityStateLbl','현재 상태','Status','状態','当前状态');
+def('pityHalfState','반천장','50/50','天井前','小保底');
+def('pityGuarState','픽업 확정','Guaranteed','確定','大保底');
+def('pityPulls','예상 뽑기','Expected pulls','予想ガチャ数','预计抽数');
+def('pityToHalf','5성 천장까지','To 5-star pity','星5天井まで','到五星保底');
+def('pityToGuar','픽업 확정까지','To guaranteed','確定まで','到大保底');
+def('pityUnit','뽑기','pulls','連','抽');
+def('pityLeftN','{n}뽑기 남음','{n} pulls left','残り{n}連','还差{n}抽');
+def('pityOkN','{n}뽑기 여유','{n} pulls spare','{n}連の余裕','富余{n}抽');
+def('pityAdvSafe','확정까지 갈 수 있어요. 남는 뽑기로 다른 픽업도 노려볼 수 있어요.','You can reach the guarantee and still have pulls left for another banner.','確定まで届きます。残りで別のピックアップも狙えます。','可以吃到保底，还剩抽数可留给别的卡池。');
+def('pityAdvHalf','5성 천장에는 도달하지만 픽업 확정은 부족해요. 반천장에서 성공하면 이득이에요.','You reach the 5-star pity but not the guarantee. Winning the 50/50 makes it worth pulling.','星5天井には届きますが確定までは足りません。天井前で当たればお得です。','能到五星保底但不够大保底。小保底抽到就赚了。');
+def('pityAdvSave','지금은 모으는 편이 좋아요. 픽업 확정까지 부족한 뽑기를 채우고 시작하세요.','Better to keep saving: fill the missing pulls for the guarantee before you start.','今は貯めた方が得です。確定までの不足分を埋めてから引きましょう。','现在更适合攒。补足到大保底的抽数再抽。');
+def('pityDaysNeed','지금 수급 속도면 약 {n}일 뒤 도달해요.','At this income pace you reach it in about {n} days.','今の収入ペースなら約{n}日後に届きます。','按当前收入约{n}天后可达。');
+def('pityNote','1뽑기 {cost} · 5성 천장 {hard}회 기준 참고값이에요. 실제 수급은 이벤트·임무·과금에 따라 달라져요.','Reference only: {cost} per pull, 5-star pity at {hard}. Real income varies with events, quests and spending.','参考値：1連{cost}・星5天井{hard}回。実際の収入はイベントや任務で変わります。','仅供参考：每抽{cost}，五星保底{hard}抽。实际收入因活动与任务而异。');
+def('pityAria','천장 계산 입력','Pity inputs','天井計算の入力','保底计算输入');
+def('pityOwnAria','보유 재화 입력','Currency input','所持通貨の入力','输入持有货币');
+def('pityTkAria','뽑기권 입력','Ticket input','チケットの入力','输入抽卡券');
+def('pityDaysAria','남은 일수 입력','Days input','残り日数の入力','输入剩余天数');
+def('pityDailyAria','하루 수급 입력','Daily income input','1日の収入入力','输入每日收入');
+def('pityMonthAria','월간 추가 수급 입력','Monthly extra input','月間追加収入の入力','输入每月额外收入');
+def('pityCountAria','현재 천장 카운트 입력','Pity count input','天井カウント入力','输入保底计数');
+def('pCurGi','원석','Primogems','原石','原石');
+def('pTkGi','뒤얽힌 운명','Intertwined Fate','絡み合う運命','纠缠之缘');
+def('pCurHsr','성옥','Stellar Jade','星玉','星琼');
+def('pTkHsr','전용 티켓','Special Pass','専用チケット','专票');
+def('pCurWuwa','별의 소리','Astrite','星の音','星声');
+def('pTkWuwa','부조하는 파도','Radiant Tide','呼応する波','浮声');
+def('pCurZzz','폴리크롬','Polychrome','ポリクローム','菲林');
+def('pTkZzz','암호화된 마스터 테이프','Encrypted Tape','暗号化マスターテープ','加密母带');
+def('pCurCus','재화','Currency','通貨','货币');
+def('pTkCus','뽑기권','Ticket','チケット','抽卡券');
+def('stamSub','현재 수치와 목표를 넣으면 언제 차는지 계산하고, 그 시각을 폰 캘린더 알림(.ics)으로 저장해요.','Enter current and target values to see when it fills, and save that time as a phone calendar reminder (.ics).','現在値と目標を入れると満ちる時刻を計算し、その時刻をスマホのカレンダー通知(.ics)で保存します。','填入当前值与目标值，算出何时充满，并把该时间存成手机日历提醒（.ics）。');
+def('stamCur','현재','Current','現在','当前');
+def('stamTgt','목표','Target','目標','目标');
+def('stamAtTgt','목표 도달','Reaches target','目標到達','到达目标');
+def('stamAtFull','가득 참','Full','満タン','充满');
+def('stamRemain','남은 시간','Time left','残り時間','剩余时间');
+def('stamRemainVal','{h}시간 {m}분','{h}h {m}m','{h}時間{m}分','{h}小时{m}分');
+def('stamIcs','목표 시각 캘린더 알림 추가 (.ics)','Add target time to calendar (.ics)','目標時刻をカレンダーに追加 (.ics)','把目标时间加入日历（.ics）');
+def('stamIcsWhat','{g} 스태미나 {n} 도달','{g} stamina reaches {n}','{g} スタミナ {n} 到達','{g} 体力到达 {n}');
+def('stamIcsDetail','{g} 스태미나가 {n}/{cap}에 도달하는 시각이에요. 게임을 열어 확인하세요.','{g} stamina reaches {n}/{cap} at this time. Open the game to check.','{g} スタミナが {n}/{cap} に達する時刻です。ゲームを開いて確認してください。','{g} 体力将在此时到达 {n}/{cap}。打开游戏查看。');
+def('stamRate','{m}분에 1 회복 · 최대 {cap}','1 per {m} min · cap {cap}','{m}分で1回復・最大{cap}','每{m}分钟恢复1 · 上限{cap}');
+def('stamToday','오늘 {t}','today {t}','今日 {t}','今天 {t}');
+def('stamTom','내일 {t}','tomorrow {t}','明日 {t}','明天 {t}');
+def('stamDays','{n}일 뒤 {t}','in {n} days {t}','{n}日後 {t}','{n}天后 {t}');
+def('stamFullNow','이미 가득이에요. 지금 바로 쓰세요.','Already full — spend it now.','すでに満タンです。今すぐ使いましょう。','已经满了，现在就用掉。');
+def('stamNote','서버 시간 기준 예상치예요. 접속·회복 아이템으로 달라질 수 있어요.','Estimated from server time; logging in or using refill items changes it.','サーバー時間基準の予想です。ログインや回復アイテムで変わります。','按服务器时间估算，登录或使用恢复道具会改变。');
+def('stamAria','스태미나 입력','Stamina inputs','スタミナ入力','体力输入');
+def('stamCurAria','현재 수치 입력','Current value','現在値の入力','输入当前值');
+def('stamTgtAria','목표 수치 입력','Target value','目標値の入力','输入目标值');
+def('stamIcsDone','캘린더 알림을 만들었어요 ✓','Calendar reminder created ✓','カレンダー通知を作成しました ✓','已生成日历提醒 ✓');
+def('stamIcsFail','캘린더 파일을 만들 수 없어요','Could not create the calendar file','カレンダーファイルを作成できません','无法生成日历文件');
+def('partySub','지금 고른 캐릭터의 역할에 맞춰 함께 쓰기 좋은 파티 구성을 2가지 보여줘요.','Two party layouts that fit the role of the character you picked.','選んだキャラの役割に合うパーティ構成を2つ表示します。','按所选角色的定位给出两种队伍组合。');
+def('partyNoChar','육성 계산에서 캐릭터를 고르면 그 캐릭터 기준으로 보여줘요.','Pick a character in the planner to see layouts built around them.','育成計算でキャラを選ぶと、そのキャラ基準で表示します。','在养成计算里选角色后，会按该角色显示。');
+def('partyRoleLbl','기준 역할','Role','基準役割','基准定位');
+def('partyComp','조합 {n}','Set {n}','構成{n}','组合 {n}');
+def('partyNote','역할 기준 템플릿이에요. 실제 성능은 패치·장비·상성에 따라 달라져요.','Role-based templates; real performance depends on patch, gear and matchups.','役割ベースのテンプレートです。実際の性能はパッチ・装備・相性で変わります。','这是按定位的模板，实际强度随版本、装备与克制关系变化。');
+def('psSelf','내 캐릭터','Your character','自分のキャラ','我的角色');
+def('psSub','서브 딜러','Sub DPS','サブアタッカー','副输出');
+def('psSup','버프 서포터','Buffer','バッファー','增益辅助');
+def('psHeal','힐러','Healer','ヒーラー','治疗');
+def('psShield','실드·탱커','Shield / tank','シールド・タンク','护盾／坦克');
+def('psBattery','원충 배터리','Battery','チャージ補助','充能辅助');
+def('psBreak','격파 요원','Break unit','撃破要員','击破位');
+def('psAnom','이상 요원','Anomaly unit','異常要員','异常位');
+def('psDps','메인 딜러','Main DPS','メインアタッカー','主输出');
+def('psSup2','서포터 2','Second support','サポーター2','辅助2');
+def('ptCrit1','부착 → 버프 → 딜 순서로 굴리면 딜 손실이 가장 적어요.','Attach, buff, then deal damage — the order that loses the least damage.','付着→バフ→火力の順で回すとダメージ損失が最も少ないです。','先附着、再增益、后输出，伤害损失最小。');
+def('ptCrit2','원소 폭발 비중이 높을 때는 배터리로 회전을 앞당겨요.','When your burst carries the damage, a battery brings the rotation back sooner.','元素爆発の比重が高い時はチャージ補助で回転を早めます。','元素爆发占比高时，用充能位加快循环。');
+def('ptSup1','서포터가 딜러의 딜 타임을 지켜주는 구성이에요.','Your support protects the DPS damage window.','サポーターがアタッカーの火力時間を守る構成です。','辅助负责守住输出的输出窗口。');
+def('ptSup2','서포터 2명으로 버프를 겹쳐 딜러 한 명의 화력을 끌어올려요.','Two supports stack buffs for one carry.','サポーター2人でバフを重ね、1人の火力を伸ばします。','两个辅助叠加增益，拉高主输出的伤害。');
+def('ptTank1','탱커·힐러가 앞에서 버티고 딜러가 안전하게 딜하는 구성이에요.','The tank and healer hold the front while the DPS works safely.','タンク・ヒーラーが前で耐え、アタッカーが安全に火力を出します。','坦克和治疗在前排扛住，输出安心打伤害。');
+def('ptTank2','실드로 끊김을 줄이고 힐로 유지력을 올려요.','Shields cut interruptions and healing keeps you standing.','シールドで中断を減らし、回復で維持力を上げます。','护盾减少打断，治疗提升续航。');
+def('ptBreak1','격파·이상으로 적을 묶고 딜러가 마무리하는 구성이에요.','Break or anomaly locks the enemy down, then your DPS finishes.','撃破・異常で敵を拘束し、アタッカーが締めます。','用击破／异常控住敌人，再由输出收尾。');
+def('ptBreak2','이상 요원 둘로 게이지를 빠르게 쌓는 구성이에요.','Two anomaly units build the gauge fast.','異常要員2人でゲージを早く貯める構成です。','两个异常位快速堆叠异常条。');
+
+/* ─────────────────────────────────────────────
+   v2.7 마감 3종 사전 — 테마 · 누적 기록 · 맨 위로
+   ───────────────────────────────────────────── */
+def('themeAriaDark','라이트 모드로 바꾸기','Switch to light mode','ライトモードに切り替え','切换到浅色模式');
+def('themeAriaLight','다크 모드로 바꾸기','Switch to dark mode','ダークモードに切り替え','切换到深色模式');
+def('themeSaved','화면 테마를 저장했어요','Theme saved','画面テーマを保存しました','已保存界面主题');
+def('achAria','내 누적 기록','My progress so far','これまでの記録','我的累计记录');
+def('achChars','캐릭터','characters','キャラ','角色');
+def('achGoals','완료 목표','goals done','達成目標','完成目标');
+def('achRelics','저장한 장비','saved relics','保存装備','已存装备');
+def('achCodes','사용 코드','codes used','使用コード','已用兑换码');
+def('topAria','맨 위로','Back to top','ページ上部へ','回到顶部');
+
 var LANG = 'ko';
 function T(key, vars){
   var row = DICT[key];
@@ -1882,7 +2287,7 @@ var LS = null;
 try { LS = window.localStorage; } catch (e) { LS = null; }
 var memoryStore = {};
 var MAX_OWN = 1000000;
-var state = { game:'genshin', tab:'calc', open:{}, picker:{}, mgr:false, confirm:'', msConfirm:false, dirty:false, todayOnly:false, backupOpen:false, backupConfirm:false, backupPending:null, backupPendingCount:0, backupOldCount:0, backupError:'', backupMsg:'', backupCode:'', backupInput:'' };
+var state = { game:'genshin', tab:'calc', open:{}, picker:{}, mgr:false, confirm:'', msConfirm:false, dirty:false, todayOnly:false, backupOpen:false, backupConfirm:false, backupPending:null, backupPendingCount:0, backupOldCount:0, backupError:'', backupMsg:'', backupCode:'', backupInput:'', gear:{}, gearMsg:'', gearSub:'', pity:{}, stam:{}, stamMsg:'' };
 function ensureGameState(g){ if (!state.open[g]) state.open[g] = {}; if (typeof state.picker[g] !== 'boolean') state.picker[g] = false; }
 
 function lsGet(k){
@@ -3311,6 +3716,9 @@ function render(){
   if (fbBtn) fbBtn.setAttribute('aria-label', T('feedbackAria'));
   var lb = document.getElementById('langbar');
   if (lb) lb.setAttribute('aria-label', T('langAria'));
+  syncThemeBtn();
+  var achBox = document.getElementById('achBar');
+  if (achBox){ clearNode(achBox); var achN = buildAchBar(achBox); achBox.hidden = !achN; }
 
   var vers = document.getElementById('vers');
   if (vers){
@@ -3327,7 +3735,7 @@ function render(){
   var tls = document.querySelectorAll('[data-tablabel]');
   for (var i = 0; i < tls.length; i++){
     var k = tls[i].getAttribute('data-tablabel');
-    tls[i].textContent = k === 'calc' ? T('tabCalc') : k === 'redeem' ? T('tabRedeem') : k === 'mastery' ? T('tabMastery') : T('tabGuide');
+    tls[i].textContent = k === 'calc' ? T('tabCalc') : k === 'redeem' ? T('tabRedeem') : k === 'mastery' ? T('tabMastery') : k === 'gear' ? T('tabGear') : T('tabGuide');
   }
 
   var view = document.getElementById('view-calc');
@@ -3338,8 +3746,10 @@ function render(){
   if (vg){ clearNode(vg); vg.appendChild(buildGuideView()); }
   var vm = document.getElementById('view-mastery');
   if (vm){ clearNode(vm); vm.appendChild(buildMasteryView()); }
+  var vgd = document.getElementById('view-gear');
+  if (vgd){ clearNode(vgd); vgd.appendChild(buildGearView()); }
 
-  ['calc','redeem','guide','mastery'].forEach(function(t){
+  ['calc','gear','redeem','guide','mastery'].forEach(function(t){
     var sec = document.getElementById('tab-' + t);
     if (sec) sec.hidden = (state.tab !== t);
   });
@@ -3383,7 +3793,7 @@ function switchGame(g){
   lsSet('hp.game', g);
   markDirty(); render();
 }
-function switchTab(t){ if (['calc','redeem','guide','mastery'].indexOf(t) < 0) return; state.tab = t; ssSet('hp.tab', t); render(); }
+function switchTab(t){ if (['calc','gear','redeem','guide','mastery'].indexOf(t) < 0) return; state.tab = t; ssSet('hp.tab', t); render(); }
 function switchLang(l){ if (LANGS.indexOf(l) < 0) return; setLang(l); markDirty(); render(); }
 function toggleOpen(g, i){ if (i < 0 || i > 3) return; ensureGameState(g); state.open[g][i] = !state.open[g][i]; render(); }
 function removeSlot(g, i){
@@ -3532,7 +3942,11 @@ var BK_PATTERNS = [
   /^hp\.own\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)\..{1,80}$/,
   /^hp\.opt\.[a-z0-9]{1,8}(\.[a-z]{2,8})?$/,
   /^hp\.used\.[A-Za-z0-9]{1,40}$/,
-  /^hp\.mastery\.i(1[0-8]|[1-9])$/
+  /^hp\.mastery\.i(1[0-8]|[1-9])$/,
+  /^hp\.gear\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)$/,
+  /^hp\.ginv\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)$/,
+  /^hp\.(pity|stam)\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)$/,
+  /^hp\.theme$/
 ];
 function bkKeyOk(k){
   if (typeof k !== 'string' || k.length > 160) return false;
@@ -3551,6 +3965,9 @@ function bkValOk(k, v){
   if (/^hp\.fav\./.test(k)) return /^[1-9][0-9]?$/.test(v);
   if (/^hp\.opt\./.test(k)) return v === '0' || v === '1';
   if (/^hp\.(used|mastery)\./.test(k)) return v === '1';
+  if (/^hp\.(gear|ginv)\./.test(k)) return v.length <= 40000;
+  if (/^hp\.(pity|stam)\./.test(k)) return v.length <= 2000;
+  if (k === 'hp.theme') return v === 'light' || v === 'dark';
   return false;
 }
 function lsKeys(){
@@ -3718,7 +4135,7 @@ function bkApply(payload){
   lsDel('hp.q');
   LANG = getLang();
   state.open = {}; state.picker = {}; state.mgr = false; state.confirm = ''; state.msConfirm = false; state.todayOnly = false;
-  state.backupPending = null; state.backupConfirm = false; state.backupError = '';
+  state.backupPending = null; state.backupConfirm = false; state.backupError = ''; state.gear = {}; state.gearMsg = ''; state.pity = {}; state.stam = {}; state.stamMsg = '';
   state.backupMsg = T('backupDone', { n:n }); state.backupCode = '';
   var startId = lsGet('hp.start'), savedGame = lsGet('hp.game'), favs = favList();
   if (isValidGame(startId)) state.game = startId;
@@ -3908,6 +4325,21 @@ function onClick(e){
   if (a2){
     var how = a2.getAttribute('data-act2');
     var gid = a2.getAttribute('data-id');
+    if (how === 'gear-game'){ gearSetGame(gid); return; }
+    if (how === 'theme-toggle'){ toggleTheme(); return; }
+    if (how === 'top'){ scrollTop(); return; }
+    if (how === 'gear-sub'){ toolSetSub(a2.getAttribute('data-sub')); return; }
+    if (how === 'pity-mode'){ pitySetMode(state.game, a2.getAttribute('data-mode')); return; }
+    if (how === 'pity-guar'){ pitySetGuar(state.game, a2.getAttribute('data-guar') === '1'); return; }
+    if (how === 'stam-ics'){ stamClickIcs(); return; }
+    if (how === 'gear-part'){ gearSetPart(state.game, a2.getAttribute('data-part')); return; }
+    if (how === 'gear-main'){ gearSetMain(state.game, a2.getAttribute('data-main')); return; }
+    if (how === 'gear-role'){ gearSetRole(state.game, a2.getAttribute('data-role')); return; }
+    if (how === 'gear-example'){ gearExampleFill(); return; }
+    if (how === 'gear-save'){ gearSaveCurrent(); return; }
+    if (how === 'gear-clear'){ gearClear(); return; }
+    if (how === 'gear-copy'){ gearCopyLine(); return; }
+    if (how === 'gear-del'){ gearDelete(gid); return; }
     if (how === 'copy-line'){
       var rLine = copyText(oneLineText(), function(){ var cardL = document.getElementById('shareLineCard'); if (cardL) selectNodeText(cardL.querySelector ? cardL.querySelector('.rl-txt') : null); });
       if (rLine && rLine.ok){ a2.classList.add('done'); a2.textContent = T('lineCopied'); setTimeout(function(){ a2.classList.remove('done'); a2.textContent = T('copyLineBtn'); }, 1800); }
@@ -4023,6 +4455,12 @@ function onClick(e){
 
 function onInput(e){
   var t = e && e.target; if (!t || !t.getAttribute) return;
+  var gvi = t.getAttribute('data-gval');
+  if (gvi !== null && gvi !== ''){ gearSetVal(state.game, Number(gvi), String(t.value == null ? '' : t.value)); return; }
+  var pvf = t.getAttribute('data-pity');
+  if (pvf !== null && pvf !== ''){ pitySetVal(state.game, pvf, String(t.value == null ? '' : t.value)); return; }
+  var svf = t.getAttribute('data-stam');
+  if (svf !== null && svf !== ''){ stamSetVal(state.game, svf, String(t.value == null ? '' : t.value)); return; }
   if (t.getAttribute('data-bk-input') !== null){
     state.backupInput = String(t.value || '');
     if (state.backupError) state.backupError = '';
@@ -4032,6 +4470,14 @@ function onInput(e){
 function onChange(e){
   var t = e && e.target; if (!t || !t.getAttribute) return;
   var g = state.game;
+  var gs = t.getAttribute('data-gsel');
+  if (gs !== null && gs !== ''){ gearSetSub(state.game, Number(gs), String(t.value == null ? '' : t.value)); return; }
+  var gv = t.getAttribute('data-gval');
+  if (gv !== null && gv !== ''){ gearSetVal(state.game, Number(gv), String(t.value == null ? '' : t.value)); gearStore(state.game, gearDraft(state.game)); return; }
+  var pcf = t.getAttribute('data-pity');
+  if (pcf !== null && pcf !== ''){ pitySetVal(state.game, pcf, String(t.value == null ? '' : t.value)); pityStore(state.game, pityDraft(state.game)); return; }
+  var scf = t.getAttribute('data-stam');
+  if (scf !== null && scf !== ''){ stamSetVal(state.game, scf, String(t.value == null ? '' : t.value)); stamStore(state.game, stamDraft(state.game)); return; }
   if (t.getAttribute('data-bk-file') !== null){
     var fs = t.files;
     bkReadFile(fs && fs[0] ? fs[0] : null);
@@ -4083,10 +4529,12 @@ function init(){
   else state.game = 'genshin';
   ensureGameState(state.game);
   for (var gi = 0; gi < ids.length; gi++) ensureGameState(ids[gi]);
-  var savedTab = ssGet('hp.tab'); if (savedTab === 'calc' || savedTab === 'redeem' || savedTab === 'guide' || savedTab === 'mastery') state.tab = savedTab;
+  var savedTab = ssGet('hp.tab'); if (savedTab === 'calc' || savedTab === 'gear' || savedTab === 'redeem' || savedTab === 'guide' || savedTab === 'mastery') state.tab = savedTab;
+  applyTheme(getTheme());
   document.addEventListener('click', onClick);
   document.addEventListener('change', onChange);
   document.addEventListener('input', onInput);
+  if (window.addEventListener) window.addEventListener('scroll', onTopScroll, { passive:true });
   render();
 }
 
@@ -5120,6 +5568,1140 @@ function buildMsConfirm(){
   return ov;
 }
 
+/* ═════════════════════════════════════════════
+   v2.5 — 성유물/장비 점수 · 강화 가치 계산기 (원신 · 스타레일 · 명조 · ZZZ · 내 게임)
+   · 게임별 공식 용어: 성유물 / 유물·장신구 / 에코 / 디스크 / 장비
+   · 부위 · 주옵션 · 부옵션 4줄 → 치명타 점수(CV) · 유효 부옵 롤 점수 · 캐릭터 맞춤 판정 · 강화 조언
+   · 1탭 예시 · 보관함(삭제 Undo) · 결과 1줄 복사 · 4개국어 · 외부 요청 0건
+   ═════════════════════════════════════════════ */
+
+/* 부옵션 1롤 기준값(5성 최대 강화 근사치)과 퍼센트 여부 */
+var GST = {
+  cr:  { pct:true, max:{ genshin:3.9, hsr:3.24, wuwa:10.5, zzz:4.8, custom:4.0 }, key:'stCr' },
+  cd:  { pct:true, max:{ genshin:7.8, hsr:6.48, wuwa:21.0, zzz:9.6, custom:8.0 }, key:'stCd' },
+  atkP:{ pct:true, max:{ genshin:5.8, hsr:4.32, wuwa:11.6, zzz:3.0, custom:6.0 }, key:'stAtkP' },
+  atk: { pct:false, max:{ genshin:19, hsr:21.2, wuwa:60, zzz:19, custom:20 }, key:'stAtk' },
+  hpP: { pct:true, max:{ genshin:5.8, hsr:4.32, wuwa:11.6, zzz:3.0, custom:6.0 }, key:'stHpP' },
+  hp:  { pct:false, max:{ genshin:299, hsr:42.3, wuwa:570, zzz:112, custom:300 }, key:'stHp' },
+  defP:{ pct:true, max:{ genshin:7.3, hsr:5.4, wuwa:14.7, zzz:4.8, custom:7.0 }, key:'stDefP' },
+  def: { pct:false, max:{ genshin:23, hsr:21.2, wuwa:70, zzz:15, custom:23 }, key:'stDef' },
+  em:  { pct:false, max:{ genshin:23, custom:20 }, key:'stEm' },
+  er:  { pct:true, max:{ genshin:6.5, hsr:5.18, wuwa:12.4, zzz:6.0, custom:6.0 }, key:'stEr',
+         keyBy:{ hsr:'stErHsr', wuwa:'stErWuwa', zzz:'stErZzz' } },
+  spd: { pct:false, max:{ hsr:2.6 }, key:'stSpd' },
+  brk: { pct:true, max:{ hsr:6.48 }, key:'stBrk' },
+  ehit:{ pct:true, max:{ hsr:4.32 }, key:'stEhit' },
+  eres:{ pct:true, max:{ hsr:4.32 }, key:'stEres' },
+  dmg: { pct:true, max:{ wuwa:10.0 }, key:'stDmg' },
+  phys:{ pct:true, max:{}, key:'stPhys' },
+  heal:{ pct:true, max:{}, key:'stHeal' },
+  pen: { pct:true, max:{ zzz:9 }, key:'stPen' },
+  anom:{ pct:false, max:{ zzz:9 }, key:'stAnom' },
+  imp: { pct:false, max:{}, key:'stImp' }
+};
+
+/* 게임별 부위 · 주옵션 (공식 용어) */
+var GEAR_PARTS = {
+  genshin:[
+    { id:'flower', key:'partFlower', mains:['hp'] },
+    { id:'plume', key:'partPlume', mains:['atk'] },
+    { id:'sands', key:'partSands', mains:['atkP','hpP','defP','em','er'] },
+    { id:'goblet', key:'partGoblet', mains:['atkP','hpP','defP','em','dmg','phys'] },
+    { id:'circlet', key:'partCirclet', mains:['atkP','hpP','defP','em','cr','cd','heal'] }
+  ],
+  hsr:[
+    { id:'head', key:'partHead', mains:['hp'] },
+    { id:'hands', key:'partHands', mains:['atk'] },
+    { id:'body', key:'partBody', mains:['hpP','atkP','defP','cr','cd','heal','ehit'] },
+    { id:'feet', key:'partFeet', mains:['hpP','atkP','defP','spd'] },
+    { id:'sphere', key:'partSphere', mains:['hpP','atkP','defP','dmg'] },
+    { id:'rope', key:'partRope', mains:['hpP','atkP','defP','brk','er'] }
+  ],
+  wuwa:[
+    { id:'e4', key:'partEcho4', mains:['cr','cd','atkP','hpP','defP','dmg','heal'] },
+    { id:'e3', key:'partEcho3', mains:['dmg','atkP','hpP','defP','er'] },
+    { id:'e1', key:'partEcho1', mains:['atkP','hpP','defP'] }
+  ],
+  zzz:[
+    { id:'d1', key:'partDisc1', mains:['hp'] },
+    { id:'d2', key:'partDisc2', mains:['atk'] },
+    { id:'d3', key:'partDisc3', mains:['def'] },
+    { id:'d4', key:'partDisc4', mains:['cr','cd','atkP','hpP','defP'] },
+    { id:'d5', key:'partDisc5', mains:['dmg','pen','atkP','hpP','defP'] },
+    { id:'d6', key:'partDisc6', mains:['anom','imp','er','atkP','hpP','defP'] }
+  ],
+  custom:[
+    { id:'g1', key:'partGear1', mains:['atkP','hpP','defP','cr','cd','er','em'] },
+    { id:'g2', key:'partGear2', mains:['atkP','hpP','defP','cr','cd','er','em'] },
+    { id:'g3', key:'partGear3', mains:['atkP','hpP','defP','cr','cd','er','em'] },
+    { id:'g4', key:'partGear4', mains:['atkP','hpP','defP','cr','cd','er','em'] },
+    { id:'g5', key:'partGear5', mains:['atkP','hpP','defP','cr','cd','er','em'] }
+  ]
+};
+
+/* 게임별 부옵션 선택지 */
+var GEAR_SUBS = {
+  genshin:['cr','cd','atkP','atk','hpP','hp','defP','def','em','er'],
+  hsr:['cr','cd','atkP','atk','hpP','hp','defP','def','spd','brk','ehit','eres'],
+  wuwa:['cr','cd','atkP','atk','hpP','hp','defP','def','er','dmg'],
+  zzz:['cr','cd','atkP','atk','hpP','hp','defP','def','pen','anom'],
+  custom:['cr','cd','atkP','atk','hpP','hp','defP','def','em','er']
+};
+
+/* 역할별 부옵션 가중치 (0 = 무효 · 1 = 최고 효율) */
+var GEAR_W = {
+  critDps:{ cr:1, cd:1, atkP:.8, atk:.25, em:.45, er:.3, hpP:.12, hp:.04, defP:.06, def:.02, spd:.4, brk:.2, ehit:.1, eres:.05, dmg:.7, heal:.05, pen:.5, anom:.3, imp:.2, phys:.7 },
+  erSupport:{ er:1, cr:.45, cd:.45, atkP:.55, em:.5, hpP:.6, defP:.4, spd:.7, brk:.3, ehit:.5, eres:.35, heal:.45, dmg:.35, pen:.2, anom:.3, imp:.2, atk:.15, hp:.15, def:.1, phys:.3 },
+  tankHeal:{ hpP:1, defP:.9, er:.75, heal:.9, cr:.2, cd:.2, atkP:.3, spd:.35, eres:.55, ehit:.15, em:.2, dmg:.1, imp:.3, anom:.2, hp:.2, def:.2, brk:.1, pen:.1, atk:.1, phys:.1 },
+  breakDps:{ brk:1, anom:1, imp:.9, em:.95, atkP:.6, spd:.7, ehit:.6, er:.5, cr:.5, cd:.5, hpP:.3, defP:.2, dmg:.5, pen:.5, eres:.1, atk:.2, hp:.1, def:.1, phys:.2, heal:.05 }
+};
+/* 역할별로 잘 맞는 주옵션 */
+var GEAR_MAIN_OK = {
+  critDps:['cr','cd','atkP','dmg','phys','em'],
+  erSupport:['er','hpP','atkP','heal','dmg'],
+  tankHeal:['hpP','defP','heal','er'],
+  breakDps:['em','dmg','atkP','er','anom','imp','brk']
+};
+var GEAR_ROLE_ORDER = ['critDps','erSupport','tankHeal','breakDps'];
+var GEAR_ROLE_KEY = { critDps:'roleCrit', erSupport:'roleSupport', tankHeal:'roleTank', breakDps:'roleBreak' };
+/* 캐릭터별 기본 역할 (육성 계산에서 고른 캐릭터를 그대로 사용) */
+var GEAR_ROLE_OF = {
+  genshin:{ anastasya:'critDps', danika:'critDps', furina:'erSupport', zhongli:'tankHeal', hutao:'critDps' },
+  hsr:{ acheron:'critDps', firefly:'breakDps', robin:'erSupport' },
+  wuwa:{ jinhsi:'critDps', changli:'critDps', shorekeeper:'erSupport' },
+  zzz:{ sunbringer:'breakDps', robin:'tankHeal', ellen:'critDps', caesar:'tankHeal', astra:'erSupport' }
+};
+var GEAR_LV = { genshin:'+20', hsr:'+15', wuwa:'+25', zzz:'+15' };
+var GEAR_TITLE_KEY = { genshin:'gTitleGi', hsr:'gTitleHsr', wuwa:'gTitleWuwa', zzz:'gTitleZzz', custom:'gTitleCustom' };
+var GEAR_ITEM_KEY = { genshin:'gItemGi', hsr:'gItemHsr', wuwa:'gItemWuwa', zzz:'gItemZzz', custom:'gItemCustom' };
+var GEAR_INV_MAX = 30;
+var GEAR_EXAMPLE = {
+  genshin:{ p:'sands', m:'atkP', s:[{ k:'cr', v:7.0 },{ k:'cd', v:21.8 },{ k:'atkP', v:11.1 },{ k:'er', v:6.5 }] },
+  hsr:{ p:'body', m:'cr', s:[{ k:'cd', v:19.4 },{ k:'cr', v:3.2 },{ k:'atkP', v:8.6 },{ k:'spd', v:2.6 }] },
+  wuwa:{ p:'e4', m:'cr', s:[{ k:'cd', v:21 },{ k:'atkP', v:11.6 },{ k:'cr', v:10.5 },{ k:'er', v:10.2 }] },
+  zzz:{ p:'d4', m:'cr', s:[{ k:'cd', v:14.4 },{ k:'atkP', v:9 },{ k:'cr', v:4.8 },{ k:'pen', v:9 }] },
+  custom:{ p:'g1', m:'atkP', s:[{ k:'cr', v:6 },{ k:'cd', v:12 },{ k:'atkP', v:6 },{ k:'er', v:6 }] }
+};
+
+function gearFamily(g){ return META[g] ? g : 'custom'; }
+function gearMaxRoll(g){ return gearFamily(g) === 'wuwa' ? 5 : 9; }
+function gearLv(g){ return GEAR_LV[gearFamily(g)] || T('gLvMaxTxt'); }
+function gstatMax(g, k){
+  var row = GST[k];
+  if (!row) return 0;
+  var v = row.max[gearFamily(g)];
+  return (typeof v === 'number' && v > 0) ? v : 0;
+}
+function gstatName(g, k){
+  var row = GST[k];
+  if (!row) return '';
+  var fam = gearFamily(g);
+  var key = (row.keyBy && row.keyBy[fam]) || row.key;
+  return T(key);
+}
+function gvalTxt(k, v){
+  var row = GST[k];
+  return gfmt(v) + (row && row.pct ? '%' : '');
+}
+function gfmt(v){
+  var n = Math.round(Number(v) * 10) / 10;
+  if (!isFinite(n)) n = 0;
+  return (n % 1 === 0) ? String(n) : n.toFixed(1);
+}
+function gearPartList(g){ return GEAR_PARTS[gearFamily(g)] || GEAR_PARTS.custom; }
+function gearPart(g, id){
+  var list = gearPartList(g);
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function gearMains(g, partId){
+  var p = gearPart(g, partId);
+  return p ? p.mains : [];
+}
+function partName(g, id){
+  var p = gearPart(g, id);
+  return p ? T(p.key) : '';
+}
+function gearChars(g){
+  var fam = gearFamily(g);
+  if (fam === 'genshin') return GI_CHARS;
+  if (fam === 'hsr') return HSR_CHARS;
+  if (fam === 'wuwa') return WUWA_CHARS;
+  if (fam === 'zzz') return ZZZ_AGENTS;
+  return null;
+}
+/* 육성 계산에서 고른 첫 캐릭터로 역할을 정한다 */
+function gearDetect(g){
+  var fam = gearFamily(g);
+  var map = GEAR_ROLE_OF[fam];
+  if (!map) return { role:'', name:'' };
+  var roster = [];
+  try { roster = loadRoster(g) || []; } catch (e) { roster = []; }
+  var list = gearChars(g);
+  for (var i = 0; i < roster.length; i++){
+    var s = roster[i];
+    if (!s || typeof s.char !== 'string' || !map[s.char]) continue;
+    var ch = list ? findById(list, s.char) : null;
+    return { role:map[s.char], name: ch ? N(ch.name) : '' };
+  }
+  return { role:'', name:'' };
+}
+function gearBlank(){
+  return { part:'', main:'', role:'', subs:[{ k:'', v:'' },{ k:'', v:'' },{ k:'', v:'' },{ k:'', v:'' }] };
+}
+function gearNum(v, k){
+  var n = parseFloat(String(v).replace(',', '.'));
+  if (!isFinite(n) || n < 0) return 0;
+  var row = GST[k];
+  var cap = (row && row.pct) ? 100 : 999;
+  if (n > cap) n = cap;
+  return Math.round(n * 10) / 10;
+}
+function gearSan(g, raw){
+  var out = gearBlank();
+  if (!isPlainObj(raw)) return out;
+  var parts = gearPartList(g);
+  for (var i = 0; i < parts.length; i++) if (parts[i].id === raw.p || parts[i].id === raw.part){ out.part = parts[i].id; break; }
+  var mains = gearMains(g, out.part);
+  var m = (typeof raw.m === 'string') ? raw.m : raw.main;
+  if (typeof m === 'string' && mains.indexOf(m) >= 0) out.main = m;
+  var ro = (typeof raw.ro === 'string') ? raw.ro : raw.role;
+  if (typeof ro === 'string' && GEAR_W[ro]) out.role = ro;
+  var pool = GEAR_SUBS[gearFamily(g)] || GEAR_SUBS.custom;
+  var src = isArr(raw.s) ? raw.s : (isArr(raw.subs) ? raw.subs : []);
+  var subs = [], seen = {};
+  for (var j = 0; j < src.length && subs.length < 4; j++){
+    var s = src[j];
+    if (!isPlainObj(s)) continue;
+    var k = (typeof s.k === 'string' && pool.indexOf(s.k) >= 0) ? s.k : '';
+    if (k && seen[k]) continue;
+    if (k) seen[k] = 1;
+    var v = (s.v === '' || s.v == null) ? '' : gearNum(s.v, k || 'atk');
+    subs.push({ k:k, v:v });
+  }
+  while (subs.length < 4) subs.push({ k:'', v:'' });
+  out.subs = subs;
+  return out;
+}
+function gearLoad(g){
+  var v = lsGet('hp.gear.' + g);
+  if (v === null || v.length > 4000) return null;
+  var o = null;
+  try { o = JSON.parse(v); } catch (e) { return null; }
+  return isPlainObj(o) ? gearSan(g, o) : null;
+}
+function gearStore(g, d){ try { lsSet('hp.gear.' + g, JSON.stringify(gearSan(g, d))); } catch (e) {} }
+function gearDraft(g){
+  if (!state.gear) state.gear = {};
+  if (!state.gear[g]) state.gear[g] = gearLoad(g) || gearBlank();
+  return state.gear[g];
+}
+function gearCalc(g, d){
+  var sd = gearSan(g, d);
+  var det = gearDetect(g);
+  var role = sd.role || det.role || 'critDps';
+  var w = GEAR_W[role] || GEAR_W.critDps;
+  var maxR = gearMaxRoll(g);
+  var cr = 0, cd = 0, rolls = 0, useful = 0, entered = 0, usefulCount = 0;
+  var list = [];
+  for (var i = 0; i < sd.subs.length; i++){
+    var s = sd.subs[i];
+    if (!s.k || !(Number(s.v) > 0)) continue;
+    var mx = gstatMax(g, s.k);
+    if (!mx) continue;
+    var r = Number(s.v) / mx;
+    var wi = w[s.k] || 0;
+    entered++;
+    rolls += r;
+    useful += r * wi;
+    if (wi >= 0.5) usefulCount++;
+    if (s.k === 'cr') cr += Number(s.v);
+    if (s.k === 'cd') cd += Number(s.v);
+    list.push({ k:s.k, v:Number(s.v), r:r, w:wi });
+  }
+  var cv = Math.round((cr * 2 + cd) * 10) / 10;
+  var score = Math.min(100, Math.round(useful * 100 / maxR));
+  var cgrade = cv >= 40 ? 'S+' : cv >= 30 ? 'S' : cv >= 20 ? 'A' : cv >= 10 ? 'B' : 'C';
+  var sgrade = score >= 85 ? 'S+' : score >= 70 ? 'S' : score >= 55 ? 'A' : score >= 40 ? 'B' : 'C';
+  var mains = gearMains(g, sd.part);
+  var mainMatch = 0.35;
+  if (sd.main){
+    if (mains.length === 1) mainMatch = 0.75;
+    else if ((GEAR_MAIN_OK[role] || []).indexOf(sd.main) >= 0) mainMatch = 1;
+    else mainMatch = 0.15;
+  }
+  var coverage = entered ? (usefulCount / entered) : 0;
+  var fit = Math.round(100 * (0.55 * (score / 100) + 0.30 * mainMatch + 0.15 * coverage));
+  var left = Math.max(0, maxR - rolls);
+  return { ready: !!sd.part && entered > 0, part:sd.part, main:sd.main, role:role, name:det.name, roleAuto:det.role,
+    cv:cv, score:score, fit:fit, cgrade:cgrade, sgrade:sgrade, rolls:rolls, left:left, maxRoll:maxR,
+    entered:entered, usefulCount:usefulCount, mainMatch:mainMatch, coverage:coverage, subs:list };
+}
+function gearAdvice(g, c){
+  if (!c.ready) return { key:'gAdvEmpty', cls:'' };
+  if (c.left < 1 && c.fit >= 50) return { key:'gAdvDone', cls:'done' };
+  if (c.fit >= 70) return { key:'gAdvKeep', cls:'', vars:{ lv:gearLv(g) } };
+  if (c.fit >= 50) return { key:'gAdvMid', cls:'mid' };
+  return { key:'gAdvStop', cls:'stop' };
+}
+function gearFitWord(fit){ return fit >= 80 ? 'gFitBest' : fit >= 60 ? 'gFitGood' : fit >= 40 ? 'gFitMid' : 'gFitBad'; }
+function gclass(gr){ return (gr === 'S+' || gr === 'S') ? 's1' : gr === 'A' ? 'a' : gr === 'B' ? 'b' : 'c'; }
+function gearReason(g, d, c){
+  var out = [T('gWhyBase', { role:T(GEAR_ROLE_KEY[c.role] || 'roleCrit'), name:c.name || T('gNoCharShort'), n:c.entered, u:c.usefulCount })];
+  if (!c.name) out.push(T('gWhyRoleOnly'));
+  if (d.main && d.main !== ''){
+    var nm = gstatName(g, d.main);
+    if (c.mainMatch >= 0.75) out.push(T('gMainGood', { stat:nm }));
+    else if (c.mainMatch <= 0.2) out.push(T('gMainBad', { stat:nm }));
+  }
+  return out.join(' ');
+}
+function gearLine(g, d, c){
+  if (!c.ready) return T('gLineEmpty');
+  var fam = gearFamily(g);
+  var subs = [];
+  for (var i = 0; i < c.subs.length; i++) subs.push(gstatName(g, c.subs[i].k) + ' ' + gvalTxt(c.subs[i].k, c.subs[i].v));
+  return T('gLineTpl', { g:gameName(g), item:T(GEAR_ITEM_KEY[fam]), part:partName(g, c.part), main:c.main ? gstatName(g, c.main) : T('gNone'),
+    cv:gfmt(c.cv), cg:c.cgrade, sc:String(c.score), sg:c.sgrade, fit:String(c.fit), subs:subs.join(' · ') });
+}
+
+/* ── 보관함 (이 기기 localStorage · 로그인 없음) ── */
+function gearInv(g){
+  var v = lsGet('hp.ginv.' + g);
+  if (v === null || v.length > 40000) return [];
+  var arr = null;
+  try { arr = JSON.parse(v); } catch (e) { return []; }
+  if (!isArr(arr)) return [];
+  var out = [];
+  for (var i = 0; i < arr.length && out.length < GEAR_INV_MAX; i++){
+    var it = gearItemSan(g, arr[i]);
+    if (it) out.push(it);
+  }
+  return out;
+}
+function gearItemSan(g, raw){
+  if (!isPlainObj(raw)) return null;
+  if (typeof raw.i !== 'string' || !/^g[0-9]{6,16}$/.test(raw.i)) return null;
+  var d = gearSan(g, { p:raw.p, m:raw.m, ro:raw.ro, s:raw.s });
+  if (!d.part) return null;
+  var c = gearCalc(g, d);
+  if (!c.ready) return null;
+  return { i:raw.i, p:d.part, m:d.main, ro:d.role, s:d.subs, t:intIn(raw.t, 0, 99999999999, 0) };
+}
+function gearInvStore(g, list){
+  var out = [];
+  for (var i = 0; i < list.length && out.length < GEAR_INV_MAX; i++){
+    var it = gearItemSan(g, list[i]);
+    if (it) out.push({ i:it.i, p:it.p, m:it.m, ro:it.ro, s:it.s.map(function(x){ return { k:x.k, v:x.v }; }), t:it.t });
+  }
+  try { lsSet('hp.ginv.' + g, JSON.stringify(out)); } catch (e) {}
+  return out;
+}
+function gearSaveCurrent(){
+  var g = state.game, d = gearDraft(g), c = gearCalc(g, d);
+  if (!c.ready){ state.gearMsg = T('gSaveNeed'); gearToast(); return false; }
+  var inv = gearInv(g);
+  if (inv.length >= GEAR_INV_MAX){ state.gearMsg = T('gSaveFull'); gearToast(); return false; }
+  var base = currentNow().getTime(), id = 'g' + base, n = 0, used = {};
+  for (var i = 0; i < inv.length; i++) used[inv[i].i] = 1;
+  while (used[id] && n < 60){ n++; id = 'g' + (base + n); }
+  inv.push({ i:id, p:d.part, m:d.main, ro:d.role, s:[{ k:d.subs[0].k, v:d.subs[0].v },{ k:d.subs[1].k, v:d.subs[1].v },{ k:d.subs[2].k, v:d.subs[2].v },{ k:d.subs[3].k, v:d.subs[3].v }], t:base });
+  gearInvStore(g, inv);
+  state.gearMsg = T('gSaved');
+  gearToast();
+  return true;
+}
+function gearDelete(id){
+  var g = state.game, inv = gearInv(g), keep = [], removed = null, at = -1;
+  for (var i = 0; i < inv.length; i++){
+    if (inv[i].i === id){ removed = inv[i]; at = keep.length; } else keep.push(inv[i]);
+  }
+  if (!removed) return false;
+  gearInvStore(g, keep);
+  render();
+  showUndo(T('gRemoved'), function(){
+    var cur = gearInv(g);
+    if (at >= 0 && at <= cur.length) cur.splice(at, 0, removed); else cur.push(removed);
+    gearInvStore(g, cur);
+    render();
+  });
+  return true;
+}
+var gearMsgTimer = null;
+function gearToast(){
+  render();
+  if (gearMsgTimer){ clearTimeout(gearMsgTimer); gearMsgTimer = null; }
+  gearMsgTimer = setTimeout(function(){ state.gearMsg = ''; gearMsgTimer = null; try { render(); } catch (e) {} }, 2200);
+}
+
+/* ── 화면 ── */
+function gearChip(label, act, attr, val, on, aria){
+  var attrs = { type:'button', 'data-act2':act, 'aria-pressed':on ? 'true' : 'false', 'aria-label':aria || label };
+  if (attr) attrs[attr] = val;
+  return E('button', { cls:'grchip', text:label, attrs:attrs });
+}
+function gearField(label, kids, emptyTxt){
+  var f = E('div', { cls:'grfield' });
+  f.appendChild(E('span', { cls:'grflbl', text:label }));
+  var box = E('div', { cls:'grchips' });
+  if (emptyTxt) box.appendChild(E('span', { cls:'grnone', text:emptyTxt }));
+  else for (var i = 0; i < kids.length; i++) box.appendChild(kids[i]);
+  f.appendChild(box);
+  return f;
+}
+function buildGearHero(g, d, c){
+  var card = E('div', { cls:'grhero' + (c.ready ? '' : ' empty') });
+  if (!c.ready){
+    card.appendChild(E('p', { cls:'grempty', text:T('gEmpty') }));
+    return card;
+  }
+  var top = E('div', { cls:'grhero-top' });
+  var big = E('div', { cls:'grbig' });
+  big.appendChild(E('span', { cls:'glbl', text:T('gCvLbl') }));
+  var nr = E('div', { cls:'grnumrow' });
+  nr.appendChild(E('b', { cls:'grnum', text:gfmt(c.cv) }));
+  nr.appendChild(E('span', { cls:'grbadge ' + gclass(c.cgrade), text:c.cgrade }));
+  big.appendChild(nr);
+  big.appendChild(E('span', { cls:'grform', text:T('gCvForm') }));
+  top.appendChild(big);
+  var side = E('div', { cls:'grside' });
+  var r1 = E('div', { cls:'grstat' });
+  r1.appendChild(E('span', { text:T('gScoreLbl') }));
+  r1.appendChild(E('b', { text:String(c.score) }));
+  r1.appendChild(E('i', { cls:'grbadge ' + gclass(c.sgrade), text:c.sgrade }));
+  side.appendChild(r1);
+  var r2 = E('div', { cls:'grstat' });
+  r2.appendChild(E('span', { text:T('gFitLbl') }));
+  r2.appendChild(E('b', { text:c.fit + '%' }));
+  side.appendChild(r2);
+  side.appendChild(E('div', { cls:'grfitw ' + (c.fit >= 60 ? 'good' : c.fit >= 40 ? 'mid' : 'bad'), text:T(gearFitWord(c.fit)) }));
+  top.appendChild(side);
+  card.appendChild(top);
+
+  var bars = E('div', { cls:'grbars' });
+  bars.appendChild(gearBar(T('gScoreLbl'), c.score, ''));
+  bars.appendChild(gearBar(T('gFitLbl'), c.fit, 'alt'));
+  card.appendChild(bars);
+
+  card.appendChild(E('p', { cls:'grwhy', text:gearReason(g, d, c) }));
+  var adv = gearAdvice(g, c);
+  card.appendChild(E('p', { cls:'gradv' + (adv.cls ? ' ' + adv.cls : ''), attrs:{ role:'status' }, text:T(adv.key, adv.vars) }));
+  card.appendChild(E('p', { cls:'grmeta', text:T('gRollsLbl', { a:gfmt(c.rolls), b:String(c.maxRoll) }) + ' · ' + T('gLvLbl', { lv:gearLv(g) }) }));
+  return card;
+}
+function gearBar(label, pct, cls){
+  var row = E('div', { cls:'grbarrow' });
+  row.appendChild(E('span', { cls:'grblbl', text:label }));
+  var bar = E('div', { cls:'grbar' + (cls ? ' ' + cls : ''), attrs:{ role:'presentation' } });
+  var fill = E('i');
+  if (fill.style && fill.style.setProperty) fill.style.setProperty('width', Math.max(0, Math.min(100, pct)) + '%'); else if (fill.style) fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  if (cls){ if (fill.style && fill.style.setProperty) fill.style.setProperty('--f', '1'); }
+  bar.appendChild(fill);
+  row.appendChild(bar);
+  return row;
+}
+function buildGearInputs(g, d, c){
+  var fam = gearFamily(g);
+  var card = E('section', { cls:'card grcard' });
+  var head = E('div', { cls:'grh' });
+  head.appendChild(E('b', { text:T('gInputTitle') }));
+  card.appendChild(head);
+  var parts = GEAR_PARTS[fam];
+  var pchip = [];
+  for (var i = 0; i < parts.length; i++) pchip.push(gearChip(T(parts[i].key), 'gear-part', 'data-part', parts[i].id, d.part === parts[i].id, T('gPartAria') + ' ' + T(parts[i].key)));
+  card.appendChild(gearField(T('gPartLbl'), pchip, null));
+  var mains = gearMains(g, d.part);
+  var mchip = [];
+  for (var j = 0; j < mains.length; j++) mchip.push(gearChip(gstatName(g, mains[j]), 'gear-main', 'data-main', mains[j], d.main === mains[j], T('gMainAria') + ' ' + gstatName(g, mains[j])));
+  card.appendChild(gearField(T('gMainLbl'), mchip, mains.length ? null : T('gMainPick')));
+  var rchip = [];
+  var showRole = d.role || c.role;
+  for (var k = 0; k < GEAR_ROLE_ORDER.length; k++){
+    var ro = GEAR_ROLE_ORDER[k];
+    rchip.push(gearChip(T(GEAR_ROLE_KEY[ro]), 'gear-role', 'data-role', ro, showRole === ro, T('gRoleAria') + ' ' + T(GEAR_ROLE_KEY[ro])));
+  }
+  card.appendChild(gearField(T('gRoleLbl'), rchip, null));
+  card.appendChild(buildGearSubs(g, d));
+  return card;
+}
+function buildGearSubs(g, d){
+  var fam = gearFamily(g);
+  var pool = GEAR_SUBS[fam] || GEAR_SUBS.custom;
+  var box = E('div', { cls:'grfield' });
+  box.appendChild(E('span', { cls:'grflbl', text:T('gSubLbl') }));
+  for (var i = 0; i < 4; i++){
+    var row = E('div', { cls:'grsubrow' });
+    var opts = [{ value:'', label:T('gNone') }];
+    for (var j = 0; j < pool.length; j++) opts.push({ value:pool[j], label:gstatName(g, pool[j]) });
+    row.appendChild(selectNode({ 'data-gsel':String(i), 'aria-label':T('gSubTypeAria', { n:i + 1 }) }, opts, d.subs[i].k || ''));
+    var wrap = E('div', { cls:'grnum2' });
+    var isPct = !!(d.subs[i].k && GST[d.subs[i].k] && GST[d.subs[i].k].pct);
+    var inp = E('input', { attrs:{ type:'number', inputmode:'decimal', step:'0.1', min:'0', max:isPct ? '100' : '999', 'data-gval':String(i), 'aria-label':T('gSubValAria', { n:i + 1 }), placeholder:'0' } });
+    try { inp.value = (d.subs[i].v === '' || d.subs[i].v == null) ? '' : String(d.subs[i].v); } catch (e) {}
+    wrap.appendChild(inp);
+    if (isPct) wrap.appendChild(E('span', { cls:'gru', attrs:{ 'aria-hidden':'true' }, text:'%' }));
+    row.appendChild(wrap);
+    box.appendChild(row);
+  }
+  return box;
+}
+function buildGearInv(g){
+  var inv = gearInv(g);
+  var sec = E('section', { cls:'grinv' });
+  sec.appendChild(bh(T('gInvTitle'), T('gInvSub')));
+  if (!inv.length){
+    sec.appendChild(E('p', { cls:'grempty2', text:T('gInvEmpty') }));
+    return sec;
+  }
+  for (var i = 0; i < inv.length; i++){
+    var it = inv[i];
+    var c = gearCalc(g, { part:it.p, main:it.m, role:it.ro, subs:it.s });
+    var row = E('div', { cls:'gritem' });
+    var tx = E('div', { cls:'grtx' });
+    tx.appendChild(E('b', { text:partName(g, it.p) + ' · ' + (it.m ? gstatName(g, it.m) : T('gNone')) }));
+    var subs = [];
+    for (var j = 0; j < it.s.length; j++) if (it.s[j].k && it.s[j].v > 0) subs.push(gstatName(g, it.s[j].k) + ' ' + gvalTxt(it.s[j].k, it.s[j].v));
+    tx.appendChild(E('small', { text:'CV ' + gfmt(c.cv) + ' ' + c.cgrade + ' · ' + T('gScoreLbl') + ' ' + c.score + (subs.length ? ' · ' + subs.join(' · ') : '') }));
+    row.appendChild(tx);
+    var sc = E('div', { cls:'grsc' });
+    sc.appendChild(E('span', { cls:'grbadge ' + gclass(c.cgrade), text:c.cgrade }));
+    sc.appendChild(E('span', { cls:'grmini', text:c.fit + '%' }));
+    row.appendChild(sc);
+    row.appendChild(E('button', { cls:'grdel', attrs:{ type:'button', 'data-act2':'gear-del', 'data-id':it.i, 'aria-label':T('gDelAria', { part:partName(g, it.p) }) } }, [ico('ic-x')]));
+    sec.appendChild(row);
+  }
+  return sec;
+}
+function buildGearGameBar(){
+  var bar = E('div', { cls:'grgames', attrs:{ role:'tablist', 'aria-label':T('gGameAria') } });
+  var ids = allGameIds();
+  for (var i = 0; i < ids.length; i++){
+    var id = ids[i];
+    bar.appendChild(E('button', { cls:'grchip grgame', text:gameName(id), attrs:{ type:'button', role:'tab',
+      'data-act2':'gear-game', 'data-id':id, 'aria-selected':id === state.game ? 'true' : 'false',
+      'aria-label':T('gGameAria') + ' ' + gameName(id) } }));
+  }
+  return bar;
+}
+function gearSetGame(id){
+  if (!isValidGame(id)) return;
+  state.game = id;
+  ensureGameState(id);
+  lsSet('hp.game', id);
+  markDirty();
+  render();
+}
+function buildToolSeg(sub){
+  var seg = E('div', { cls:'grseg', attrs:{ role:'tablist', 'aria-label':T('toolAria') } });
+  for (var i = 0; i < TOOLS.length; i++){
+    var t = TOOLS[i];
+    seg.appendChild(E('button', { cls:'grsegbtn', attrs:{ type:'button', role:'tab', 'data-act2':'gear-sub', 'data-sub':t,
+      'aria-selected': sub === t ? 'true' : 'false', 'aria-label':T(TOOL_KEY[t]) }, text:T(TOOL_KEY[t]) }));
+  }
+  return seg;
+}
+function buildPityViewWrap(g){
+  var d = pityDraft(g), cfg = pityCfg(g);
+  var root = E('div');
+  root.appendChild(E('div', { cls:'grhero-wrap', attrs:{ id:'pityResult' } }, [ buildPityHero(g, d, pityCalc(g)) ]));
+  root.appendChild(buildPityInputs(g, d));
+  root.appendChild(E('p', { cls:'msnote', text:T('pityNote', { cost:String(cfg.cost), hard:String(cfg.hard) }) }));
+  return root;
+}
+function buildScoreView(g, fam){
+  var d = gearDraft(g);
+  var c = gearCalc(g, d);
+  var root = E('div');
+  root.appendChild(E('div', { cls:'grhero-wrap', attrs:{ id:'gearResult' } }, [ buildGearHero(g, d, c) ]));
+  var acts = E('div', { cls:'gract' });
+  acts.appendChild(E('button', { cls:'grbtn main', attrs:{ type:'button', 'data-act2':'gear-example', 'aria-label':T('gExample') } }, [ ico('ic-star'), E('span', { text:T('gExample') }) ]));
+  acts.appendChild(E('button', { cls:'grbtn', attrs:{ type:'button', 'data-act2':'gear-save', 'aria-label':T('gSave') } }, [ ico('ic-check'), E('span', { text:T('gSave') }) ]));
+  acts.appendChild(E('button', { cls:'grbtn', attrs:{ type:'button', 'data-act2':'gear-clear', 'aria-label':T('gClear') } }, [ ico('ic-trash'), E('span', { text:T('gClear') }) ]));
+  root.appendChild(acts);
+  if (state.gearMsg) root.appendChild(E('p', { cls:'grmsg', attrs:{ role:'status' }, text:state.gearMsg }));
+  root.appendChild(buildGearInputs(g, d, c));
+  var crow = E('div', { cls:'grcopy' });
+  crow.appendChild(E('button', { cls:'chipbtn grcopybtn', attrs:{ type:'button', 'data-act2':'gear-copy', 'aria-label':T('gCopy') }, text:T('gCopy') }));
+  crow.appendChild(E('p', { cls:'grline', attrs:{ id:'gearLineTxt' }, text:gearLine(g, d, c) }));
+  root.appendChild(crow);
+  root.appendChild(buildGearInv(g));
+  root.appendChild(E('p', { cls:'msnote', text:T('gNote') }));
+  return root;
+}
+function buildGearView(){
+  var g = state.game;
+  var fam = gearFamily(g);
+  var sub = toolSub();
+  var root = E('div');
+  root.appendChild(bh(T('tabGear'), sub === 'score' ? T(GEAR_TITLE_KEY[fam]) : gameName(g)));
+  root.appendChild(E('p', { cls:'msnote grsubtxt', text:T(TOOL_SUB[sub]) }));
+  root.appendChild(buildGearGameBar());
+  root.appendChild(buildToolSeg(sub));
+  if (sub === 'pity') root.appendChild(buildPityViewWrap(g));
+  else if (sub === 'stam') root.appendChild(buildStamView(g));
+  else if (sub === 'party') root.appendChild(buildPartyView(g));
+  else root.appendChild(buildScoreView(g, fam));
+  return root;
+}
+function gearRefresh(){
+  var g = state.game;
+  var d = gearDraft(g);
+  var c = gearCalc(g, d);
+  var box = document.getElementById('gearResult');
+  if (box){ clearNode(box); box.appendChild(buildGearHero(g, d, c)); }
+  var line = document.getElementById('gearLineTxt');
+  if (line) line.textContent = gearLine(g, d, c);
+}
+function gearSetPart(g, id){
+  var d = gearDraft(g);
+  if (d.part === id) return;
+  d.part = id;
+  var mains = gearMains(g, id);
+  if (mains.indexOf(d.main) < 0) d.main = mains.length === 1 ? mains[0] : '';
+  gearStore(g, d);
+  render();
+}
+function gearSetMain(g, k){
+  var d = gearDraft(g);
+  d.main = k;
+  gearStore(g, d);
+  render();
+}
+function gearSetRole(g, ro){
+  var d = gearDraft(g);
+  if (!GEAR_W[ro]) return;
+  d.role = ro;
+  gearStore(g, d);
+  render();
+}
+function gearSetSub(g, i, k){
+  var d = gearDraft(g);
+  if (!(i >= 0 && i < 4)) return;
+  var pool = GEAR_SUBS[gearFamily(g)] || GEAR_SUBS.custom;
+  if (k && pool.indexOf(k) < 0) k = '';
+  if (k) for (var j = 0; j < 4; j++) if (j !== i && d.subs[j].k === k){ d.subs[j].k = ''; d.subs[j].v = ''; }
+  d.subs[i].k = k;
+  if (!k) d.subs[i].v = '';
+  gearStore(g, d);
+  render();
+}
+function gearSetVal(g, i, raw){
+  var d = gearDraft(g);
+  if (!(i >= 0 && i < 4)) return;
+  var k = d.subs[i].k;
+  d.subs[i].v = (raw === '' || raw == null) ? '' : (k ? gearNum(raw, k) : gearNum(raw, 'atk'));
+  gearRefresh();
+}
+function gearExampleFill(){
+  var g = state.game;
+  var fam = gearFamily(g);
+  var ex = GEAR_EXAMPLE[fam] || GEAR_EXAMPLE.custom;
+  var d = gearBlank();
+  d.part = ex.p;
+  d.main = ex.m;
+  for (var i = 0; i < 4; i++) d.subs[i] = { k:ex.s[i].k, v:ex.s[i].v };
+  d.role = gearDraft(g).role;
+  state.gear[g] = gearSan(g, d);
+  gearStore(g, state.gear[g]);
+  render();
+}
+function gearClear(){
+  var g = state.game;
+  var role = gearDraft(g).role;
+  state.gear[g] = gearBlank();
+  state.gear[g].role = role;
+  gearStore(g, state.gear[g]);
+  render();
+}
+function gearCopyLine(){
+  var g = state.game, d = gearDraft(g), c = gearCalc(g, d);
+  var text = gearLine(g, d, c);
+  var r = copyText(text, function(){ var el = document.getElementById('gearLineTxt'); if (el) selectNodeText(el); });
+  state.gearMsg = (r && r.ok) ? T('gCopyDone') : T('gCopyFail');
+  gearToast();
+}
+
+/* ═════════════════════════════════════════════
+   v2.6 도구 탭 — 천장·픽업 재화 계산기 · 스태미나 회복 타이머(.ics) · 파티 조합 가이드
+   (성유물 점수 계산기와 같은 탭에서 세그먼트로 전환)
+   ═════════════════════════════════════════════ */
+var PITY = {
+  genshin:{ cost:160, hard:90, soft:74, free:60, sub:150, month:1200 },
+  hsr:{ cost:160, hard:90, soft:74, free:60, sub:150, month:1200 },
+  wuwa:{ cost:160, hard:80, soft:66, free:60, sub:150, month:1200 },
+  zzz:{ cost:160, hard:90, soft:75, free:60, sub:150, month:1200 },
+  custom:{ cost:160, hard:90, soft:74, free:60, sub:150, month:1200 }
+};
+var PITY_CUR_KEY = { genshin:'pCurGi', hsr:'pCurHsr', wuwa:'pCurWuwa', zzz:'pCurZzz', custom:'pCurCus' };
+var PITY_TK_KEY = { genshin:'pTkGi', hsr:'pTkHsr', wuwa:'pTkWuwa', zzz:'pTkZzz', custom:'pTkCus' };
+var STAM_PER = { genshin:8, hsr:6, wuwa:6, zzz:6 };
+var TOOLS = ['score','pity','stam','party'];
+var TOOL_KEY = { score:'toolScore', pity:'toolPity', stam:'toolStam', party:'toolParty' };
+var TOOL_SUB = { score:'gSub', pity:'pitySub', stam:'stamSub', party:'partySub' };
+var PARTY_SETS = {
+  critDps:[ { slots:['psSelf','psSub','psSup','psHeal'], r:'ptCrit1' }, { slots:['psSelf','psSub','psBattery','psSup2'], r:'ptCrit2' } ],
+  erSupport:[ { slots:['psSelf','psDps','psSub','psHeal'], r:'ptSup1' }, { slots:['psSelf','psDps','psSup2','psShield'], r:'ptSup2' } ],
+  tankHeal:[ { slots:['psSelf','psDps','psSub','psSup'], r:'ptTank1' }, { slots:['psSelf','psDps','psSup','psHeal'], r:'ptTank2' } ],
+  breakDps:[ { slots:['psSelf','psDps','psSup','psHeal'], r:'ptBreak1' }, { slots:['psSelf','psAnom','psDps','psHeal'], r:'ptBreak2' } ]
+};
+
+function toolSub(){
+  var v = state.gearSub;
+  if (TOOLS.indexOf(v) < 0) v = ssGet('hp.gsub');
+  return TOOLS.indexOf(v) >= 0 ? v : 'score';
+}
+function toolSetSub(t){
+  if (TOOLS.indexOf(t) < 0) return;
+  state.gearSub = t;
+  ssSet('hp.gsub', t);
+  render();
+}
+
+/* ── 천장·픽업 재화 계산기 ── */
+function pityCfg(g){ return PITY[gearFamily(g)] || PITY.custom; }
+function pnum(v, lo, hi){
+  if (v === '' || v == null) return '';
+  var n = parseFloat(String(v).replace(',', '.'));
+  if (!isFinite(n)) return '';
+  n = Math.floor(n);
+  if (n < lo) n = lo;
+  if (n > hi) n = hi;
+  return String(n);
+}
+function pval(v){ var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }
+function pityBlank(g){
+  var cfg = pityCfg(g);
+  return { own:'', tk:'', days:'30', daily:String(cfg.free), month:String(cfg.month), mode:'free', pity:'', guar:0 };
+}
+function pitySan(g, raw){
+  var out = pityBlank(g), cfg = pityCfg(g);
+  if (!isPlainObj(raw)) return out;
+  out.own = pnum(raw.own, 0, 99999999);
+  out.tk = pnum(raw.tk, 0, 9999);
+  out.days = pnum(raw.days, 0, 365);
+  out.daily = pnum(raw.daily, 0, 100000);
+  out.month = pnum(raw.month, 0, 1000000);
+  out.pity = pnum(raw.pity, 0, cfg.hard);
+  out.mode = raw.mode === 'sub' ? 'sub' : 'free';
+  out.guar = raw.guar ? 1 : 0;
+  return out;
+}
+function pityLoad(g){
+  var v = lsGet('hp.pity.' + g);
+  if (v === null || v.length > 2000) return null;
+  var o = null;
+  try { o = JSON.parse(v); } catch (e) { return null; }
+  return isPlainObj(o) ? pitySan(g, o) : null;
+}
+function pityStore(g, d){ try { lsSet('hp.pity.' + g, JSON.stringify(pitySan(g, d))); } catch (e) {} }
+function pityDraft(g){
+  if (!state.pity) state.pity = {};
+  if (!state.pity[g]) state.pity[g] = pityLoad(g) || pityBlank(g);
+  return state.pity[g];
+}
+function pityCalc(g){
+  var d = pityDraft(g), cfg = pityCfg(g), cost = cfg.cost;
+  var own = Math.min(99999999, pval(d.own)), tk = Math.min(9999, pval(d.tk)), days = Math.min(365, pval(d.days));
+  var daily = Math.min(100000, pval(d.daily)), month = Math.min(1000000, pval(d.month)), pity = Math.min(cfg.hard, pval(d.pity));
+  var income = Math.round(daily * days + month * days / 30);
+  var total = own + tk * cost + income;
+  var pulls = Math.floor(total / cost);
+  var left1 = Math.max(0, cfg.hard - pity);
+  var left2 = d.guar ? left1 : left1 + cfg.hard;
+  var need2 = Math.max(0, left2 - pulls);
+  var rate = daily + month / 30;
+  var daysNeed = (need2 > 0 && rate > 0) ? Math.ceil(need2 * cost / rate) : 0;
+  return { own:own, tk:tk, days:days, daily:daily, month:month, pity:pity, guar:!!d.guar, mode:d.mode,
+    cost:cost, hard:cfg.hard, income:income, total:total, pulls:pulls, left1:left1, left2:left2,
+    can1:pulls >= left1, can2:pulls >= left2, need2:need2, spare:Math.max(0, pulls - left2),
+    daysNeed:daysNeed, rate:rate };
+}
+function pityAdvKey(c){ return c.can2 ? 'pityAdvSafe' : c.can1 ? 'pityAdvHalf' : 'pityAdvSave'; }
+function pityRefresh(){
+  var g = state.game;
+  var box = document.getElementById('pityResult');
+  if (box){ clearNode(box); box.appendChild(buildPityHero(g, pityDraft(g), pityCalc(g))); }
+}
+function pitySetVal(g, f, raw){
+  var d = pityDraft(g), cfg = pityCfg(g);
+  if (f === 'own') d.own = pnum(raw, 0, 99999999);
+  else if (f === 'tk') d.tk = pnum(raw, 0, 9999);
+  else if (f === 'days') d.days = pnum(raw, 0, 365);
+  else if (f === 'daily') d.daily = pnum(raw, 0, 100000);
+  else if (f === 'month') d.month = pnum(raw, 0, 1000000);
+  else if (f === 'pity') d.pity = pnum(raw, 0, cfg.hard);
+  pityRefresh();
+}
+function pitySetMode(g, mode){
+  var d = pityDraft(g), cfg = pityCfg(g);
+  d.mode = mode === 'sub' ? 'sub' : 'free';
+  d.daily = String(d.mode === 'sub' ? cfg.sub : cfg.free);
+  if (!d.month || Number(d.month) === 0) d.month = String(cfg.month);
+  pityStore(g, d);
+  render();
+}
+function pitySetGuar(g, v){
+  var d = pityDraft(g);
+  d.guar = v ? 1 : 0;
+  pityStore(g, d);
+  render();
+}
+function buildPityHero(g, d, c){
+  var card = E('div', { cls:'grhero' });
+  var top = E('div', { cls:'grhero-top' });
+  var big = E('div', { cls:'grbig' });
+  big.appendChild(E('span', { cls:'grlbl', text:T('pityPulls') }));
+  var nr = E('div', { cls:'grnumrow' });
+  nr.appendChild(E('b', { cls:'grnum', text:String(c.pulls) }));
+  nr.appendChild(E('span', { cls:'grunit', text:T('pityUnit') }));
+  big.appendChild(nr);
+  big.appendChild(E('span', { cls:'grform', text:T(PITY_CUR_KEY[gearFamily(g)]) + ' · ' + T(PITY_TK_KEY[gearFamily(g)]) }));
+  top.appendChild(big);
+  var side = E('div', { cls:'grside' });
+  var st = E('span', { cls:'grbadge ' + (c.can2 ? 's1' : c.can1 ? 'a' : 'c'),
+    text: c.need2 > 0 ? T('pityLeftN', { n:String(c.need2) }) : T('pityOkN', { n:String(c.spare) }) });
+  side.appendChild(st);
+  var r1 = E('div', { cls:'grstat' });
+  r1.appendChild(E('span', { text:T('pityToHalf') }));
+  r1.appendChild(E('b', { text:String(c.left1) }));
+  side.appendChild(r1);
+  var r2 = E('div', { cls:'grstat' });
+  r2.appendChild(E('span', { text:T('pityToGuar') }));
+  r2.appendChild(E('b', { text:String(c.left2) }));
+  side.appendChild(r2);
+  top.appendChild(side);
+  card.appendChild(top);
+  var bars = E('div', { cls:'grbars' });
+  bars.appendChild(grBar(T('pityToGuar'), c.left2 > 0 ? Math.min(100, Math.round(c.pulls * 100 / c.left2)) : 100, 'alt'));
+  card.appendChild(bars);
+  card.appendChild(E('p', { cls:'gradv' + (c.can2 ? ' done' : c.can1 ? ' mid' : ' stop'), attrs:{ role:'status' }, text:T(pityAdvKey(c)) }));
+  if (c.need2 > 0 && c.daysNeed > 0) card.appendChild(E('p', { cls:'grmeta', text:T('pityDaysNeed', { n:String(c.daysNeed) }) }));
+  card.appendChild(E('p', { cls:'grmeta', text:T('pityStateLbl') + ' · ' + (c.guar ? T('pityGuarState') : T('pityHalfState')) }));
+  return card;
+}
+function buildPityInputs(g, d){
+  var fam = gearFamily(g), cfg = pityCfg(g);
+  var card = E('section', { cls:'card grcard' });
+  var head = E('div', { cls:'grh' });
+  head.appendChild(E('b', { text:T('pityMode') }));
+  card.appendChild(head);
+  var seg = E('div', { cls:'grchips' });
+  seg.appendChild(E('button', { cls:'grchip', text:T('pityFree'), attrs:{ type:'button', 'data-act2':'pity-mode', 'data-mode':'free', 'aria-pressed': d.mode === 'free' ? 'true' : 'false', 'aria-label':T('pityFree') } }));
+  seg.appendChild(E('button', { cls:'grchip', text:T('pitySubMode'), attrs:{ type:'button', 'data-act2':'pity-mode', 'data-mode':'sub', 'aria-pressed': d.mode === 'sub' ? 'true' : 'false', 'aria-label':T('pitySubMode') } }));
+  card.appendChild(seg);
+  var grid = E('div', { cls:'grpairs' });
+  grid.appendChild(grNumField('pityOwn', d.own, 'own', T('pityOwnAria') + ' (' + T(PITY_CUR_KEY[fam]) + ')'));
+  grid.appendChild(grNumField('pityTk', d.tk, 'tk', T('pityTkAria') + ' (' + T(PITY_TK_KEY[fam]) + ')'));
+  grid.appendChild(grNumField('pityDays', d.days, 'days', T('pityDaysAria')));
+  grid.appendChild(grNumField('pityDaily', d.daily, 'daily', T('pityDailyAria')));
+  grid.appendChild(grNumField('pityMonth', d.month, 'month', T('pityMonthAria')));
+  grid.appendChild(grNumField('pityCount', d.pity, 'pity', T('pityCountAria') + ' (0~' + cfg.hard + ')'));
+  card.appendChild(grid);
+  var stateBox = E('div', { cls:'grfield' });
+  stateBox.appendChild(E('span', { cls:'grflbl', text:T('pityStateLbl') }));
+  var chips = E('div', { cls:'grchips' });
+  chips.appendChild(E('button', { cls:'grchip', text:T('pityHalfState'), attrs:{ type:'button', 'data-act2':'pity-guar', 'data-guar':'0', 'aria-pressed': d.guar ? 'false' : 'true', 'aria-label':T('pityHalfState') } }));
+  chips.appendChild(E('button', { cls:'grchip', text:T('pityGuarState'), attrs:{ type:'button', 'data-act2':'pity-guar', 'data-guar':'1', 'aria-pressed': d.guar ? 'true' : 'false', 'aria-label':T('pityGuarState') } }));
+  stateBox.appendChild(chips);
+  card.appendChild(stateBox);
+  return card;
+}
+
+/* ── 스태미나 회복 타이머 ── */
+function stamCfg(g){
+  var fam = gearFamily(g), m = metaOf(g);
+  var cap = m && m.cap ? m.cap : 240;
+  var per = STAM_PER[fam];
+  if (!per) per = Math.max(1, Math.round(1440 / Math.max(1, (m && m.daily) || 240)));
+  return { per:per, cap:cap };
+}
+function stamBlank(g){ return { cur:'', tgt:String(stamCfg(g).cap) }; }
+function stamSan(g, raw){
+  var out = stamBlank(g), cfg = stamCfg(g);
+  if (!isPlainObj(raw)) return out;
+  out.cur = pnum(raw.cur, 0, cfg.cap);
+  out.tgt = pnum(raw.tgt, 0, cfg.cap);
+  return out;
+}
+function stamLoad(g){
+  var v = lsGet('hp.stam.' + g);
+  if (v === null || v.length > 400) return null;
+  var o = null;
+  try { o = JSON.parse(v); } catch (e) { return null; }
+  return isPlainObj(o) ? stamSan(g, o) : null;
+}
+function stamStore(g, d){ try { lsSet('hp.stam.' + g, JSON.stringify(stamSan(g, d))); } catch (e) {} }
+function stamDraft(g){
+  if (!state.stam) state.stam = {};
+  if (!state.stam[g]) state.stam[g] = stamLoad(g) || stamBlank(g);
+  return state.stam[g];
+}
+function stamCalc(g){
+  var d = stamDraft(g), cfg = stamCfg(g), now = currentNow();
+  var cur = Math.min(cfg.cap, Math.max(0, Math.floor(pval(d.cur))));
+  var tgt = d.tgt === '' ? cfg.cap : Math.min(cfg.cap, Math.max(0, Math.floor(pval(d.tgt))));
+  var mm = Math.max(0, tgt - cur) * cfg.per;
+  var mFull = Math.max(0, cfg.cap - cur) * cfg.per;
+  return { cur:cur, tgt:tgt, cap:cfg.cap, per:cfg.per,
+    minTgt:mm, minFull:mFull,
+    atTgt:new Date(now.getTime() + mm * 60000), atFull:new Date(now.getTime() + mFull * 60000),
+    isFull:cur >= cfg.cap, isTgt:cur >= tgt, now:now };
+}
+function two(x){ return (x < 10 ? '0' : '') + x; }
+function stamClock(d){ return two(d.getHours()) + ':' + two(d.getMinutes()); }
+function stamWhen(at, now){
+  var a = new Date(at.getFullYear(), at.getMonth(), at.getDate());
+  var b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var diff = Math.round((a.getTime() - b.getTime()) / 86400000);
+  if (diff <= 0) return T('stamToday', { t:stamClock(at) });
+  if (diff === 1) return T('stamTom', { t:stamClock(at) });
+  return T('stamDays', { n:String(diff), t:stamClock(at) });
+}
+function stamIcsText(ev, title, detail){
+  var now = currentNow();
+  var end = new Date(ev.getTime() + 15 * 60000);
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Game Master//Stamina//KO', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    'UID:game-master-stamina-' + ev.getTime() + '@local', 'DTSTAMP:' + icsDateStr(now), 'DTSTART:' + icsDateStr(ev), 'DTEND:' + icsDateStr(end),
+    'SUMMARY:' + icsEsc(title), 'DESCRIPTION:' + icsEsc(detail),
+    'BEGIN:VALARM', 'TRIGGER:-PT5M', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(title), 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+}
+function stamIcsTitle(g, c){ return T('stamIcsWhat', { g:gameName(g), n:String(c.tgt) }); }
+function stamIcsDetail(g, c){ return T('stamIcsDetail', { g:gameName(g), n:String(c.tgt), cap:String(c.cap) }); }
+function stamIcsDownload(){
+  try {
+    if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return false;
+    var g = state.game, c = stamCalc(g);
+    if (c.minTgt <= 0) return false;
+    var blob = new Blob([stamIcsText(c.atTgt, stamIcsTitle(g, c), stamIcsDetail(g, c))], { type:'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var ev = c.atTgt;
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'game-master-stamina-' + ev.getFullYear() + two(ev.getMonth() + 1) + two(ev.getDate()) + two(ev.getHours()) + two(ev.getMinutes()) + '.ics';
+    document.body.appendChild(a);
+    try { if (a.click) a.click(); } catch (e) {}
+    document.body.removeChild(a);
+    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e2) {} }, 1500);
+    return true;
+  } catch (e3) { return false; }
+}
+var stamMsgTimer = null;
+function stamClickIcs(){
+  var okDl = stamIcsDownload();
+  state.stamMsg = okDl ? T('stamIcsDone') : T('stamIcsFail');
+  render();
+  if (stamMsgTimer){ clearTimeout(stamMsgTimer); stamMsgTimer = null; }
+  stamMsgTimer = setTimeout(function(){ state.stamMsg = ''; stamMsgTimer = null; try { render(); } catch (e) {} }, 2600);
+}
+function stamRefresh(){
+  var g = state.game;
+  var box = document.getElementById('stamResult');
+  if (box){ clearNode(box); box.appendChild(buildStamHero(g, stamCalc(g))); }
+}
+function stamSetVal(g, f, raw){
+  var d = stamDraft(g), cfg = stamCfg(g);
+  if (f === 'cur') d.cur = pnum(raw, 0, cfg.cap);
+  else if (f === 'tgt') d.tgt = pnum(raw, 0, cfg.cap);
+  stamRefresh();
+}
+function buildStamHero(g, c){
+  var card = E('div', { cls:'grhero' });
+  card.appendChild(E('span', { cls:'grlbl', text:T('stamAtTgt') + ' · ' + c.tgt + ' / ' + c.cap }));
+  card.appendChild(E('b', { cls:'grtime', text: c.isTgt ? T('stamFullNow') : stamWhen(c.atTgt, c.now) }));
+  var rows = E('div', { cls:'grbars' });
+  if (c.tgt < c.cap) rows.appendChild(grKv(T('stamAtFull'), c.isFull ? T('stamFullNow') : stamWhen(c.atFull, c.now)));
+  var hh = Math.floor(c.minTgt / 60), mn = c.minTgt % 60;
+  rows.appendChild(grKv(T('stamRemain'), T('stamRemainVal', { h:String(hh), m:String(mn) })));
+  card.appendChild(rows);
+  card.appendChild(E('p', { cls:'grmeta', text:T('stamRate', { m:String(c.per), cap:String(c.cap) }) }));
+  if (state.stamMsg) card.appendChild(E('p', { cls:'grmsg', attrs:{ role:'status' }, text:state.stamMsg }));
+  return card;
+}
+function buildStamView(g){
+  var d = stamDraft(g), c = stamCalc(g);
+  var root = E('div');
+  root.appendChild(E('div', { cls:'grhero-wrap', attrs:{ id:'stamResult' } }, [ buildStamHero(g, c) ]));
+  var card = E('section', { cls:'card grcard' });
+  var head = E('div', { cls:'grh' });
+  head.appendChild(E('b', { text:T('toolStam') }));
+  card.appendChild(head);
+  var grid = E('div', { cls:'grpairs' });
+  grid.appendChild(grNumField('stamCur', d.cur, 'cur', T('stamCurAria'), 'data-stam'));
+  grid.appendChild(grNumField('stamTgt', d.tgt, 'tgt', T('stamTgtAria'), 'data-stam'));
+  card.appendChild(grid);
+  var row = E('div', { cls:'grbtnrow' });
+  row.appendChild(E('button', { cls:'grbtn main', attrs:{ type:'button', 'data-act2':'stam-ics', 'aria-label':T('stamIcs') } }, [ ico('ic-clock'), E('span', { text:T('stamIcs') }) ]));
+  card.appendChild(row);
+  root.appendChild(card);
+  root.appendChild(E('p', { cls:'msnote', text:T('stamNote') }));
+  return root;
+}
+
+/* ── 파티 조합 가이드 ── */
+function buildPartyView(g){
+  var d = gearDraft(g);
+  var det = gearDetect(g);
+  var role = d.role || det.role || 'critDps';
+  var root = E('div');
+  if (!det.name) root.appendChild(E('p', { cls:'msnote grsubtxt', text:T('partyNoChar') }));
+  var roleBox = E('div', { cls:'card grcard' });
+  var head = E('div', { cls:'grh' });
+  head.appendChild(E('b', { text:T('partyRoleLbl') + (det.name ? ' · ' + det.name : '') }));
+  roleBox.appendChild(head);
+  var chips = E('div', { cls:'grchips' });
+  for (var i = 0; i < GEAR_ROLE_ORDER.length; i++){
+    var ro = GEAR_ROLE_ORDER[i];
+    chips.appendChild(E('button', { cls:'grchip', text:T(GEAR_ROLE_KEY[ro]), attrs:{ type:'button', 'data-act2':'gear-role', 'data-role':ro,
+      'aria-pressed': role === ro ? 'true' : 'false', 'aria-label':T('gRoleAria') + ' ' + T(GEAR_ROLE_KEY[ro]) } }));
+  }
+  roleBox.appendChild(chips);
+  root.appendChild(roleBox);
+  var sets = PARTY_SETS[role] || PARTY_SETS.critDps;
+  for (var j = 0; j < sets.length; j++){
+    var comp = E('section', { cls:'grcomp' });
+    var ch = E('div', { cls:'grcomp-h' });
+    ch.appendChild(E('b', { text:T('partyComp', { n:String(j + 1) }) }));
+    comp.appendChild(ch);
+    var slots = E('div', { cls:'grslots' });
+    for (var k = 0; k < sets[j].slots.length; k++){
+      var sk = sets[j].slots[k];
+      var isSelf = sk === 'psSelf';
+      slots.appendChild(E('span', { cls:'grslot' + (isSelf ? ' self' : ''), text: isSelf ? (det.name || T('psSelf')) : T(sk) }));
+    }
+    comp.appendChild(slots);
+    comp.appendChild(E('p', { text:T(sets[j].r) }));
+    root.appendChild(comp);
+  }
+  root.appendChild(E('p', { cls:'msnote', text:T('partyNote') }));
+  return root;
+}
+
+/* 공통 조각 */
+function grBar(label, pct, cls){
+  var row = E('div', { cls:'grbarrow' });
+  row.appendChild(E('span', { cls:'grblbl', text:label }));
+  var bar = E('div', { cls:'grbar' + (cls ? ' ' + cls : ''), attrs:{ role:'presentation' } });
+  var fill = E('i');
+  if (fill.style && fill.style.setProperty) fill.style.setProperty('width', Math.max(0, Math.min(100, pct)) + '%'); else if (fill.style) fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  bar.appendChild(fill);
+  row.appendChild(bar);
+  return row;
+}
+function grKv(label, value){
+  var row = E('div', { cls:'grkv' });
+  row.appendChild(E('span', { text:label }));
+  row.appendChild(E('b', { text:value }));
+  return row;
+}
+function grNumField(labelKey, value, field, aria, actAttr){
+  var f = E('div', { cls:'grfield2' });
+  f.appendChild(E('span', { text:T(labelKey) }));
+  var attrs = { type:'number', inputmode:'numeric', step:'1', min:'0', placeholder:'0', 'aria-label':aria };
+  attrs[actAttr || 'data-pity'] = field;
+  var inp = E('input', { attrs:attrs });
+  try { inp.value = (value === '' || value == null) ? '' : String(value); } catch (e) {}
+  f.appendChild(inp);
+  return f;
+}
+
+/* ═════════════════════════════════════════════
+   v2.7 마감 3종 — 🌙 라이트/다크 1탭 전환 · 🏆 누적 기록 배지 · ⬆️ 맨 위로
+   · 테마는 이 기기 localStorage('hp.theme')에만 저장, 외부 전송 없음
+   · 누적 기록은 모두 0이면 아무것도 표시하지 않는다(과장 없음)
+   ═════════════════════════════════════════════ */
+var THEMES = ['dark','light'];
+var topBtnOn = false;
+
+function getTheme(){
+  var v = lsGet('hp.theme');
+  return THEMES.indexOf(v) >= 0 ? v : 'dark';
+}
+function applyTheme(t){
+  var th = THEMES.indexOf(t) >= 0 ? t : 'dark';
+  try { document.documentElement.setAttribute('data-theme', th); } catch (e) {}
+  var meta = null;
+  try { meta = document.querySelector('meta[name="theme-color"]'); } catch (e) { meta = null; }
+  if (meta && meta.setAttribute) meta.setAttribute('content', th === 'light' ? '#F6F4EE' : '#0F172A');
+  syncThemeBtn();
+  return th;
+}
+function toggleTheme(){
+  var next = getTheme() === 'light' ? 'dark' : 'light';
+  lsSet('hp.theme', next);
+  applyTheme(next);
+  render();
+  return next;
+}
+function syncThemeBtn(){
+  var b = document.getElementById('btnTheme');
+  if (!b) return;
+  var th = getTheme();
+  b.setAttribute('aria-label', th === 'light' ? T('themeAriaLight') : T('themeAriaDark'));
+  b.setAttribute('title', th === 'light' ? T('themeAriaLight') : T('themeAriaDark'));
+  b.setAttribute('aria-pressed', th === 'light' ? 'true' : 'false');
+  var use = b.querySelector ? b.querySelector('use') : null;
+  if (use && use.setAttribute) use.setAttribute('href', th === 'light' ? '#ic-moon' : '#ic-sun');
+}
+
+/* ── 누적 기록 (모두 이 기기 저장값 집계) ── */
+function achStats(){
+  var ids = allGameIds(), chars = 0, relics = 0, goals = 0, codes = 0;
+  for (var i = 0; i < ids.length; i++){
+    var g = ids[i];
+    for (var k = 0; k < 4; k++){
+      var v = lsGet('hp.slot.' + g + '.' + k);
+      if (v === null) continue;
+      try { var o = JSON.parse(v); if (o && typeof o.char === 'string') chars++; } catch (e) {}
+    }
+    try { relics += gearInv(g).length; } catch (e) {}
+  }
+  var keys = lsKeys();
+  for (var j = 0; j < keys.length; j++){
+    var key = keys[j];
+    if (/^hp\.mastery\.i(1[0-8]|[1-9])$/.test(key) && lsGet(key) === '1') goals++;
+    if (/^hp\.used\.[A-Za-z0-9]{1,40}$/.test(key) && lsGet(key) === '1') codes++;
+  }
+  return { chars:chars, goals:goals, relics:relics, codes:codes, total:chars + goals + relics + codes };
+}
+function buildAchBar(box){
+  var s = achStats();
+  if (!s.total) return 0;
+  var items = [[ 'ic-trophy', 'achChars', s.chars ], [ 'ic-check', 'achGoals', s.goals ], [ 'ic-gem', 'achRelics', s.relics ], [ 'ic-gift', 'achCodes', s.codes ]];
+  var shown = 0;
+  for (var i = 0; i < items.length; i++){
+    if (!items[i][2]) continue;
+    var chip = E('span', { cls:'achchip' });
+    chip.appendChild(ico(items[i][0]));
+    chip.appendChild(E('b', { text:String(items[i][2]) }));
+    chip.appendChild(E('span', { text:T(items[i][1]) }));
+    box.appendChild(chip);
+    shown++;
+  }
+  if (box.setAttribute) box.setAttribute('aria-label', T('achAria'));
+  return shown;
+}
+
+/* ── 맨 위로 (스크롤 600px 이상에서만 표시) ── */
+function scrollTop(){
+  try {
+    if (window.scrollTo) window.scrollTo({ top:0, behavior:'smooth' });
+    else if (document.documentElement) document.documentElement.scrollTop = 0;
+  } catch (e) {
+    try { window.scrollTo(0, 0); } catch (e2) {}
+  }
+}
+function onTopScroll(){
+  var el = document.getElementById('btnTop');
+  if (!el) return;
+  var y = 0;
+  try { y = window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0; } catch (e) { y = 0; }
+  var on = y > 600;
+  topBtnOn = on;
+  el.hidden = !on;
+  if (el.setAttribute) el.setAttribute('aria-label', T('topAria'));
+}
+
 /* ─────────────────────────────────────────────
    내보내기 (자동 검증용)
    ───────────────────────────────────────────── */
@@ -5152,7 +6734,25 @@ window.HP = {
   get lastCopyOk(){ return lastCopyOk; },
   giGroupIndex: giGroupIndex, giRotations: giRotations, giCharToday: giCharToday, nextOpenAny: nextOpenAny, todayRosterCount: todayRosterCount,
   bkCollect: bkCollect, bkSummary: bkSummary, bkEncode: bkEncode, bkDecode: bkDecode, bkApply: bkApply, bkHandleText: bkHandleText, bkDownload: bkDownload,
-  openBackup: openBackup, closeBackup: closeBackup, buildBackupModal: buildBackupModal
+  openBackup: openBackup, closeBackup: closeBackup, buildBackupModal: buildBackupModal,
+  GST: GST, GEAR_PARTS: GEAR_PARTS, GEAR_SUBS: GEAR_SUBS, GEAR_W: GEAR_W, GEAR_ROLE_OF: GEAR_ROLE_OF,
+  gearFamily: gearFamily, gearMaxRoll: gearMaxRoll, gearPartList: gearPartList, gearMains: gearMains,
+  gstatName: gstatName, gstatMax: gstatMax, gearDetect: gearDetect, gearSan: gearSan, gearDraft: gearDraft,
+  gearCalc: gearCalc, gearAdvice: gearAdvice, gearLine: gearLine, gearInv: gearInv, gearInvStore: gearInvStore,
+  gearSaveCurrent: gearSaveCurrent, gearDelete: gearDelete, gearExampleFill: gearExampleFill, gearClear: gearClear,
+  gearSetPart: gearSetPart, gearSetMain: gearSetMain, gearSetRole: gearSetRole, gearSetSub: gearSetSub, gearSetVal: gearSetVal,
+  gearRefresh: gearRefresh, gearCopyLine: gearCopyLine, buildGearView: buildGearView, buildGearHero: buildGearHero,
+  buildGearGameBar: buildGearGameBar, gearSetGame: gearSetGame,
+  PITY: PITY, STAM_PER: STAM_PER, PARTY_SETS: PARTY_SETS, TOOLS: TOOLS, TOOL_KEY: TOOL_KEY,
+  toolSub: toolSub, toolSetSub: toolSetSub, pityCfg: pityCfg, pityDraft: pityDraft, pityCalc: pityCalc,
+  pitySetVal: pitySetVal, pitySetMode: pitySetMode, pitySetGuar: pitySetGuar, pityStore: pityStore, buildPityViewWrap: buildPityViewWrap,
+  pityAdvKey: pityAdvKey, pitySan: pitySan, stamSan: stamSan, GEAR_ROLE_ORDER: GEAR_ROLE_ORDER,
+  stamCfg: stamCfg, stamDraft: stamDraft, stamCalc: stamCalc, stamSetVal: stamSetVal, stamStore: stamStore,
+  stamWhen: stamWhen, stamIcsText: stamIcsText, stamIcsTitle: stamIcsTitle, stamIcsDetail: stamIcsDetail,
+  stamIcsDownload: stamIcsDownload, stamClickIcs: stamClickIcs, buildStamView: buildStamView, buildPartyView: buildPartyView,
+  buildToolSeg: buildToolSeg, buildScoreView: buildScoreView, grBar: grBar, grKv: grKv,
+  getTheme: getTheme, applyTheme: applyTheme, toggleTheme: toggleTheme, syncThemeBtn: syncThemeBtn,
+  achStats: achStats, buildAchBar: buildAchBar, onTopScroll: onTopScroll, scrollTop: scrollTop
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
