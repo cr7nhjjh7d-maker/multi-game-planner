@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0f15">
-<meta name="description" content="원신 7.3 · 젠레스 존 제로 3.4 · 붕괴: 스타레일 · 명조 육성 재료 총합, 스태미나 파밍 일수, 오늘 요일 비경, 유효 리딤코드를 모바일에서 한눈에 계산하는 비공식 팬 도구. 어떤 게임이든 직접 추가해 재료·스태미나로 일수를 계산할 수 있어요.">
-<title>게임 육성 플래너</title>
+<meta name="description" content="원신 7.3 · 붕괴: 스타레일 · 명조 · 젠레스 존 제로 3.4 육성 재료 총합, 스태미나 파밍 일수, 오늘 요일 비경, 유효 리딤코드를 모바일에서 한눈에 계산하는 비공식 팬 도구. 어떤 게임이든 직접 추가해 재료·스태미나로 일수를 계산할 수 있어요.">
+<title>게임 마스터</title>
 <style>
 
 :root{
@@ -683,8 +683,8 @@ var DAY_LONG = {
 };
 
 def('kicker','비공식 팬 도구 · 광고 없음 · 로그인 없음','Unofficial fan tool · No ads · No login','非公式ファンツール・広告なし・ログイン不要');
-def('titleA','게임 육성 ','Game Build ','ゲーム育成');
-def('titleB','플래너','Planner','プランナー');
+def('titleA','게임 ','Game ','ゲーム');
+def('titleB','마스터','Master','マスター');
 def('vGi','원신 7.3','Genshin 7.3','原神 7.3');
 def('vZzz','ZZZ 3.4','ZZZ 3.4','ZZZ 3.4');
 def('vDate','기준 2026.12.16','as of 2026.12.16','基準 2026.12.16');
@@ -797,7 +797,7 @@ def('enoughLbl','충분','Enough','十分');
 def('kindsUnit','{n}종','{n}','{n}種');
 def('ownAria','{name} 보유 수량','{name} owned quantity','{name}の所持数');
 def('foot1','비공식 팬 도구 · HoYoverse와 무관 · 광고 없음 · 입력한 값은 이 기기의 브라우저에만 저장돼요.','Unofficial fan tool · Not affiliated with HoYoverse · No ads · Your inputs stay in this browser only.','非公式ファンツール・HoYoverseとは無関係・広告なし・入力値はこの端末のブラウザにのみ保存されます。');
-def('foot2','데이터 기준 2026-12-16 (원신 7.3 · 젠레스 존 제로 3.4 · 스타레일 4.8 · 명조 3.8). 자세한 계산 가정은 「기준·안내」 탭에 있어요.','Data as of 2026-12-16 (Genshin 7.3 · ZZZ 3.4 · Star Rail 4.8 · WuWa 3.8). See the Basics tab for assumptions.','データ基準 2026-12-16（原神7.3・ゼンレスゾーンゼロ3.4・スターレイル4.8・鳴潮3.8）。計算前提は「基準・案内」タブへ。');
+def('foot2','데이터 기준 2026-12-16 (원신 7.3 · 스타레일 4.8 · 명조 3.8 · 젠레스 존 제로 3.4). 자세한 계산 가정은 「기준·안내」 탭에 있어요.','Data as of 2026-12-16 (Genshin 7.3 · Star Rail 4.8 · WuWa 3.8 · ZZZ 3.4). See the Basics tab for assumptions.','データ基準 2026-12-16（原神7.3・スターレイル4.8・鳴潮3.8・ゼンレスゾーンゼロ3.4）。計算前提は「基準・案内」タブへ。');
 
 def('catExp','경험치 · 재화','EXP · currency','経験値・通貨');
 def('catTalent','특성 · 스킬 재료','Talent · skill materials','天賦・スキル素材');
@@ -875,8 +875,8 @@ def('rdZzzName','젠레스 존 제로','Zenless Zone Zero','ゼンレスゾー�
 /* 기준·안내 */
 def('guideTitle','기준과 안내','Basics & notes','基準と案内');
 def('gDataTitle','데이터 기준','Data basis','データ基準');
-def('gDataP1','원신 7.3 「그녀가 사랑한 세상」(2026-12-16 개시 · 아나스타샤, 다니카) · 젠레스 존 제로 3.4 「긴 나날의 끝자락」(2026-12-02 ~ 2027-01-13 · 태양을 가져온 자, 로빈) · 붕괴: 스타레일 4.8 · 명조 3.8 자료를 기준으로 했어요. 리딤코드는 2026-12-16 07:03 UTC 공개 목록과 공식 공지를 대조했어요.','Based on Genshin 7.3 (live 2026-12-16; Anastasya, Danika), ZZZ 3.4 (2026-12-02 – 2027-01-13; Sunbringer, Robin), Honkai: Star Rail 4.8 and Wuthering Waves 3.8. Redeem codes were cross-checked on 2026-12-16 07:03 UTC.','原神7.3（2026-12-16開始・アナスタシア、ダニカ）・ゼンレスゾーンゼロ3.4（2026-12-02〜2027-01-13・太陽を連れし者、ロビン）・スターレイル4.8・鳴潮3.8の資料を基準にしています。リディームコードは2026-12-16 07:03 UTC時点の公開一覧と公式発表を照合しました。','基于原神 7.3（2026-12-16 上线 · 阿纳斯塔西娅、丹妮卡）、绝区零 3.4（2026-12-02 ~ 2027-01-13 · 太阳之使者、罗宾）、星穹铁道 4.8、鸣潮 3.8 的资料整理。兑换码已对照 2026-12-16 07:03 UTC 的公开列表与官方公告。');
-def('gDataP2','육성 재료 수량은 표준 5성(S급) 템플릿을 기준으로 해요 — 원신 1→90 · 특성 10/10/10 · 전용 무기 1→90, ZZZ 1→60 · 스킬 12 · W-엔진 1→60, 스타레일 1→80 · 주요 행적 3개 1→10 · 전용 광추 1→80, 명조 1→90 · 주요 포르테 5개 1→10 · 전용 무기 1→90. 스타레일·명조의 무기는 총량(1→최대)으로 계산하고, 일부 신규 재료 이름은 공개 자료 표기라 게임 내 표시와 다를 수 있어요.','Counts use the standard 5★ template — Genshin 1→90 · talents 10/10/10 · weapon 1→90; ZZZ 1→60 · skills 12 · W-Engine 1→60; Star Rail 1→80 · 3 main Traces 1→10 · Light Cone 1→80; WuWa 1→90 · 5 Forte nodes 1→10 · weapon 1→90. Star Rail and WuWa weapons are counted as one full total (1→max); some new material names come from public sources and may differ in-game.','育成素材の数は標準の星5テンプレート基準です — 原神1→90・天賦10/10/10・武器1→90、ZZZ1→60・スキル12・W-エンジン1→60、スターレイル1→80・主要軌跡3つ1→10・光円錐1→80、鳴潮1→90・主要フォルテ5つ1→10・武器1→90。スターレイル・鳴潮の武器は総量（1→最大）で計算し、一部の新素材名は公開資料の表記のためゲーム内と異なる場合があります。');
+def('gDataP1','원신 7.3 「그녀가 사랑한 세상」(2026-12-16 개시 · 아나스타샤, 다니카) · 붕괴: 스타레일 4.8 · 명조 3.8 · 젠레스 존 제로 3.4 「긴 나날의 끝자락」(2026-12-02 ~ 2027-01-13 · 태양을 가져온 자, 로빈) 자료를 기준으로 했어요. 리딤코드는 2026-12-16 07:03 UTC 공개 목록과 공식 공지를 대조했어요.','Based on Genshin 7.3 (live 2026-12-16; Anastasya, Danika), Honkai: Star Rail 4.8, Wuthering Waves 3.8 and ZZZ 3.4 (2026-12-02 – 2027-01-13; Sunbringer, Robin). Redeem codes were cross-checked on 2026-12-16 07:03 UTC.','原神7.3（2026-12-16開始・アナスタシア、ダニカ）・スターレイル4.8・鳴潮3.8・ゼンレスゾーンゼロ3.4（2026-12-02〜2027-01-13・太陽を連れし者、ロビン）の資料を基準にしています。リディームコードは2026-12-16 07:03 UTC時点の公開一覧と公式発表を照合しました。','基于原神 7.3（2026-12-16 上线 · 阿纳斯塔西娅、丹妮卡）、崩坏：星穹铁道 4.8、鸣潮 3.8、绝区零 3.4（2026-12-02 ~ 2027-01-13 · 太阳之使者、罗宾）的资料整理。兑换码已对照 2026-12-16 07:03 UTC 的公开列表与官方公告。');
+def('gDataP2','육성 재료 수량은 표준 5성(S급) 템플릿을 기준으로 해요 — 원신 1→90 · 특성 10/10/10 · 전용 무기 1→90, 스타레일 1→80 · 주요 행적 3개 1→10 · 전용 광추 1→80, 명조 1→90 · 주요 포르테 5개 1→10 · 전용 무기 1→90, ZZZ 1→60 · 스킬 12 · W-엔진 1→60. 스타레일·명조의 무기는 총량(1→최대)으로 계산하고, 일부 신규 재료 이름은 공개 자료 표기라 게임 내 표시와 다를 수 있어요.','Counts use the standard 5★ template — Genshin 1→90 · talents 10/10/10 · weapon 1→90; Star Rail 1→80 · 3 main Traces 1→10 · Light Cone 1→80; WuWa 1→90 · 5 Forte nodes 1→10 · weapon 1→90; ZZZ 1→60 · skills 12 · W-Engine 1→60. Star Rail and WuWa weapons are counted as one full total (1→max); some new material names come from public sources and may differ in-game.','育成素材の数は標準の星5テンプレート基準です — 原神1→90・天賦10/10/10・武器1→90、スターレイル1→80・主要軌跡3つ1→10・光円錐1→80、鳴潮1→90・主要フォルテ5つ1→10・武器1→90、ZZZ1→60・スキル12・W-エンジン1→60。スターレイル・鳴潮の武器は総量（1→最大）で計算し、一部の新素材名は公開資料の表記のためゲーム内と異なる場合があります。');
 def('gNameNote','번역 안내: 신규 7.3·3.4 재료처럼 공식 영문·일문 명칭이 확인되지 않은 고유명사는 원어(한국어) 이름 그대로 표시해요. UI·버튼·계산 결과·안내 문구는 선택한 언어로 전환돼요.','Translation note: proper nouns whose official English/Japanese names were not confirmed (mostly new 7.3·3.4 materials) are shown in the original Korean. All UI, buttons, results and notes switch with your language choice.','翻訳メモ：公式の英語・日本語名が未確認の固有名詞（主に7.3・3.4の新素材）は原語（韓国語）のまま表示しています。UI・ボタン・計算結果・案内文は選択した言語に切り替わります。');
 def('gStamTitle','스태미나 회복 규칙','Stamina recovery rules','スタミナ回復ルール');
 def('stGiB','원신 · 퓨어 레진','Genshin · Original Resin','原神・天然樹脂');
@@ -923,15 +923,15 @@ def('gPriv3','공식 캐릭터 일러스트·로고·게임 폰트·아이콘 �
 def('gPriv4','비공식 팬 도구이며 HoYoverse(Cognosphere)와 무관해요. 게임 명칭과 재료 이름은 각 권리자의 상표·콘텐츠예요.','Unofficial fan tool, not affiliated with HoYoverse (Cognosphere). Game names and material names are trademarks/content of their owners.','非公式ファンツールであり、HoYoverse（Cognosphere）とは無関係です。ゲーム名・素材名は各権利者の商標・コンテンツです。');
 def('gPriv5','재료 수량·드롭 기대값·코드 상태는 오류가 있을 수 있으니 게임 내 표시와 공식 공지를 최종 기준으로 확인해 주세요.','Counts, drop averages and code status may contain errors; the in-game display and official notices are final.','素材数・ドロップ期待値・コード状態には誤りがある可能性があります。ゲーム内表示と公式発表を最終的な基準としてください。');
 def('gUpdTitle','업데이트 기록','Changelog','更新履歴');
-def('gUpd1','2026-12-16 · v2.0 — 범용 게임 육성·스태미나·리딤코드 플래너로 확장했어요. 붕괴: 스타레일(개척력)·명조(파동판) 육성 템플릿, 내 게임/재료 직접 만들기, ⭐ 즐겨찾기와 나만의 시작 화면, 한국어·English·日本語·中文 4개 언어를 더했고 원신 7.3·ZZZ 3.4 데이터와 요일 비경·보유 재료 역산·AI 질문 복사는 그대로예요.','2026-12-16 · v2.0 — A general game build, stamina and redeem-code planner. Added Honkai: Star Rail (Trailblaze Power) and Wuthering Waves (Waveplates) templates, a custom game/material builder, ⭐ favourites with your own start screen, and four languages (Korean · English · Japanese · Chinese); Genshin 7.3 and ZZZ 3.4 data, weekday domains, owned-material reverse calculation and AI question copy are unchanged.','2026-12-16・v2.0 — 汎用ゲーム育成・スタミナ・リディームコードプランナーに拡張。スターレイル（開拓力）・鳴潮（ウェーブプレート）の育成テンプレート、マイゲーム／素材の作成、⭐お気に入りと自分だけの開始画面、4言語（韓国語・英語・日本語・中国語）を追加し、原神7.3・ZZZ3.4のデータと曜日秘境・所持素材の逆算・AI質問コピーはそのままです。','2026-12-16 · v2.0 — 升级为通用游戏养成·体力·兑换码规划器。新增星穹铁道（开拓力）·鸣潮（结晶波片）养成模板、自定义游戏/材料构建器、⭐收藏与开始画面、4种语言（韩语·英语·日语·中文），并保留原神 7.3·绝区零 3.4 数据、星期秘境、拥有材料反算与AI提问复制。');
+def('gUpd1','2026-12-16 · v2.1 — 이름을 「게임 마스터」로 바꾸고, 기본 게임 순서를 공식 출시일 순(원신 → 붕괴: 스타레일 → 명조 → 젠레스 존 제로)으로 정리했어요. 2026-12-16 · v2.0 — 범용 게임 육성·스태미나·리딤코드 플래너로 확장했어요. 붕괴: 스타레일(개척력)·명조(파동판) 육성 템플릿, 내 게임/재료 직접 만들기, ⭐ 즐겨찾기와 나만의 시작 화면, 한국어·English·日本語·中文 4개 언어를 더했고 원신 7.3·ZZZ 3.4 데이터와 요일 비경·보유 재료 역산·AI 질문 복사는 그대로예요.','2026-12-16 · v2.1 — Renamed to “Game Master” and ordered the default games by official release date (Genshin → Honkai: Star Rail → Wuthering Waves → Zenless Zone Zero). 2026-12-16 · v2.0 — A general game build, stamina and redeem-code planner. Added Honkai: Star Rail (Trailblaze Power) and Wuthering Waves (Waveplates) templates, a custom game/material builder, ⭐ favourites with your own start screen, and four languages (Korean · English · Japanese · Chinese); Genshin 7.3 and ZZZ 3.4 data, weekday domains, owned-material reverse calculation and AI question copy are unchanged.','2026-12-16・v2.1 — 名前を「ゲームマスター」に変更し、基本ゲームの並びを公式リリース日順（原神 → スターレイル → 鳴潮 → ゼンレスゾーンゼロ）に整理しました。2026-12-16・v2.0 — 汎用ゲーム育成・スタミナ・リディームコードプランナーに拡張。スターレイル（開拓力）・鳴潮（ウェーブプレート）の育成テンプレート、マイゲーム／素材の作成、⭐お気に入りと自分だけの開始画面、4言語（韓国語・英語・日本語・中国語）を追加し、原神7.3・ZZZ3.4のデータと曜日秘境・所持素材の逆算・AI質問コピーはそのままです。','2026-12-16 · v2.1 — 更名为「游戏大师」，并将默认游戏顺序按官方上线日期整理（原神 → 崩坏：星穹铁道 → 鸣潮 → 绝区零）。2026-12-16 · v2.0 — 升级为通用游戏养成·体力·兑换码规划器。新增星穹铁道（开拓力）·鸣潮（结晶波片）养成模板、自定义游戏/材料构建器、⭐收藏与开始画面、4种语言（韩语·英语·日语·中文），并保留原神 7.3·绝区零 3.4 数据、星期秘境、拥有材料反算与AI提问复制。');
 def('gUpd2','다음 갱신: 새 버전·신규 캐릭터 공개 시(대략 6주 간격)와 리딤코드 변동 시.','Next update: when a new version or character arrives (roughly every 6 weeks) and when redeem codes change.','次回更新：新バージョン・新キャラ実装時（約6週間隔）とリディームコードの変動時。');
-def('pageFoot','게임 육성 플래너 · 비공식 팬 도구 · 원신 7.3 · 젠레스 존 제로 3.4 · 스타레일 · 명조 · 기준일 2026-12-16','Game Build Planner · Unofficial fan tool · Genshin 7.3 · ZZZ 3.4 · Star Rail · WuWa · data as of 2026-12-16','ゲーム育成プランナー・非公式ファンツール・原神7.3・ZZZ3.4・スターレイル・鳴潮・基準日 2026-12-16');
+def('pageFoot','게임 마스터 · 비공식 팬 도구 · 원신 7.3 · 스타레일 4.8 · 명조 3.8 · 젠레스 존 제로 3.4 · 기준일 2026-12-16','Game Master · Unofficial fan tool · Genshin 7.3 · Star Rail 4.8 · WuWa 3.8 · ZZZ 3.4 · data as of 2026-12-16','ゲームマスター・非公式ファンツール・原神7.3・スターレイル4.8・鳴潮3.8・ゼンレスゾーンゼロ3.4・基準日 2026-12-16');
 def('feedbackBtn','오류 제보 · 의견 보내기','Report an error · Send feedback','誤りを報告・意見を送る');
 def('feedbackNote','익명 Google 폼 · 로그인·이메일 수집 없음','Anonymous Google Form · no login or email collected','匿名 Google フォーム · ログイン・メール収集なし');
 def('feedbackAria','익명 Google 폼으로 오류 제보·의견 보내기 (새 창에서 열림)','Report an error or send feedback via an anonymous Google Form (opens in a new tab)','匿名 Google フォームで誤りを報告・意見を送る（新しいタブで開く）');
 
 /* AI 질문 문장 */
-def('pHead','[게임 육성 플래너 · 데이터 기준 2026-12-16]','[Game Build Planner · data as of 2026-12-16]','[ゲーム育成プランナー・データ基準 2026-12-16]');
+def('pHead','[게임 마스터 · 데이터 기준 2026-12-16]','[Game Master · data as of 2026-12-16]','[ゲームマスター・データ基準 2026-12-16]');
 def('pGame','게임: {g} · 오늘: {d}','Game: {g} · Today: {d}','ゲーム：{g}・今日：{d}');
 def('pGoal','목표: {x}','Goals: {x}','目標：{x}');
 def('pResult','계산: 필요 {s} {cost} · 예상 파밍 {days}일(하루 {daily}, 보유 {cur}) · {moraName} {mora} · 부족 재료 {kinds}종','Result: {cost} {s} needed · est. {days} day(s) of farming ({daily}/day, currently {cur}) · {moraName} {mora} · {kinds} missing items','計算：必要{s} {cost}・予想ファーム{days}日（1日{daily}、所持{cur}）・{moraName} {mora}・不足素材{kinds}種');
@@ -946,8 +946,8 @@ def('pAsk','질문: 위 육성 목표에서 파밍 우선순위, 오늘 할 일,
    ───────────────────────────────────────────── */
 var ZH = {
 kicker:'非官方粉丝工具 · 无广告 · 无需登录',
-titleA:'游戏养成 ',
-titleB:'规划器',
+titleA:'游戏',
+titleB:'大师',
 vGi:'原神 7.3', vZzz:'绝区零 3.4', vDate:'基准 2026.12.16',
 gGenshin:'原神', gZzz:'绝区零', gGenshinFull:'原神', gZzzFull:'绝区零',
 tabCalc:'养成计算', tabRedeem:'兑换码', tabGuide:'基准·说明',
@@ -1001,7 +1001,7 @@ matEmpty:'添加角色后，材料会整理在这里。',
 needLbl:'需要', ownLbl:'拥有', shortLbl:'缺少', enoughLbl:'足够',
 kindsUnit:'{n}种', ownAria:'{name} 拥有数量',
 foot1:'非官方粉丝工具 · 与 HoYoverse 无关 · 无广告 · 输入内容只保存在本机浏览器。',
-foot2:'数据基准 2026-12-16（原神 7.3 · 绝区零 3.4 · 星穹铁道 4.8 · 鸣潮 3.8）。详细计算假设见「基准·说明」页。',
+foot2:'数据基准 2026-12-16（原神 7.3 · 星穹铁道 4.8 · 鸣潮 3.8 · 绝区零 3.4）。详细计算假设见「基准·说明」页。',
 catExp:'经验 · 货币', catTalent:'天赋 · 技能材料', catWeapon:'武器秘境材料',
 catHd:'专家挑战室 · 核心数据', catCore:'周本 · 其他', catBoss:'野外Boss材料',
 catPromo:'晋升 · 改造材料', catGem:'元素宝石', catLocal:'地区特产', catEnemy:'怪物掉落',
@@ -1036,8 +1036,8 @@ rdOfficial:'官方兑换页面：{g} · {z}。「已使用」标记与复制记�
 rdGenshinName:'原神', rdZzzName:'绝区零',
 guideTitle:'基准与说明',
 gDataTitle:'数据基准',
-gDataP1:'基于原神 7.3（2026-12-16 上线 · 阿纳斯塔西娅、丹妮卡）、绝区零 3.4（2026-12-02 ~ 2027-01-13 · 太阳之使者、罗宾）、崩坏：星穹铁道 4.8、鸣潮 3.8 的资料整理。兑换码对照 2026-12-16 07:03 UTC 的公开列表与官方公告。',
-gDataP2:'材料数量按标准5星(S级)角色 1→90（绝区零 1→60、星穹铁道 1→80、鸣潮 1→90）· 天赋 10/10/10（绝区零 技能12、星穹铁道 主要天赋3个10）· 专属武器 1→90 模板计算。部分新版本材料名称可能因公开资料与游戏内不同。',
+gDataP1:'基于原神 7.3（2026-12-16 上线 · 阿纳斯塔西娅、丹妮卡）、崩坏：星穹铁道 4.8、鸣潮 3.8、绝区零 3.4（2026-12-02 ~ 2027-01-13 · 太阳之使者、罗宾）的资料整理。兑换码对照 2026-12-16 07:03 UTC 的公开列表与官方公告。',
+gDataP2:'材料数量按标准5星(S级)角色 1→90（原神 1→90、星穹铁道 1→80、鸣潮 1→90、绝区零 1→60）· 天赋 10/10/10（星穹铁道 主要天赋3个10、绝区零 技能12）· 专属武器 1→90 模板计算。部分新版本材料名称可能因公开资料与游戏内不同。',
 gNameNote:'翻译说明：未确认官方译名的专有名词（主要为新版本材料）按来源原文显示；星穹铁道·鸣潮的材料名使用官方英文名。界面·按钮·计算结果·说明文字会随所选语言切换。',
 gStamTitle:'体力恢复规则',
 stGiB:'原神 · 原粹树脂', stGiT:'上限 200 · 8分钟1点 · 每天180 · 0→200 需26小时40分 · 满200停止自然恢复',
@@ -1075,11 +1075,11 @@ gPriv3:'未使用官方角色插画·标志·游戏字体·图标图片。画面
 gPriv4:'非官方粉丝工具，与 HoYoverse(Cognosphere)·Kuro Games 无关。游戏名称与材料名称为各权利人的商标·内容。',
 gPriv5:'材料数量·掉落期望·兑换码状态可能存在错误，请以游戏内显示与官方公告为最终基准。',
 gUpdTitle:'更新记录',
-gUpd1:'2026-12-16 · v2.0 — 升级为通用游戏养成·体力·兑换码规划器：新增崩坏：星穹铁道（开拓力）与鸣潮（结晶波片）养成模板、自定义游戏/材料构建器、⭐收藏与开始画面、4种语言（한국어·English·日本語·中文），并保留原神 7.3·绝区零 3.4 数据、星期秘境、拥有材料反算与AI提问句复制。',
+gUpd1:'2026-12-16 · v2.1 — 更名为「游戏大师」，并将默认游戏顺序按官方上线日期整理（原神 → 崩坏：星穹铁道 → 鸣潮 → 绝区零）。2026-12-16 · v2.0 — 升级为通用游戏养成·体力·兑换码规划器：新增崩坏：星穹铁道（开拓力）与鸣潮（结晶波片）养成模板、自定义游戏/材料构建器、⭐收藏与开始画面、4种语言（한국어·English·日本語·中文），并保留原神 7.3·绝区零 3.4 数据、星期秘境、拥有材料反算与AI提问句复制。',
 gUpd2:'下次更新：新版本·新角色公布时（约6周间隔）与兑换码变动时。',
-pageFoot:'游戏养成规划器 · 非官方粉丝工具 · 基准日 2026-12-16',
+pageFoot:'游戏大师 · 非官方粉丝工具 · 原神 7.3 · 星穹铁道 4.8 · 鸣潮 3.8 · 绝区零 3.4 · 基准日 2026-12-16',
 feedbackBtn:'报错 · 发送意见', feedbackNote:'匿名 Google 表单 · 不收集登录信息或邮箱', feedbackAria:'通过匿名 Google 表单报错或发送意见（在新标签页打开）',
-pHead:'[游戏养成规划器 · 数据基准 2026-12-16]',
+pHead:'[游戏大师 · 数据基准 2026-12-16]',
 pGame:'游戏：{g} · 今天：{d}', pGoal:'目标：{x}',
 pResult:'计算：需要 {s} {cost} · 预计刷取 {days}天（每天 {daily}，现有 {cur}）· {moraName} {mora} · 缺少材料 {kinds}种',
 pToday:'今日秘境：{x}', pTodayNone:'无星期限制（每日开放）',
@@ -2591,9 +2591,10 @@ function buildGuideView(){
   tbl.appendChild(tbody);
   root.appendChild(gcard(T('gWdTitle'), [ gp(T('gWdP')), tbl, E('p', { cls:'mt8', text:T('gWdNote') }) ]));
 
-  root.appendChild(gcard(T('gZzzTitle'), [ gul([T('gZzz1'), T('gZzz2'), T('gZzz3'), T('gZzz4')]) ]));
+  /* 게임별 안내 카드 순서 = 공식 출시일 순: 원신(위 요일표) → 스타레일 → 명조 → 젠레스 존 제로 */
   root.appendChild(gcard(T('gHsrTitle'), [ gul([T('gHsr1'), T('gHsr2'), T('gHsr3')]) ]));
   root.appendChild(gcard(T('gWuwaTitle'), [ gul([T('gWuwa1'), T('gWuwa2'), T('gWuwa3')]) ]));
+  root.appendChild(gcard(T('gZzzTitle'), [ gul([T('gZzz1'), T('gZzz2'), T('gZzz3'), T('gZzz4')]) ]));
   root.appendChild(gcard(T('gEstTitle'), [ gul([T('gEst1'), T('gEst2')]) ]));
   root.appendChild(gcard(T('gCgTitle'), [ gul([T('gCg1'), T('gCg2')]) ]));
   root.appendChild(gcard(T('gI18nTitle'), [ gul([T('gI18n1')]) ]));
@@ -3212,17 +3213,19 @@ var META = {
   genshin:{ kind:'genshin', nameKey:'gGenshin', staminaKey:'staminaGi', hintKey:'hintGi',
             optKey:'ley', optLabel:'optLey', curName:'모라', alertKey:'alertGi',
             daily:GI.daily, cap:GI.cap, icon:'ic-star', verKey:'vGi' },
-  zzz:{ kind:'zzz', nameKey:'gZzz', staminaKey:'staminaZzz', hintKey:'hintZzz',
-        optKey:'denny', optLabel:'optDenny', curName:'데니', alertKey:'alertZzz',
-        daily:ZZZ.daily, cap:ZZZ.cap, icon:'ic-hex', verKey:'vZzz' },
   hsr:{ kind:'ar', nameKey:'gHsr', staminaKey:'staminaHsr', hintKey:'hintHsr',
         optKey:'hsr.exp', optLabel:'optGold', curName:'크레딧', alertKey:'alertWeekly',
         daily:ARDEF.hsr.daily, cap:ARDEF.hsr.cap, icon:'ic-train', verKey:'vHsr', def:ARDEF.hsr },
   wuwa:{ kind:'ar', nameKey:'gWuwa', staminaKey:'staminaWuwa', hintKey:'hintWuwa',
          optKey:'wuwa.exp', optLabel:'optCredit', curName:'셸 크레딧', alertKey:'alertWeekly',
-         daily:ARDEF.wuwa.daily, cap:ARDEF.wuwa.cap, icon:'ic-wave', verKey:'vWuwa', def:ARDEF.wuwa }
+         daily:ARDEF.wuwa.daily, cap:ARDEF.wuwa.cap, icon:'ic-wave', verKey:'vWuwa', def:ARDEF.wuwa },
+  zzz:{ kind:'zzz', nameKey:'gZzz', staminaKey:'staminaZzz', hintKey:'hintZzz',
+        optKey:'denny', optLabel:'optDenny', curName:'데니', alertKey:'alertZzz',
+        daily:ZZZ.daily, cap:ZZZ.cap, icon:'ic-hex', verKey:'vZzz' }
 };
-var BUILTIN_IDS = ['genshin','zzz','hsr','wuwa'];
+/* 기본 내장 게임 표시 순서 = 공식 글로벌 출시일 순 (원신 → 스타레일 → 명조 → 젠레스 존 제로).
+   저장 데이터 호환을 위해 ID 는 그대로 두고 배열 순서만 바꾼다. 커스텀 게임은 뒤에 이어진다. */
+var BUILTIN_IDS = ['genshin','hsr','wuwa','zzz'];
 var CG_MAX = 50, CG_MAT_MAX = 40, CG_NAME_MAX = 40, CG_MATNAME_MAX = 60;
 var CG_NUM_MAX = 1000000, CG_COST_MAX = 1000, CG_ID_RE = /^c[1-9][0-9]?$/;
 
@@ -3908,21 +3911,23 @@ var MS_ITEMS = [
   { id:'i17', st:2, xp:20, titleKey:'msI17', noteKey:'msI17D' },
   { id:'i18', st:2, xp:20, titleKey:'msI18', noteKey:'msI18D' }
 ];
+/* 장르 카드 순서 = 공식 출시일 순(원신·명조 → 스타레일 → 젠레스 존 제로 → 그 외 수집형 계열).
+   원신과 명조는 같은 장르(오픈월드·액션 RPG)라 한 카드에 묶여 있고, 그 안에서도 원신을 먼저 쓴다. */
 var MS_GENRES = [
   { nameKey:'msG1N', subKey:'msG1X', principles:[
     { titleKey:'msG1P1T', noteKey:'msG1P1D' },
     { titleKey:'msG1P2T', noteKey:'msG1P2D' },
     { titleKey:'msG1P3T', noteKey:'msG1P3D' }
   ] },
-  { nameKey:'msG2N', subKey:'msG2X', principles:[
-    { titleKey:'msG2P1T', noteKey:'msG2P1D' },
-    { titleKey:'msG2P2T', noteKey:'msG2P2D' },
-    { titleKey:'msG2P3T', noteKey:'msG2P3D' }
-  ] },
   { nameKey:'msG3N', subKey:'msG3X', principles:[
     { titleKey:'msG3P1T', noteKey:'msG3P1D' },
     { titleKey:'msG3P2T', noteKey:'msG3P2D' },
     { titleKey:'msG3P3T', noteKey:'msG3P3D' }
+  ] },
+  { nameKey:'msG2N', subKey:'msG2X', principles:[
+    { titleKey:'msG2P1T', noteKey:'msG2P1D' },
+    { titleKey:'msG2P2T', noteKey:'msG2P2D' },
+    { titleKey:'msG2P3T', noteKey:'msG2P3D' }
   ] },
   { nameKey:'msG4N', subKey:'msG4X', principles:[
     { titleKey:'msG4P1T', noteKey:'msG4P1D' },
@@ -4133,7 +4138,7 @@ window.HP = {
   T: function(k, v){ return T(k, v); }, N: function(s){ return N(s); },
   setNow: function(d){ NOW_OVERRIDE = d ? new Date(d) : null; },
   defaultSlot: defaultSlot, slotFor: slotFor,
-  ARDEF: ARDEF, META: META, HSR_CHARS: HSR_CHARS, WUWA_CHARS: WUWA_CHARS, ZH: ZH, RD_ZH: RD_ZH,
+  ARDEF: ARDEF, META: META, BUILTIN_IDS: BUILTIN_IDS, HSR_CHARS: HSR_CHARS, WUWA_CHARS: WUWA_CHARS, ZH: ZH, RD_ZH: RD_ZH,
   arPlan: arPlan, finalizeAr: finalizeAr, cgPlan: cgPlan, finalizeCg: finalizeCg,
   metaOf: metaOf, gameName: gameName, allGameIds: allGameIds, isValidGame: isValidGame,
   isFav: isFav, favList: favList, toggleFav: toggleFav, setStart: setStart, resetFavs: resetFavs,
