@@ -477,6 +477,90 @@ html[data-game="custom"]{ --accent:#a5502f; --accent-soft:#f7e2d8; --accent-glow
 .msbtn:active{transform:scale(.98)}
 @media (min-width:640px){ .msmodal{align-items:center} }
 
+/* ── v2.4 · 44px 이상 터치 영역 보강 (390×844 모바일 기준) ───────── */
+button, a, select, input, label{ -webkit-tap-highlight-color: transparent; }
+.langbar{gap:2px;padding:3px}
+.langbar button{min-width:44px;min-height:44px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1.2}
+.gchip{min-height:44px;padding:0 12px}
+.gmg{width:44px;height:44px}
+.mini-btn{min-height:44px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center}
+.xbtn{width:44px;height:44px}
+.icon-btn{width:44px;height:44px}
+.chipbtn{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+.stepper button{width:44px;height:44px}
+.stepper input{height:44px;min-height:44px}
+select, .tal select{min-height:44px}
+.own input{min-height:44px;width:60px}
+.seg button{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center}
+.btn-copy,.btn-used{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.cc-link{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.btn-ai{min-height:44px}
+.addbtn{min-height:48px}
+.pbtn{min-height:52px}
+.tabbar button{min-height:48px}
+.field input,.cgitem .l1 input[type="text"],.cgitem .l2 input{min-height:44px}
+details.fold summary{min-height:44px;display:flex;align-items:center}
+.sw{position:relative;min-height:44px}
+.sw input{position:absolute;left:0;top:0;width:44px;height:44px;min-width:44px;min-height:44px}
+@media (max-width:400px){
+  .langbar button{padding:0 6px;font-size:11.5px}
+}
+
+/* ── v2.4 · 오늘 파밍 가능 상단 안내 · 필터 · 배지 ───────── */
+.glance{margin:0 0 10px;padding:10px 12px;border-radius:14px;background:var(--card2);border:1px solid var(--line2)}
+.glance.all{border-color:var(--accent)}
+.glance-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.glance-h b{font-size:13px;font-weight:800}
+.glance-row{display:flex;align-items:flex-start;gap:8px;margin-top:6px;flex-wrap:wrap}
+.glbl{flex:none;font-size:11px;font-weight:800;color:var(--muted);padding-top:5px}
+.gchips{display:flex;flex-wrap:wrap;gap:5px;min-width:0;flex:1}
+.gchip2{display:inline-flex;align-items:baseline;gap:2px;padding:4px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:800;line-height:1.35;max-width:100%}
+.gchip2 small{font-weight:600;color:var(--muted);font-size:11px}
+.rotlist{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
+.rot{display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:8px;border:1px dashed var(--line);font-size:11px;font-weight:800;color:var(--muted);background:transparent}
+.rot.on{background:var(--accent-soft);color:var(--accent);border-style:solid;border-color:transparent}
+.rot.now{outline:2px solid var(--accent);outline-offset:1px}
+.tfilter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 8px}
+.filterbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:12.5px;font-weight:800;box-shadow:var(--shadow)}
+.filterbtn svg{width:16px;height:16px}
+.filterbtn.on{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+.filterbtn .fc{font-style:normal;font-family:var(--num);font-weight:800;font-size:13px;opacity:.85}
+.filterbtn:active{transform:scale(.97)}
+.tfilter-note{margin:0 2px 8px;font-size:11.5px;color:var(--muted);font-weight:700}
+.char-today{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.badge.mini{font-size:10px;padding:2px 6px;margin-left:6px}
+
+/* ── v2.4 · 내 설정 백업/복원 버튼 · 모달 ───────── */
+.backup-wrap{display:flex;justify-content:center;margin:14px 2px 0}
+.btn-backup{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:13px;font-weight:800;box-shadow:var(--shadow);cursor:pointer}
+.btn-backup:active{transform:scale(.98)}
+.bkmodal{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;padding:14px 12px calc(14px + env(safe-area-inset-bottom));background:rgba(8,10,16,.58);overflow-y:auto}
+.bksheet{width:100%;max-width:440px;max-height:calc(100dvh - 28px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -18px rgba(0,0,0,.6);padding:14px 14px 12px;animation:msPop .16s ease-out}
+.bkh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.bkmodal-t{margin:0;font-size:17px;font-weight:800;line-height:1.35}
+.bklead{margin:0 0 8px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.bksec{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.bksec h4{margin:0 0 4px;font-size:13.5px;font-weight:800}
+.bkbtns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bklbl{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin:8px 0 4px}
+.bkcode,.bkpaste{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);font-family:var(--mono);font-size:12px;line-height:1.5;padding:9px 10px;resize:vertical;-webkit-user-select:text;user-select:text}
+.bkcode{min-height:74px;word-break:break-all}
+.bkpaste{min-height:84px;font-size:16px;margin-top:8px}
+.bkfile{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px dashed var(--line);border-radius:12px;background:var(--card2);font-size:12.5px;font-weight:800;color:var(--ink);cursor:pointer;overflow:hidden}
+.bkfile input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:44px}
+.bkparse{width:100%;margin-top:8px}
+.bkmsg{margin:8px 0 0;padding:9px 11px;border-radius:12px;background:var(--good-soft);color:var(--good);font-size:12.5px;font-weight:800;line-height:1.45}
+.bkerr{margin:8px 0 0;padding:9px 11px;border-radius:12px;background:var(--bad-soft);color:var(--bad);font-size:12.5px;font-weight:800;line-height:1.45}
+.bkpriv{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55}
+.bkconfirm{margin-top:4px;padding:12px;border:1px solid var(--bad);border-radius:14px;background:var(--card2)}
+@media (min-width:640px){ .bkmodal{align-items:center} }
+/* 본문 안내 링크(리딤 탭 · 기준·안내 탭)도 44px 터치 높이로 */
+#view-redeem a, #view-guide .gcard a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;line-height:1.4}
+#view-guide .gcard a{max-width:100%}
+.sw input{pointer-events:auto;top:50%;left:0;transform:translateY(-50%)}
+#view-redeem a, #view-guide .gcard a{min-width:44px;justify-content:flex-start}
+.sw input{z-index:1;margin:0}
+
 </style>
 </head>
 <body>
@@ -547,8 +631,12 @@ html[data-game="custom"]{ --accent:#a5502f; --accent-soft:#f7e2d8; --accent-glow
     <a class="btn-feedback" id="btnFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLScWkKH5wYTYtwdsPZKQrTpW1UrIAe-7S1Dr95DJMZJC4wTcOA/viewform" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span aria-hidden="true">💬</span> <span id="feedbackBtnTxt"></span></a>
     <p class="feedback-note" id="feedbackNote"></p>
   </div>
+  <div class="backup-wrap">
+    <button type="button" class="btn-backup" id="btnBackupOpen" data-act2="backup-open"><span aria-hidden="true">💾</span> <span id="backupBtnTxt"></span></button>
+  </div>
   <p class="gfoot" id="pageFoot"></p>
 </div>
+<div id="modal-root"></div>
 
 <nav class="tabbar">
   <div class="tb-in" role="tablist">
@@ -796,7 +884,7 @@ def('shortLbl','부족','Short','不足');
 def('enoughLbl','충분','Enough','十分');
 def('kindsUnit','{n}종','{n}','{n}種');
 def('ownAria','{name} 보유 수량','{name} owned quantity','{name}の所持数');
-def('foot1','비공식 팬 도구 · HoYoverse와 무관 · 광고 없음 · 입력한 값은 이 기기의 브라우저에만 저장돼요.','Unofficial fan tool · Not affiliated with HoYoverse · No ads · Your inputs stay in this browser only.','非公式ファンツール・HoYoverseとは無関係・広告なし・入力値はこの端末のブラウザにのみ保存されます。');
+def('foot1','비공식 팬 도구 · HoYoverse와 무관 · 최종 정보는 게임 내 공지 확인 · 광고 없음 · 입력한 값은 이 기기의 브라우저에만 저장돼요.','Unofficial fan tool · Not affiliated with HoYoverse · Check in-game notices for final details · No ads · Your inputs stay in this browser only.','非公式ファンツール・HoYoverseとは無関係・最終情報はゲーム内お知らせを確認・広告なし・入力値はこの端末のブラウザにのみ保存されます。','非官方粉丝工具 · 与 HoYoverse 无关 · 最终信息请以游戏内公告为准 · 无广告 · 输入内容只保存在本机浏览器。');
 def('foot2','데이터 기준 2026-12-16 (원신 7.3 · 스타레일 4.8 · 명조 3.8 · 젠레스 존 제로 3.4). 자세한 계산 가정은 「기준·안내」 탭에 있어요.','Data as of 2026-12-16 (Genshin 7.3 · Star Rail 4.8 · WuWa 3.8 · ZZZ 3.4). See the Basics tab for assumptions.','データ基準 2026-12-16（原神7.3・スターレイル4.8・鳴潮3.8・ゼンレスゾーンゼロ3.4）。計算前提は「基準・案内」タブへ。');
 
 def('catExp','경험치 · 재화','EXP · currency','経験値・通貨');
@@ -923,9 +1011,9 @@ def('gPriv3','공식 캐릭터 일러스트·로고·게임 폰트·아이콘 �
 def('gPriv4','비공식 팬 도구이며 HoYoverse(Cognosphere)와 무관해요. 게임 명칭과 재료 이름은 각 권리자의 상표·콘텐츠예요.','Unofficial fan tool, not affiliated with HoYoverse (Cognosphere). Game names and material names are trademarks/content of their owners.','非公式ファンツールであり、HoYoverse（Cognosphere）とは無関係です。ゲーム名・素材名は各権利者の商標・コンテンツです。');
 def('gPriv5','재료 수량·드롭 기대값·코드 상태는 오류가 있을 수 있으니 게임 내 표시와 공식 공지를 최종 기준으로 확인해 주세요.','Counts, drop averages and code status may contain errors; the in-game display and official notices are final.','素材数・ドロップ期待値・コード状態には誤りがある可能性があります。ゲーム内表示と公式発表を最終的な基準としてください。');
 def('gUpdTitle','업데이트 기록','Changelog','更新履歴');
-def('gUpd1','2026-12-16 · v2.3 — 이름을 「게임 마스터」로 바꾸고, 기본 게임 순서를 공식 출시일 순(원신 → 붕괴: 스타레일 → 명조 → 젠레스 존 제로)으로 정리했어요. 2026-12-16 · v2.0 — 범용 게임 육성·스태미나·리딤코드 플래너로 확장했어요. 붕괴: 스타레일(개척력)·명조(파동판) 육성 템플릿, 내 게임/재료 직접 만들기, ⭐ 즐겨찾기와 나만의 시작 화면, 한국어·English·日本語·中文 4개 언어를 더했고 원신 7.3·ZZZ 3.4 데이터와 요일 비경·보유 재료 역산·AI 질문 복사는 그대로예요.','2026-12-16 · v2.3 — Renamed to “Game Master” and ordered the default games by official release date (Genshin → Honkai: Star Rail → Wuthering Waves → Zenless Zone Zero). 2026-12-16 · v2.0 — A general game build, stamina and redeem-code planner. Added Honkai: Star Rail (Trailblaze Power) and Wuthering Waves (Waveplates) templates, a custom game/material builder, ⭐ favourites with your own start screen, and four languages (Korean · English · Japanese · Chinese); Genshin 7.3 and ZZZ 3.4 data, weekday domains, owned-material reverse calculation and AI question copy are unchanged.','2026-12-16・v2.3 — 名前を「ゲームマスター」に変更し、基本ゲームの並びを公式リリース日順（原神 → スターレイル → 鳴潮 → ゼンレスゾーンゼロ）に整理しました。2026-12-16・v2.0 — 汎用ゲーム育成・スタミナ・リディームコードプランナーに拡張。スターレイル（開拓力）・鳴潮（ウェーブプレート）の育成テンプレート、マイゲーム／素材の作成、⭐お気に入りと自分だけの開始画面、4言語（韓国語・英語・日本語・中国語）を追加し、原神7.3・ZZZ3.4のデータと曜日秘境・所持素材の逆算・AI質問コピーはそのままです。','2026-12-16 · v2.3 — 更名为「游戏大师」，并将默认游戏顺序按官方上线日期整理（原神 → 崩坏：星穹铁道 → 鸣潮 → 绝区零）。2026-12-16 · v2.0 — 升级为通用游戏养成·体力·兑换码规划器。新增星穹铁道（开拓力）·鸣潮（结晶波片）养成模板、自定义游戏/材料构建器、⭐收藏与开始画面、4种语言（韩语·英语·日语·中文），并保留原神 7.3·绝区零 3.4 数据、星期秘境、拥有材料反算与AI提问复制。');
+def('gUpd1','2026-12-16 · v2.4 — 오늘 파밍 가능 상단 안내·필터, 44px 터치 보강, 로그인 없는 내 설정 백업·복원을 추가했어요. 2026-12-16 · v2.3 — 이름을 「게임 마스터」로 바꾸고, 기본 게임 순서를 공식 출시일 순(원신 → 붕괴: 스타레일 → 명조 → 젠레스 존 제로)으로 정리했어요. 2026-12-16 · v2.0 — 범용 게임 육성·스태미나·리딤코드 플래너로 확장했어요. 붕괴: 스타레일(개척력)·명조(파동판) 육성 템플릿, 내 게임/재료 직접 만들기, ⭐ 즐겨찾기와 나만의 시작 화면, 한국어·English·日本語·中文 4개 언어를 더했고 원신 7.3·ZZZ 3.4 데이터와 요일 비경·보유 재료 역산·AI 질문 복사는 그대로예요.','2026-12-16 · v2.4 — Added a today-farming glance & filter, 44px touch targets, and login-free backup & restore. 2026-12-16 · v2.3 — Renamed to “Game Master” and ordered the default games by official release date (Genshin → Honkai: Star Rail → Wuthering Waves → Zenless Zone Zero). 2026-12-16 · v2.0 — A general game build, stamina and redeem-code planner. Added Honkai: Star Rail (Trailblaze Power) and Wuthering Waves (Waveplates) templates, a custom game/material builder, ⭐ favourites with your own start screen, and four languages (Korean · English · Japanese · Chinese); Genshin 7.3 and ZZZ 3.4 data, weekday domains, owned-material reverse calculation and AI question copy are unchanged.','2026-12-16・v2.4 — 本日のファーム可能な秘境の案内・フィルター、44pxタッチ対応、ログイン不要の設定バックアップ・復元を追加しました。2026-12-16・v2.3 — 名前を「ゲームマスター」に変更し、基本ゲームの並びを公式リリース日順（原神 → スターレイル → 鳴潮 → ゼンレスゾーンゼロ）に整理しました。2026-12-16・v2.0 — 汎用ゲーム育成・スタミナ・リディームコードプランナーに拡張。スターレイル（開拓力）・鳴潮（ウェーブプレート）の育成テンプレート、マイゲーム／素材の作成、⭐お気に入りと自分だけの開始画面、4言語（韓国語・英語・日本語・中国語）を追加し、原神7.3・ZZZ3.4のデータと曜日秘境・所持素材の逆算・AI質問コピーはそのままです。','2026-12-16 · v2.4 — 新增今日可刷取秘境速览与筛选、44px 触控优化、免登录的备份与恢复设置。2026-12-16 · v2.3 — 更名为「游戏大师」，并将默认游戏顺序按官方上线日期整理（原神 → 崩坏：星穹铁道 → 鸣潮 → 绝区零）。2026-12-16 · v2.0 — 升级为通用游戏养成·体力·兑换码规划器。新增星穹铁道（开拓力）·鸣潮（结晶波片）养成模板、自定义游戏/材料构建器、⭐收藏与开始画面、4种语言（韩语·英语·日语·中文），并保留原神 7.3·绝区零 3.4 数据、星期秘境、拥有材料反算与AI提问复制。');
 def('gUpd2','다음 갱신: 새 버전·신규 캐릭터 공개 시(대략 6주 간격)와 리딤코드 변동 시.','Next update: when a new version or character arrives (roughly every 6 weeks) and when redeem codes change.','次回更新：新バージョン・新キャラ実装時（約6週間隔）とリディームコードの変動時。');
-def('pageFoot','게임 마스터 · 비공식 팬 도구 · 원신 7.3 · 스타레일 4.8 · 명조 3.8 · 젠레스 존 제로 3.4 · 기준일 2026-12-16','Game Master · Unofficial fan tool · Genshin 7.3 · Star Rail 4.8 · WuWa 3.8 · ZZZ 3.4 · data as of 2026-12-16','ゲームマスター・非公式ファンツール・原神7.3・スターレイル4.8・鳴潮3.8・ゼンレスゾーンゼロ3.4・基準日 2026-12-16');
+def('pageFoot','게임 마스터 · 비공식 팬 도구 · 최종 정보는 게임 내 공지 확인 · 원신 7.3 · 스타레일 4.8 · 명조 3.8 · 젠레스 존 제로 3.4 · 기준일 2026-12-16','Game Master · Unofficial fan tool · Check in-game notices for final details · Genshin 7.3 · Star Rail 4.8 · WuWa 3.8 · ZZZ 3.4 · data as of 2026-12-16','ゲームマスター・非公式ファンツール・最終情報はゲーム内お知らせを確認・原神7.3・スターレイル4.8・鳴潮3.8・ゼンレスゾーンゼロ3.4・基準日 2026-12-16','游戏大师 · 非官方粉丝工具 · 最终信息请以游戏内公告为准 · 原神7.3 · 星穹铁道4.8 · 鸣潮3.8 · 绝区零3.4 · 数据基准日 2026-12-16');
 def('feedbackBtn','오류 제보 · 의견 보내기','Report an error · Send feedback','誤りを報告・意見を送る');
 def('feedbackNote','익명 Google 폼 · 로그인·이메일 수집 없음','Anonymous Google Form · no login or email collected','匿名 Google フォーム · ログイン・メール収集なし');
 def('feedbackAria','익명 Google 폼으로 오류 제보·의견 보내기 (새 창에서 열림)','Report an error or send feedback via an anonymous Google Form (opens in a new tab)','匿名 Google フォームで誤りを報告・意見を送る（新しいタブで開く）');
@@ -1347,6 +1435,68 @@ def('msG4P2D','한정 캐릭터는 기간이 끝나면 다음 복각까지 오�
 def('msG4P3T','초반 1군 집중: 범용 캐릭터부터','Focus on a first team of versatile units','序盤は1軍集中：汎用キャラから','前期集中一队：先用万金油角色');
 def('msG4P3D','초반에는 어떤 콘텐츠에든 넣을 수 있는 범용 탱커·힐러·딜러를 먼저 키워요. 1군이 모든 스테이지를 버틸 수 있게 된 뒤에 2군·3군을 키워요.','Early on, raise versatile tanks, healers and dealers who fit any stage. Build a second or third team only after the first can clear everything.','序盤はどのコンテンツにも入る汎用のタンク・ヒーラー・アタッカーを先に育てます。1軍が全ステージを耐えられるようになってから2軍・3軍に手を出しましょう。','前期先培养任何关卡都能上的通用坦克、治疗和输出。等一队能撑住所有关卡后，再练二队、三队。');
 
+
+/* ─────────────────────────────────────────────
+   v2.4 추가 사전 — 오늘 파밍 가능 필터 · 44px 터치 · 내 설정 백업/복원 (ko / en / ja / zh)
+   ───────────────────────────────────────────── */
+def('todayFarmLbl','오늘 바로 파밍','Farmable today','今日すぐファーム','今日可刷取');
+def('todayFarmAll','일요일 전체 개방','All domains open (Sunday)','日曜日は全秘境開放','周日全部开放');
+def('todayFarmTalentOpen','오늘 열리는 특성 비경','Talent domains open today','本日開放の天賦秘境','今日开放的天赋秘境');
+def('todayFarmWeaponOpen','오늘 열리는 무기 비경','Weapon domains open today','本日開放の武器秘境','今日开放的武器秘境');
+def('todayFarmRotLbl','요일 회전표','Weekly rotation','曜日ローテーション','星期轮换表');
+def('todayRot1','월·목','Mon·Thu','月・木','周一·周四');
+def('todayRot2','화·금','Tue·Fri','火・金','周二·周五');
+def('todayRot3','수·토','Wed·Sat','水・土','周三·周六');
+def('todayRot0','일 전체','Sun all','日・全開放','周日全部');
+def('todayRotNow','오늘','today','本日','今天');
+def('todayOpenNow','오늘 개방','open today','本日開放','今日开放');
+def('todayFarmCount','{n}/{total}명','{n}/{total}','{n}/{total}人','{n}/{total}人');
+def('todayFilterBtn','오늘 파밍 가능','Farmable today','本日ファーム可能','今日可刷取');
+def('todayFilterAria','오늘 파밍 가능한 항목만 모아 보기','Show only what can be farmed today','今日ファームできる項目だけを表示','只显示今天可刷取的项目');
+def('todayFilterEmpty','오늘 파밍 가능한 캐릭터가 없어요. 필터를 끄면 전체 캐릭터를 볼 수 있어요.','No characters can be farmed today. Turn off the filter to see everyone.','今日ファームできるキャラクターがいません。フィルターをオフにすると全員表示されます。','今天没有可刷取的角色。关闭筛选可查看全部角色。');
+def('todayFilterNoPlan','오늘 열리는 파밍 항목이 없어요. 필터를 끄면 전체 파밍 계획을 볼 수 있어요.','Nothing in the plan is open today. Turn off the filter to see the full plan.','今日開放されているファーム項目がありません。フィルターをオフにすると全体計画を表示します。','今天没有开放的刷取项目。关闭筛选可查看完整计划。');
+def('todayFilterNoMat','오늘 파밍 가능한 재료가 없어요. 필터를 끄면 전체 재료를 볼 수 있어요.','No materials are farmable today. Turn off the filter to see all materials.','今日ファームできる素材がありません。フィルターをオフにすると全素材を表示します。','今天没有可刷取的材料。关闭筛选可查看全部材料。');
+def('todayHiddenRows','오늘 닫힌 비경 항목 {n}개는 숨겼어요','{n} closed domain entries hidden today','本日閉鎖の秘境 {n}件を非表示','已隐藏今天关闭的 {n} 个秘境项目');
+def('todayHiddenMats','오늘 닫힌 비경 재료 {n}종은 숨겼어요','{n} closed-domain materials hidden today','本日閉鎖の秘境素材 {n}種を非表示','已隐藏今天关闭的 {n} 种秘境材料');
+def('todayFarmOkTalent','오늘 파밍 가능 · 특성 비경','Farmable today · talent domain','本日ファーム可・天賦秘境','今日可刷取 · 天赋秘境');
+def('todayFarmOkWeapon','오늘 파밍 가능 · 무기 비경','Farmable today · weapon domain','本日ファーム可・武器秘境','今日可刷取 · 武器秘境');
+def('todayFarmOkBoth','오늘 파밍 가능 · 특성·무기 비경','Farmable today · talent & weapon domains','本日ファーム可・天賦・武器秘境','今日可刷取 · 天赋与武器秘境');
+def('todayFarmOff','오늘 비경 닫힘 · 다음 {x}','Domain closed today · next {x}','本日秘境閉鎖・次回 {x}','今日秘境关闭 · 下次 {x}');
+def('todayFarmEvery','오늘 파밍 가능 · 요일 제한 없음','Farmable today · no weekday lock','本日ファーム可・曜日制限なし','今日可刷取 · 无星期限制');
+def('todayMatOk','오늘 가능','Open today','本日可','今日可');
+def('todayMatOff','휴무','Closed','休み','休');
+
+def('backupBtn','내 설정 백업·복원','Back up & restore','設定のバックアップ・復元','备份与恢复设置');
+def('backupTitle','내 설정 백업·복원','Back up & restore my settings','設定のバックアップ・復元','备份与恢复我的设置');
+def('backupLead','서버 저장·로그인 없이 이 기기의 브라우저에만 있는 설정을 JSON 파일이나 백업 코드로 옮길 수 있어요. 비용 0원 · 개인정보 수집 0건.','Move your settings — kept only in this browser, with no server or login — via a JSON file or backup code. Free, and no personal data collected.','サーバー保存・ログインなしで、この端末のブラウザにある設定をJSONファイルやバックアップコードで移せます。費用0円・個人情報の収集なし。','无需服务器或登录，即可用 JSON 文件或备份代码迁移仅保存在本机浏览器中的设置。0 费用，不收集任何个人信息。');
+def('backupExportTitle','내보내기 (백업)','Export (back up)','エクスポート（バックアップ）','导出（备份）');
+def('backupSummary','저장된 항목 {n}개 · 즐겨찾기 {f}개 · 캐릭터 {c}명 · 커스텀 게임 {g}개','{n} saved items · {f} favourites · {c} characters · {g} custom games','保存項目 {n}件・お気に入り {f}件・キャラクター {c}人・マイゲーム {g}件','已保存 {n} 项 · 收藏 {f} 个 · 角色 {c} 名 · 自定义游戏 {g} 个');
+def('backupDownload','JSON 파일로 저장','Save as JSON file','JSONファイルで保存','保存为 JSON 文件');
+def('backupCopy','백업 코드 복사','Copy backup code','バックアップコードをコピー','复制备份代码');
+def('backupCodeLbl','백업 코드 (복사해 두었다가 아래에 붙여넣으세요)','Backup code (copy it and paste it below)','バックアップコード（コピーして下に貼り付け）','备份代码（复制后粘贴到下方）');
+def('backupImportTitle','가져오기 (복원)','Import (restore)','インポート（復元）','导入（恢复）');
+def('backupImportLead','백업 JSON 파일을 고르거나, 백업 코드·JSON을 아래에 붙여넣고 복원을 누르세요.','Pick a backup JSON file, or paste a backup code or JSON below and press restore.','バックアップJSONファイルを選ぶか、コード・JSONを下に貼り付けて復元を押してください。','选择备份 JSON 文件，或在下方粘贴备份代码／JSON 后点击恢复。');
+def('backupFileBtn','JSON 파일 불러오기','Choose JSON file','JSONファイルを選ぶ','选择 JSON 文件');
+def('backupPastePh','여기에 백업 코드(GMB1.…) 또는 JSON을 붙여넣기','Paste backup code (GMB1.…) or JSON here','ここにバックアップコード(GMB1.…)またはJSONを貼り付け','在此粘贴备份代码（GMB1.…）或 JSON');
+def('backupParseBtn','붙여넣은 내용 복원하기','Restore from pasted text','貼り付けた内容を復元','恢复粘贴的内容');
+def('backupPrivacy','백업 파일과 코드는 이 기기에서만 만들어지고 어디에도 전송되지 않아요.','Backup files and codes are created on this device only and are never sent anywhere.','バックアップファイルとコードはこの端末内だけで作られ、どこにも送信されません。','备份文件和代码仅在本机生成，不会发送到任何地方。');
+def('backupConfirmTitle','기존 데이터를 덮어쓸까요?','Overwrite your current data?','現在のデータを上書きしますか？','要覆盖当前数据吗？');
+def('backupConfirmBody','지금 이 기기에 저장된 설정 {old}개 항목이 백업의 {n}개 항목으로 바뀝니다. 즐겨찾기·게임 선택·캐릭터 육성·보유 재료·초보→고수 체크가 모두 바뀌니 필요하면 먼저 백업해 두세요.','The {old} items currently saved on this device will be replaced by the backup’s {n} items. Favourites, game choice, characters, owned materials and mastery checks will all change — back up first if you need them.','この端末に保存中の{old}項目がバックアップの{n}項目に置き換わります。お気に入り・ゲーム選択・キャラ育成・所持素材・初心者→達人チェックがすべて変わります。必要なら先にバックアップしてください。','当前设备上保存的 {old} 项将被备份中的 {n} 项替换。收藏、游戏选择、角色养成、持有材料和新手→高手勾选都会改变，如有需要请先备份。');
+def('backupConfirmOk','복원','Restore','復元','恢复');
+def('backupConfirmAria','복원 확인','Restore confirmation','復元確認','恢复确认');
+def('backupAria','내 설정 백업·복원 창 열기','Open backup & restore','設定のバックアップ・復元を開く','打开备份与恢复设置');
+def('backupDone','복원 완료 ✓ {n}개 항목을 불러왔어요','Restore complete ✓ {n} items loaded','復元完了 ✓ {n}項目を読み込みました','恢复完成 ✓ 已载入 {n} 项');
+def('backupCopied','백업 코드를 복사했어요 ✓','Backup code copied ✓','バックアップコードをコピーしました ✓','已复制备份代码 ✓');
+def('backupCopyFail','복사가 막혔어요. 코드 상자를 길게 눌러 직접 복사해 주세요.','Copy was blocked — press and hold the code box to copy it.','コピーがブロックされました。コード欄を長押ししてコピーしてください。','复制被拦截，请长按代码框手动复制。');
+def('backupSaved','백업 파일을 저장했어요 ✓','Backup file saved ✓','バックアップファイルを保存しました ✓','已保存备份文件 ✓');
+def('backupNoFile','파일을 읽을 수 없어요. 다시 선택해 주세요.','Could not read the file. Please choose it again.','ファイルを読み込めません。もう一度選んでください。','无法读取文件，请重新选择。');
+def('backupErrEmpty','백업 코드나 JSON을 먼저 붙여넣어 주세요.','Paste a backup code or JSON first.','バックアップコードまたはJSONを先に貼り付けてください。','请先粘贴备份代码或 JSON。');
+def('backupErrFormat','백업 코드 형식이 올바르지 않아요. 앞부분의 GMB1. 까지 빠짐없이 붙여넣었는지 확인해 주세요.','This backup code is not valid. Check that the whole code, including GMB1. at the start, was pasted.','バックアップコードの形式が正しくありません。先頭のGMB1.を含めて省略なく貼り付けたか確認してください。','备份代码格式不正确。请确认已完整粘贴，包括开头的 GMB1.。');
+def('backupErrChecksum','백업 코드가 중간에 잘렸거나 바뀐 것 같아요. 전체를 다시 복사해 주세요.','The backup code looks cut off or altered. Please copy the whole code again.','バックアップコードが途中で切れたか変わっているようです。もう一度全体をコピーしてください。','备份代码似乎被截断或改动，请重新复制完整代码。');
+def('backupErrJson','JSON 형식이 올바르지 않아요. 게임 마스터에서 내보낸 백업 파일인지 확인해 주세요.','The JSON is not valid. Check that it is a backup exported from Game Master.','JSONの形式が正しくありません。ゲームマスターから書き出したバックアップか確認してください。','JSON 格式不正确，请确认是从游戏大师导出的备份。');
+def('backupErrApp','게임 마스터의 백업 파일이 아니에요. 다른 파일을 선택해 주세요.','This is not a Game Master backup file. Please choose another file.','ゲームマスターのバックアップファイルではありません。別のファイルを選んでください。','这不是游戏大师的备份文件，请选择其他文件。');
+def('backupErrData','백업 안에 복원할 수 있는 설정이 없어요.','The backup contains no restorable settings.','バックアップに復元できる設定がありません。','备份中没有可恢复的设置。');
+
 var LANG = 'ko';
 function T(key, vars){
   var row = DICT[key];
@@ -1604,7 +1754,7 @@ var LS = null;
 try { LS = window.localStorage; } catch (e) { LS = null; }
 var memoryStore = {};
 var MAX_OWN = 1000000;
-var state = { game:'genshin', tab:'calc', open:{}, picker:{}, mgr:false, confirm:'', msConfirm:false, dirty:false };
+var state = { game:'genshin', tab:'calc', open:{}, picker:{}, mgr:false, confirm:'', msConfirm:false, dirty:false, todayOnly:false, backupOpen:false, backupConfirm:false, backupPending:null, backupPendingCount:0, backupOldCount:0, backupError:'', backupMsg:'', backupCode:'', backupInput:'' };
 function ensureGameState(g){ if (!state.open[g]) state.open[g] = {}; if (typeof state.picker[g] !== 'boolean') state.picker[g] = false; }
 
 function lsGet(k){
@@ -1740,11 +1890,11 @@ function giBossNoteKeys(roster){
   return out;
 }
 function giPlan(roster, opts){
-  var mats = {}, order = [];
+  var mats = {}, order = [], matDays = {};
   function add(name, cat, n){ if (!name || !n || n <= 0) return; if (!mats[name]) { mats[name] = { name:name, cat:cat, need:0 }; order.push(name); } mats[name].need += n; }
   var tSeries = {}, wSeries = {}, wOrder = [], weekly = {}, wOrder2 = [];
-  function addT(book, days, ch){ if (!tSeries[book]) tSeries[book] = { days:days, chars:[] }; if (tSeries[book].chars.indexOf(ch) < 0) tSeries[book].chars.push(ch); }
-  function addW(w, ch){ var key = w.series[0]; if (!wSeries[key]) { wSeries[key] = { series:w.series, days:w.days, fam:w.fam, chars:[] }; wOrder.push(key); } if (wSeries[key].chars.indexOf(ch) < 0) wSeries[key].chars.push(ch); }
+  function addT(book, days, ch){ if (!tSeries[book]) tSeries[book] = { days:days, chars:[] }; if (tSeries[book].chars.indexOf(ch) < 0) tSeries[book].chars.push(ch); matDays['「' + book + '」의 가르침'] = days; matDays['「' + book + '」의 인도'] = days; matDays['「' + book + '」의 철학'] = days; }
+  function addW(w, ch){ var key = w.series[0]; if (!wSeries[key]) { wSeries[key] = { series:w.series, days:w.days, fam:w.fam, chars:[] }; wOrder.push(key); } if (wSeries[key].chars.indexOf(ch) < 0) wSeries[key].chars.push(ch); for (var si = 0; si < w.series.length; si++) matDays[w.series[si]] = w.days; }
   function addWk(name, ch){ if (!weekly[name]) { weekly[name] = { chars:[] }; wOrder2.push(name); } if (weekly[name].chars.indexOf(ch) < 0) weekly[name].chars.push(ch); }
 
   roster.forEach(function(s){
@@ -1840,7 +1990,7 @@ function giPlan(roster, opts){
     if (shMora > 0) { var r2 = Math.ceil(shMora / GI.rate.moraPerRun); rows.push({ kind:'kindLeyMora', title:'모라', subKey:'subLeyMora', runs:r2, cost:r2 * GI.cost.ley, days:null }); }
   }
   var total = 0; rows.forEach(function(r){ total += r.cost; });
-  return { mats:mats, order:order, owned:owned, rows:rows, totalCost:total, weeksNeed:weeksNeed, weeklyNames:wOrder2, noteKeys:giBossNoteKeys(roster) };
+  return { mats:mats, order:order, owned:owned, rows:rows, totalCost:total, weeksNeed:weeksNeed, weeklyNames:wOrder2, noteKeys:giBossNoteKeys(roster), matDays:matDays };
 }
 
 function zzPlan(roster, opts){
@@ -1949,7 +2099,7 @@ function zzPlan(roster, opts){
   }
   var total = 0; rows.forEach(function(r){ total += r.cost; });
   var weeksNeed = Math.ceil(huntRuns / 3);
-  return { mats:mats, order:order, owned:owned, rows:rows, totalCost:total, weeksNeed:weeksNeed, weeklyNames:weekNames, noteKeys:[] };
+  return { mats:mats, order:order, owned:owned, rows:rows, totalCost:total, weeksNeed:weeksNeed, weeklyNames:weekNames, noteKeys:[], matDays:{} };
 }
 
 function nextOpenLabel(days, wd){
@@ -1991,7 +2141,7 @@ function finalize(plan, game, now){
     game:game, dark:dark, wd:wd, cur:cur, daily:daily, cap:cap, math:math,
     groups:groups, shortCount:shortCount, totalCost:total, days:days, fullDays:math.fullDays, mora:mora,
     rows:plan.rows, domains:domains, openCount:openCount, domainCount:domains.length, weeksNeed:plan.weeksNeed || 0,
-    noteKeys:plan.noteKeys || [], owned:plan.owned, mats:plan.mats, order:plan.order,
+    noteKeys:plan.noteKeys || [], owned:plan.owned, mats:plan.mats, order:plan.order, matDays:plan.matDays || {},
     empty: !plan.order.length
   };
 }
@@ -2077,6 +2227,99 @@ function coreOptions(){ var cs = ['A','B','C','D','E','F'], out = []; for (var k
 /* ─────────────────────────────────────────────
    계산 화면 조각
    ───────────────────────────────────────────── */
+/* ─────────────────────────────────────────────
+   오늘의 파밍 (요일 개방 판정 · 상단 한눈에 보기 · 오늘 파밍 가능 필터)
+   ───────────────────────────────────────────── */
+function giGroupIndex(wd){ return wd === 0 ? 0 : (wd <= 3 ? wd : wd - 3); }
+function giRotations(){
+  var books = {}, bOrder = [], weapons = {}, wOrder = [];
+  GI_CHARS.forEach(function(ch){
+    if (!books[ch.book]){ books[ch.book] = { name:ch.book, days:ch.days.slice(), chars:[] }; bOrder.push(ch.book); }
+    if (books[ch.book].chars.indexOf(ch.name) < 0) books[ch.book].chars.push(ch.name);
+    var w = ch.weapon;
+    if (w){
+      if (!weapons[w.fam]){ weapons[w.fam] = { name:w.fam, days:w.days.slice(), chars:[] }; wOrder.push(w.fam); }
+      if (weapons[w.fam].chars.indexOf(ch.name) < 0) weapons[w.fam].chars.push(ch.name);
+    }
+  });
+  return { books:bOrder.map(function(k){ return books[k]; }), weapons:wOrder.map(function(k){ return weapons[k]; }) };
+}
+function nextOpenAny(daysList, wd){
+  for (var k = 1; k <= 7; k++){
+    var d = (wd + k) % 7;
+    if (d === 0) return k === 1 ? T('tomorrowDay', { d:dayLong(0) }) : dayLong(0);
+    for (var i = 0; i < daysList.length; i++){
+      if (daysList[i] && daysList[i].indexOf(d) >= 0) return k === 1 ? T('tomorrowDay', { d:dayLong(d) }) : dayLong(d);
+    }
+  }
+  return dayLong(0);
+}
+function giCharToday(s, wd){
+  var ch = findById(GI_CHARS, s && s.char);
+  if (!ch) return { ok:false, talent:false, weapon:false, next:'' };
+  var t = isOpen(ch.days, wd);
+  var w = s.wOn !== false && !!ch.weapon && isOpen(ch.weapon.days, wd);
+  var ok = t || w;
+  var daysList = [ch.days];
+  if (s.wOn !== false && ch.weapon) daysList.push(ch.weapon.days);
+  return { ok:ok, talent:t, weapon:w, next: ok ? '' : nextOpenAny(daysList, wd) };
+}
+function todayRosterCount(isGI, roster){
+  var wd = currentNow().getDay(), total = 0, n = 0;
+  (roster || []).forEach(function(s){
+    if (!s) return; total++;
+    if (!isGI || giCharToday(s, wd).ok) n++;
+  });
+  return { on:n, total:total };
+}
+function buildGiGlance(wd){
+  var rot = giRotations();
+  var wrap = E('div', { cls:'glance' + (wd === 0 ? ' all' : '') });
+  var head = E('div', { cls:'glance-h' });
+  head.appendChild(E('b', { text:T('todayFarmLbl') }));
+  head.appendChild(E('span', { cls:'badge ' + (wd === 0 ? 'ok' : 'every'), text: wd === 0 ? T('todayFarmAll') : dayFull(wd) + ' · ' + T('todayOpenNow') }));
+  wrap.appendChild(head);
+  function chips(list, lblKey){
+    var open = list.filter(function(x){ return isOpen(x.days, wd); });
+    if (!open.length) return;
+    var row = E('div', { cls:'glance-row' });
+    row.appendChild(E('span', { cls:'glbl', text:T(lblKey) }));
+    var box = E('div', { cls:'gchips' });
+    open.forEach(function(x){
+      var c = E('span', { cls:'gchip2' });
+      c.appendChild(E('b', { text:x.name }));
+      if (x.chars.length) c.appendChild(E('small', { text:' · ' + x.chars.map(N).join(', ') }));
+      box.appendChild(c);
+    });
+    row.appendChild(box);
+    wrap.appendChild(row);
+  }
+  chips(rot.books, 'todayFarmTalentOpen');
+  chips(rot.weapons, 'todayFarmWeaponOpen');
+  var rrow = E('div', { cls:'glance-row' });
+  rrow.appendChild(E('span', { cls:'glbl', text:T('todayFarmRotLbl') }));
+  var rl = E('div', { cls:'rotlist' });
+  var curG = giGroupIndex(wd);
+  [[1,'todayRot1'],[2,'todayRot2'],[3,'todayRot3'],[0,'todayRot0']].forEach(function(g){
+    var on = wd === 0 ? true : curG === g[0];
+    var now = curG === g[0];
+    rl.appendChild(E('span', { cls:'rot' + (on ? ' on' : '') + (now ? ' now' : ''), text:T(g[1]) + (now ? ' · ' + T('todayRotNow') : '') }));
+  });
+  rrow.appendChild(rl);
+  wrap.appendChild(rrow);
+  return wrap;
+}
+function todayFilterBar(isGI, roster){
+  var r = todayRosterCount(isGI, roster);
+  var bar = E('div', { cls:'tfilter' });
+  var b = E('button', { cls:'filterbtn' + (state.todayOnly ? ' on' : ''), attrs:{ type:'button', 'data-act':'today-filter', 'aria-pressed': state.todayOnly ? 'true' : 'false', 'aria-label': T('todayFilterAria'), title: T('todayFilterAria') } });
+  b.appendChild(ico('ic-check'));
+  b.appendChild(E('span', { text:T('todayFilterBtn') }));
+  b.appendChild(E('i', { cls:'fc', text:T('todayFarmCount', { n:r.on, total:r.total }) }));
+  bar.appendChild(b);
+  return bar;
+}
+
 function buildToday(plan, wd, isGI, now){
   var sec = E('section', { cls:'today', attrs:{ 'aria-label':T('todayTag') } });
   var dateStr = now ? (now.getMonth() + 1) + '.' + now.getDate() : '';
@@ -2085,6 +2328,7 @@ function buildToday(plan, wd, isGI, now){
     E('span', { cls:'tdate', text: dateStr + ' · ' + T('dayReset') })
   ]));
   if (isGI){
+    sec.appendChild(buildGiGlance(wd));
     var dom = plan.domains;
     if (dom.length){
       var list = E('div', { cls:'today-list' });
@@ -2126,6 +2370,15 @@ function giSlotNode(s, i, open){
   top.appendChild(E('button', { cls:'mini-btn', text: open ? T('collapseBtn') : T('editBtn'), attrs:{ type:'button', 'data-act':'toggle', 'data-i':String(i) } }));
   top.appendChild(E('button', { cls:'xbtn', attrs:{ type:'button', 'data-act':'rm', 'data-i':String(i), 'aria-label': T('removeAria', { name:N(ch.name) }) } }, [ ico('ic-x') ]));
   art.appendChild(top);
+  var gt = giCharToday(s, currentNow().getDay());
+  var gb = E('div', { cls:'char-today' });
+  if (gt.ok){
+    var gkey = gt.talent && gt.weapon ? 'todayFarmOkBoth' : (gt.talent ? 'todayFarmOkTalent' : 'todayFarmOkWeapon');
+    gb.appendChild(E('span', { cls:'badge ok', text:T(gkey) }));
+  } else {
+    gb.appendChild(E('span', { cls:'badge off', text:T('todayFarmOff', { x:gt.next }) }));
+  }
+  art.appendChild(gb);
   var tSum = s.tal.map(function(p){ return p[1]; }).join('/');
   var sumTxt = 'Lv.' + s.lvCur + ' → ' + s.lvTgt + ' · ' + T('sumTalent') + ' ' + tSum + ' · ' + T('sumWeapon') + ' ' + (s.wOn === false ? T('sumExcluded') : s.wCur + ' → ' + s.wTgt);
   art.appendChild(E('div', { cls:'char-sum' }, [ E('b', { text: sumTxt }) ]));
@@ -2185,6 +2438,7 @@ function zzSlotNode(s, i, open){
   top.appendChild(E('button', { cls:'mini-btn', text: open ? T('collapseBtn') : T('editBtn'), attrs:{ type:'button', 'data-act':'toggle', 'data-i':String(i) } }));
   top.appendChild(E('button', { cls:'xbtn', attrs:{ type:'button', 'data-act':'rm', 'data-i':String(i), 'aria-label': T('removeAria', { name:N(ag.name) }) } }, [ ico('ic-x') ]));
   art.appendChild(top);
+  art.appendChild(E('div', { cls:'char-today' }, [ E('span', { cls:'badge every', text:T('todayFarmEvery') }) ]));
   var ct = s.coreTgt == null ? (s.coreCur || 0) : s.coreTgt;
   var sumTxt = 'Lv.' + s.lvCur + ' → ' + s.lvTgt + ' · ' + T('sumSkills') + ' ' + s.skCur + ' → ' + s.skTgt + ' · ' + T('sumCore') + ' ' + 'ABCDEF'.charAt(s.coreCur || 0) + ' → ' + 'ABCDEF'.charAt(ct) + ' · ' + T('sumEngine') + ' ' + (s.wOn === false ? T('sumExcluded') : s.wCur + ' → ' + s.wTgt);
   art.appendChild(E('div', { cls:'char-sum' }, [ E('b', { text: sumTxt }) ]));
@@ -2237,13 +2491,16 @@ function buildRoster(roster, isGI){
   ensureGameState(g);
   var sec = E('section', { cls:'block', attrs:{ 'aria-label':T('rosterTitle') } });
   sec.appendChild(bh(T('rosterTitle'), T('rosterSub')));
-  var any = false;
+  sec.appendChild(todayFilterBar(isGI, roster));
+  var any = false, anyAll = roster.some(Boolean), wdT = currentNow().getDay();
   roster.forEach(function(s, i){
-    if (!s) return; any = true;
+    if (!s) return;
+    if (state.todayOnly && isGI && !giCharToday(s, wdT).ok) return;
+    any = true;
     var node = isGI ? giSlotNode(s, i, !!state.open[g][i]) : zzSlotNode(s, i, !!state.open[g][i]);
     if (node) sec.appendChild(node);
   });
-  if (!any) sec.appendChild(E('div', { cls:'emptynote', text:T('rosterEmpty') }));
+  if (!any) sec.appendChild(E('div', { cls:'emptynote', text: (anyAll && state.todayOnly) ? T('todayFilterEmpty') : T('rosterEmpty') }));
   var hasFree = roster.some(function(x){ return !x; });
   if (hasFree){
     var addBtn = E('button', { cls:'addbtn', attrs:{ type:'button', 'data-act':'picker' } });
@@ -2348,8 +2605,15 @@ function buildPlanRows(plan, wd, isGI, stamina){
     sec.appendChild(E('div', { cls:'emptynote', text: plan.empty ? T(plan.game === 'custom' ? 'planEmptyCg' : 'planEmpty') : T('planDone') }));
     return sec;
   }
+  var visRows = plan.rows.filter(function(r){ return !(state.todayOnly && r.openToday === false); });
+  var hiddenRows = plan.rows.length - visRows.length;
+  if (!visRows.length){
+    sec.appendChild(E('div', { cls:'emptynote', text:T('todayFilterNoPlan') }));
+    return sec;
+  }
+  if (hiddenRows > 0) sec.appendChild(E('p', { cls:'tfilter-note', text:T('todayHiddenRows', { n:hiddenRows }) }));
   var rows = E('div', { cls:'rows' });
-  plan.rows.forEach(function(r){
+  visRows.forEach(function(r){
     var isDom = r.days !== undefined && r.days !== null;
     var per = r.runs > 0 ? Math.round(r.cost / r.runs) : 20;
     var sub = T('rowSub', { runs:r.runs, per:per, s:stamina, cost:fmt(r.cost) });
@@ -2386,19 +2650,31 @@ function buildMaterials(plan){
     sec.appendChild(E('div', { cls:'emptynote', text:T('matEmpty') }));
     return sec;
   }
+  var wdM = currentNow().getDay(), hiddenMats = 0, shownGroups = 0;
   plan.groups.forEach(function(gr){
+    var mdays = plan.matDays || {};
+    var shown = [];
+    gr.items.forEach(function(it){
+      var d = mdays[it.name];
+      if (state.todayOnly && d && !isOpen(d, wdM)){ hiddenMats++; return; }
+      shown.push(it);
+    });
+    if (state.todayOnly && !shown.length) return;
+    shownGroups++;
     var grp = E('div', { cls:'mgroup' });
     var head = E('h3', { cls:'gh' });
     head.appendChild(ico(CAT_ICON[gr.cat] || 'ic-coin'));
     head.appendChild(E('span', { text:T(CAT_KEY[gr.cat]) }));
-    head.appendChild(E('i', { text:T('kindsUnit', { n:gr.items.length }) }));
+    head.appendChild(E('i', { text:T('kindsUnit', { n:shown.length }) }));
     grp.appendChild(head);
-    gr.items.forEach(function(it){
+    shown.forEach(function(it){
       var headRow = E('div', { cls:'mhead' });
       var mi = E('span', { cls:'mico' });
       mi.appendChild(ico(CAT_ICON[gr.cat] || 'ic-coin'));
       headRow.appendChild(mi);
       headRow.appendChild(E('span', { cls:'mname', text:N(it.name) }));
+      var mdays2 = plan.matDays || {};
+      if (mdays2[it.name]) headRow.appendChild(E('span', { cls:'badge ' + (isOpen(mdays2[it.name], wdM) ? 'ok' : 'off') + ' mini', text: isOpen(mdays2[it.name], wdM) ? T('todayMatOk') : T('todayMatOff') }));
       var nums = E('div', { cls:'mnum' });
       nums.appendChild(E('span', { cls:'need' }, [ T('needLbl'), E('b', { text: fmt(it.need) }) ]));
       var own = E('span', { cls:'own' });
@@ -2411,6 +2687,11 @@ function buildMaterials(plan){
     });
     sec.appendChild(grp);
   });
+  if (!shownGroups){
+    if (state.todayOnly) sec.appendChild(E('div', { cls:'emptynote', text:T('todayFilterNoMat') }));
+    return sec;
+  }
+  if (hiddenMats > 0) sec.appendChild(E('p', { cls:'tfilter-note', text:T('todayHiddenMats', { n:hiddenMats }) }));
   return sec;
 }
 
@@ -2707,6 +2988,9 @@ function render(){
   setText('pageFoot', T('pageFoot'));
   setText('feedbackBtnTxt', T('feedbackBtn'));
   setText('feedbackNote', T('feedbackNote'));
+  setText('backupBtnTxt', T('backupBtn'));
+  var bkBtnEl = document.getElementById('btnBackupOpen');
+  if (bkBtnEl) bkBtnEl.setAttribute('aria-label', T('backupAria'));
   var fbBtn = document.getElementById('btnFeedback');
   if (fbBtn) fbBtn.setAttribute('aria-label', T('feedbackAria'));
   var lb = document.getElementById('langbar');
@@ -2749,6 +3033,9 @@ function render(){
   for (i = 0; i < gbs.length; i++) gbs[i].setAttribute('aria-selected', gbs[i].getAttribute('data-game') === g ? 'true' : 'false');
   var lgs = document.querySelectorAll('[data-lang]');
   for (i = 0; i < lgs.length; i++) lgs[i].setAttribute('aria-pressed', lgs[i].getAttribute('data-lang') === LANG ? 'true' : 'false');
+
+  var mr = document.getElementById('modal-root');
+  if (mr){ clearNode(mr); if (state.backupOpen) mr.appendChild(buildBackupModal()); }
 
   if (state.dirty){ state.dirty = false; saveSnapshot(currentNow()); }
 }
@@ -2907,6 +3194,314 @@ function fallbackCopy(text){
 }
 
 /* ─────────────────────────────────────────────
+   내 설정 백업·복원 (로그인·서버 없음 · 이 기기 localStorage만 · 비용 0원 · 개인정보 0건)
+   · JSON 파일 저장/불러오기, 짧은 백업 코드(GMB1.<hash>.<base64url>) 복사/붙여넣기
+   · 복원은 반드시 자체 인페이지 확인 모달을 거친다 (브라우저 기본 확인·알림 창 미사용)
+   ───────────────────────────────────────────── */
+var BK_APP = 'game-master', BK_VER = 1, BK_PREFIX = 'GMB1.';
+var BK_PATTERNS = [
+  /^hp\.(lang|game|start)$/,
+  /^hp\.cgl$/,
+  /^hp\.cg\.c[1-9][0-9]?$/,
+  /^hp\.fav\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)$/,
+  /^hp\.slot\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)\.[0-3]$/,
+  /^hp\.cur\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)$/,
+  /^hp\.own\.(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)\..{1,80}$/,
+  /^hp\.opt\.[a-z0-9]{1,8}(\.[a-z]{2,8})?$/,
+  /^hp\.used\.[A-Za-z0-9]{1,40}$/,
+  /^hp\.mastery\.i(1[0-8]|[1-9])$/
+];
+function bkKeyOk(k){
+  if (typeof k !== 'string' || k.length > 160) return false;
+  for (var i = 0; i < BK_PATTERNS.length; i++) if (BK_PATTERNS[i].test(k)) return true;
+  return false;
+}
+function bkValOk(k, v){
+  if (typeof v !== 'string' || v.length > 20000) return false;
+  if (k === 'hp.lang') return LANGS.indexOf(v) >= 0;
+  if (k === 'hp.game' || k === 'hp.start') return /^(genshin|hsr|wuwa|zzz|c[1-9][0-9]?)$/.test(v);
+  if (k === 'hp.cgl') return v.length <= 4000;
+  if (/^hp\.cg\./.test(k)) return v.length <= 20000;
+  if (/^hp\.slot\./.test(k)) return v.length <= 2000;
+  if (/^hp\.own\./.test(k)) return /^[0-9]{1,7}$/.test(v);
+  if (/^hp\.cur\./.test(k)) return /^[0-9]{1,6}$/.test(v);
+  if (/^hp\.fav\./.test(k)) return /^[1-9][0-9]?$/.test(v);
+  if (/^hp\.opt\./.test(k)) return v === '0' || v === '1';
+  if (/^hp\.(used|mastery)\./.test(k)) return v === '1';
+  return false;
+}
+function lsKeys(){
+  var out = [];
+  try {
+    if (LS && typeof LS.length === 'number' && typeof LS.key === 'function'){
+      var i, k;
+      for (i = 0; i < LS.length; i++){ k = LS.key(i); if (typeof k === 'string' && out.indexOf(k) < 0) out.push(k); }
+      return out;
+    }
+  } catch (e) {}
+  try { if (LS && typeof LS._dump === 'function') return Object.keys(LS._dump()); } catch (e2) {}
+  return Object.keys(memoryStore);
+}
+function bkCollect(){
+  var data = {}, keys = lsKeys(), count = 0, iso = '';
+  try { iso = currentNow().toISOString(); } catch (e) { iso = ''; }
+  for (var i = 0; i < keys.length && count < 3000; i++){
+    var k = keys[i];
+    if (k === 'hp.q' || !bkKeyOk(k)) continue;
+    var v = lsGet(k);
+    if (v === null || !bkValOk(k, v)) continue;
+    data[k] = v; count++;
+  }
+  return { app:BK_APP, v:BK_VER, exportedAt:iso, data:data };
+}
+function bkSummary(){
+  var keys = lsKeys(), items = 0, fav = 0, chars = 0, cg = 0;
+  for (var i = 0; i < keys.length; i++){
+    var k = keys[i];
+    if (k === 'hp.q' || !bkKeyOk(k)) continue;
+    var v = lsGet(k);
+    if (v === null || !bkValOk(k, v)) continue;
+    items++;
+    if (/^hp\.fav\./.test(k)) fav++;
+    if (/^hp\.slot\./.test(k)){ try { if (JSON.parse(v)) chars++; } catch (e) {} }
+    if (/^hp\.cg\./.test(k)) cg++;
+  }
+  return { items:items, fav:fav, chars:chars, cg:cg };
+}
+var BK_B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function bkUtf8(str){
+  var out = [], i;
+  for (i = 0; i < str.length; i++){
+    var c = str.charCodeAt(i);
+    if (c < 0x80) out.push(c);
+    else if (c < 0x800){ out.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+    else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length){
+      var c2 = str.charCodeAt(++i), cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+      out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+    } else { out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+  }
+  return out;
+}
+function bkFromUtf8(bytes){
+  var s = '', i = 0;
+  while (i < bytes.length){
+    var b = bytes[i++];
+    if (b < 0x80) s += String.fromCharCode(b);
+    else if ((b & 0xE0) === 0xC0){ var b1 = bytes[i++]; if (b1 === undefined) throw new Error('utf8'); s += String.fromCharCode(((b & 31) << 6) | (b1 & 63)); }
+    else if ((b & 0xF0) === 0xE0){ var c1 = bytes[i++], c2 = bytes[i++]; if (c2 === undefined) throw new Error('utf8'); s += String.fromCharCode(((b & 15) << 12) | ((c1 & 63) << 6) | (c2 & 63)); }
+    else if ((b & 0xF8) === 0xF0){
+      var d1 = bytes[i++], d2 = bytes[i++], d3 = bytes[i++];
+      if (d3 === undefined) throw new Error('utf8');
+      var cp = ((b & 7) << 18) | ((d1 & 63) << 12) | ((d2 & 63) << 6) | (d3 & 63);
+      cp -= 0x10000;
+      s += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 1023));
+    } else throw new Error('utf8');
+  }
+  return s;
+}
+function bkB64Enc(bytes){
+  var out = '', i, n;
+  for (i = 0; i + 2 < bytes.length; i += 3){
+    n = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
+    out += BK_B64.charAt((n >> 18) & 63) + BK_B64.charAt((n >> 12) & 63) + BK_B64.charAt((n >> 6) & 63) + BK_B64.charAt(n & 63);
+  }
+  var rem = bytes.length - i;
+  if (rem === 1){ n = bytes[i] << 16; out += BK_B64.charAt((n >> 18) & 63) + BK_B64.charAt((n >> 12) & 63); }
+  else if (rem === 2){ n = (bytes[i] << 16) | (bytes[i + 1] << 8); out += BK_B64.charAt((n >> 18) & 63) + BK_B64.charAt((n >> 12) & 63) + BK_B64.charAt((n >> 6) & 63); }
+  return out;
+}
+function bkB64Dec(str){
+  if (typeof str !== 'string' || !str.length || (str.length % 4) === 1) return null;
+  var out = [], i;
+  for (i = 0; i + 3 < str.length; i += 4){
+    var c0 = BK_B64.indexOf(str.charAt(i)), c1 = BK_B64.indexOf(str.charAt(i + 1)), c2 = BK_B64.indexOf(str.charAt(i + 2)), c3 = BK_B64.indexOf(str.charAt(i + 3));
+    if (c0 < 0 || c1 < 0 || c2 < 0 || c3 < 0) return null;
+    var n = (c0 << 18) | (c1 << 12) | (c2 << 6) | c3;
+    out.push((n >> 16) & 255, (n >> 8) & 255, n & 255);
+  }
+  var rem = str.length - i;
+  if (rem === 2){
+    var d0 = BK_B64.indexOf(str.charAt(i)), d1 = BK_B64.indexOf(str.charAt(i + 1));
+    if (d0 < 0 || d1 < 0) return null;
+    out.push((((d0 << 18) | (d1 << 12)) >> 16) & 255);
+  } else if (rem === 3){
+    var e0 = BK_B64.indexOf(str.charAt(i)), e1 = BK_B64.indexOf(str.charAt(i + 1)), e2 = BK_B64.indexOf(str.charAt(i + 2));
+    if (e0 < 0 || e1 < 0 || e2 < 0) return null;
+    var m = (e0 << 18) | (e1 << 12) | (e2 << 6);
+    out.push((m >> 16) & 255, (m >> 8) & 255);
+  }
+  return out;
+}
+function bkHash(str){
+  var h = 0x811c9dc5;
+  for (var i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+  }
+  var hx = h.toString(16);
+  while (hx.length < 8) hx = '0' + hx;
+  return hx;
+}
+function bkEncode(payload){
+  var json = JSON.stringify(payload || {});
+  return BK_PREFIX + bkHash(json) + '.' + bkB64Enc(bkUtf8(json));
+}
+function bkValidate(obj){
+  if (!isPlainObj(obj)) return { ok:false, err:'backupErrJson' };
+  if (obj.app !== BK_APP || obj.v !== BK_VER) return { ok:false, err:'backupErrApp' };
+  if (!isPlainObj(obj.data)) return { ok:false, err:'backupErrData' };
+  var rawKeys = Object.keys(obj.data);
+  if (rawKeys.length > 3000) return { ok:false, err:'backupErrData' };
+  var clean = {}, n = 0, size = 0, skipped = 0;
+  for (var i = 0; i < rawKeys.length; i++){
+    var k = rawKeys[i], v = obj.data[k];
+    if (!bkKeyOk(k) || !bkValOk(k, v)){ skipped++; continue; }
+    if (size + v.length > 400000) return { ok:false, err:'backupErrData' };
+    clean[k] = v; n++; size += v.length;
+  }
+  if (!n && skipped > 0) return { ok:false, err:'backupErrData' };
+  return { ok:true, payload:{ app:BK_APP, v:BK_VER, exportedAt: typeof obj.exportedAt === 'string' ? obj.exportedAt.slice(0, 40) : '', data:clean }, count:n };
+}
+function bkDecode(text){
+  var s = typeof text === 'string' ? text.trim() : '';
+  if (!s) return { ok:false, err:'backupErrEmpty' };
+  if (s.charAt(0) === '{'){
+    var o = null;
+    try { o = JSON.parse(s); } catch (e) { return { ok:false, err:'backupErrJson' }; }
+    return bkValidate(o);
+  }
+  s = s.replace(/\s+/g, '');
+  if (s.indexOf(BK_PREFIX) !== 0) return { ok:false, err:'backupErrFormat' };
+  var rest = s.slice(BK_PREFIX.length);
+  if (rest.length < 12 || rest.charAt(8) !== '.') return { ok:false, err:'backupErrFormat' };
+  var h = rest.slice(0, 8), body = rest.slice(9);
+  if (!/^[0-9a-f]{8}$/.test(h)) return { ok:false, err:'backupErrFormat' };
+  var bytes = bkB64Dec(body);
+  if (!bytes) return { ok:false, err:'backupErrFormat' };
+  var json = null;
+  try { json = bkFromUtf8(bytes); } catch (e) { return { ok:false, err:'backupErrFormat' }; }
+  if (bkHash(json) !== h) return { ok:false, err:'backupErrChecksum' };
+  var obj = null;
+  try { obj = JSON.parse(json); } catch (e2) { return { ok:false, err:'backupErrJson' }; }
+  return bkValidate(obj);
+}
+function bkApply(payload){
+  var check = bkValidate(payload);
+  if (!check.ok) return { ok:false, applied:0, err:check.err };
+  var data = check.payload.data, keys = lsKeys(), i;
+  for (i = 0; i < keys.length; i++) if (bkKeyOk(keys[i])) lsDel(keys[i]);
+  var n = 0;
+  for (var k in data) if (Object.prototype.hasOwnProperty.call(data, k)){ lsSet(k, data[k]); n++; }
+  lsDel('hp.q');
+  LANG = getLang();
+  state.open = {}; state.picker = {}; state.mgr = false; state.confirm = ''; state.msConfirm = false; state.todayOnly = false;
+  state.backupPending = null; state.backupConfirm = false; state.backupError = '';
+  state.backupMsg = T('backupDone', { n:n }); state.backupCode = '';
+  var startId = lsGet('hp.start'), savedGame = lsGet('hp.game'), favs = favList();
+  if (isValidGame(startId)) state.game = startId;
+  else if (isValidGame(savedGame)) state.game = savedGame;
+  else if (favs.length) state.game = favs[0];
+  else state.game = 'genshin';
+  ensureGameState(state.game);
+  var ids = allGameIds();
+  for (i = 0; i < ids.length; i++) ensureGameState(ids[i]);
+  markDirty();
+  render();
+  return { ok:true, applied:n };
+}
+function bkDownload(){
+  try {
+    if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return false;
+    var blob = new Blob([JSON.stringify(bkCollect(), null, 1)], { type:'application/json' });
+    var url = URL.createObjectURL(blob);
+    var d = currentNow();
+    var pad = function(x){ return (x < 10 ? '0' : '') + x; };
+    var name = 'game-master-backup-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json';
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    try { if (a.click) a.click(); } catch (e) {}
+    document.body.removeChild(a);
+    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e2) {} }, 1500);
+    return true;
+  } catch (e3) { return false; }
+}
+function bkHandleText(text){
+  state.backupInput = typeof text === 'string' ? text : '';
+  var r = bkDecode(state.backupInput);
+  if (!r.ok){ state.backupError = r.err; state.backupConfirm = false; state.backupPending = null; }
+  else { state.backupError = ''; state.backupPending = r.payload; state.backupPendingCount = r.count; state.backupConfirm = true; state.backupMsg = ''; }
+  render();
+}
+function bkReadFile(file){
+  if (!file || typeof FileReader === 'undefined'){ state.backupError = 'backupNoFile'; render(); return; }
+  try {
+    var fr = new FileReader();
+    fr.onload = function(){ bkHandleText(typeof fr.result === 'string' ? fr.result : ''); };
+    fr.onerror = function(){ state.backupError = 'backupNoFile'; render(); };
+    fr.readAsText(file);
+  } catch (e) { state.backupError = 'backupNoFile'; render(); }
+}
+function openBackup(){
+  state.backupOpen = true; state.backupConfirm = false; state.backupPending = null; state.backupError = '';
+  state.backupMsg = ''; state.backupInput = ''; state.backupCode = bkEncode(bkCollect());
+  state.backupOldCount = bkSummary().items;
+  render();
+}
+function closeBackup(){
+  state.backupOpen = false; state.backupConfirm = false; state.backupPending = null; state.backupError = '';
+  render();
+}
+function buildBackupModal(){
+  var ov = E('div', { cls:'bkmodal', attrs:{ 'data-bk-backdrop':'1' } });
+  var sheet = E('div', { cls:'bksheet', attrs:{ role:'dialog', 'aria-modal':'true', 'aria-label':T('backupTitle') } });
+  var head = E('div', { cls:'bkh' });
+  head.appendChild(E('h3', { cls:'bkmodal-t', text:T('backupTitle') }));
+  head.appendChild(E('button', { cls:'xbtn', attrs:{ type:'button', 'data-act2':'backup-close', 'aria-label':T('closeBtn') } }, [ ico('ic-x') ]));
+  sheet.appendChild(head);
+  if (state.backupConfirm && state.backupPending){
+    var cbox = E('div', { cls:'bkconfirm', attrs:{ role:'alertdialog', 'aria-label':T('backupConfirmAria') } });
+    cbox.appendChild(E('h3', { cls:'msmodal-t', text:T('backupConfirmTitle') }));
+    cbox.appendChild(E('p', { cls:'msmodal-b', text:T('backupConfirmBody', { old:state.backupOldCount, n: state.backupPendingCount || Object.keys(state.backupPending.data).length }) }));
+    var acts = E('div', { cls:'msmodal-a' });
+    acts.appendChild(E('button', { cls:'msbtn cancel', text:T('msConfirmCancel'), attrs:{ type:'button', 'data-act2':'backup-cancel' } }));
+    acts.appendChild(E('button', { cls:'msbtn ok', text:T('backupConfirmOk'), attrs:{ type:'button', 'data-act2':'backup-confirm' } }));
+    cbox.appendChild(acts);
+    sheet.appendChild(cbox);
+    ov.appendChild(sheet);
+    return ov;
+  }
+  sheet.appendChild(E('p', { cls:'bklead', text:T('backupLead') }));
+  if (state.backupMsg) sheet.appendChild(E('div', { cls:'bkmsg', attrs:{ role:'status' }, text: state.backupMsg }));
+  var sum = bkSummary();
+  var exp = E('section', { cls:'bksec' });
+  exp.appendChild(E('h4', { text:T('backupExportTitle') }));
+  exp.appendChild(E('p', { cls:'bklead', text:T('backupSummary', { n:sum.items, f:sum.fav, c:sum.chars, g:sum.cg }) }));
+  var brow = E('div', { cls:'bkbtns' });
+  brow.appendChild(E('button', { cls:'chipbtn', text:T('backupDownload'), attrs:{ type:'button', 'data-act2':'backup-download' } }));
+  brow.appendChild(E('button', { cls:'chipbtn', text:T('backupCopy'), attrs:{ type:'button', 'data-act2':'backup-copy' } }));
+  exp.appendChild(brow);
+  exp.appendChild(E('label', { cls:'bklbl', text:T('backupCodeLbl') }));
+  var code = state.backupCode || (state.backupCode = bkEncode(bkCollect()));
+  exp.appendChild(E('textarea', { cls:'bkcode', attrs:{ readonly:'readonly', rows:'3', 'data-bk-code':'1', 'aria-label':T('backupCodeLbl'), spellcheck:'false' }, props:{ value: code } }));
+  sheet.appendChild(exp);
+  var imp = E('section', { cls:'bksec' });
+  imp.appendChild(E('h4', { text:T('backupImportTitle') }));
+  imp.appendChild(E('p', { cls:'bklead', text:T('backupImportLead') }));
+  var flab = E('label', { cls:'bkfile' });
+  flab.appendChild(E('span', { text:T('backupFileBtn') }));
+  flab.appendChild(E('input', { attrs:{ type:'file', accept:'.json,application/json', 'data-bk-file':'1', 'aria-label':T('backupFileBtn') } }));
+  imp.appendChild(flab);
+  imp.appendChild(E('textarea', { cls:'bkpaste', attrs:{ rows:'3', placeholder:T('backupPastePh'), 'data-bk-input':'1', 'aria-label':T('backupPastePh'), spellcheck:'false' }, props:{ value: state.backupInput || '' } }));
+  if (state.backupError) imp.appendChild(E('p', { cls:'bkerr', attrs:{ role:'alert' }, text:T(state.backupError) }));
+  imp.appendChild(E('button', { cls:'chipbtn bkparse', text:T('backupParseBtn'), attrs:{ type:'button', 'data-act2':'backup-parse' } }));
+  sheet.appendChild(imp);
+  sheet.appendChild(E('p', { cls:'bkpriv', text:T('backupPrivacy') }));
+  ov.appendChild(sheet);
+  return ov;
+}
+
+/* ─────────────────────────────────────────────
    이벤트 위임
    ───────────────────────────────────────────── */
 function onClick(e){
@@ -2941,6 +3536,10 @@ function onClick(e){
   }
   if (t.getAttribute && t.getAttribute('data-ms-backdrop') === '1'){
     if (state.msConfirm){ state.msConfirm = false; render(); }
+    return;
+  }
+  if (t.getAttribute && t.getAttribute('data-bk-backdrop') === '1'){
+    if (state.backupOpen){ closeBackup(); }
     return;
   }
   /* html[data-game] 은 테마용 속성이라 게임 칩·리딤 탭 버튼만 게임 전환으로 처리한다 */
@@ -3023,6 +3622,21 @@ function onClick(e){
       if (cgD && miD >= 0 && miD < cgD.m.length){ cgD.m.splice(miD, 1); cgPut(state.game, cgD); }
       render(); return;
     }
+    if (how === 'backup-open'){ openBackup(); return; }
+    if (how === 'backup-close'){ closeBackup(); return; }
+    if (how === 'backup-copy'){
+      var okCopyBk = copyText(state.backupCode || '', null);
+      state.backupMsg = (lastCopyOk && okCopyBk.ok) ? T('backupCopied') : T('backupCopyFail');
+      render(); return;
+    }
+    if (how === 'backup-download'){
+      var okDl = bkDownload();
+      if (okDl) state.backupMsg = T('backupSaved');
+      render(); return;
+    }
+    if (how === 'backup-parse'){ bkHandleText(state.backupInput || ''); return; }
+    if (how === 'backup-cancel'){ state.backupConfirm = false; state.backupPending = null; render(); return; }
+    if (how === 'backup-confirm'){ if (state.backupPending) bkApply(state.backupPending); return; }
     return;
   }
   var actEl = t.closest('[data-act]');
@@ -3036,11 +3650,25 @@ function onClick(e){
   else if (act === 'picker-close'){ state.picker[g] = false; render(); }
   else if (act === 'add'){ addChar(g, actEl.getAttribute('data-id')); }
   else if (act === 'preset'){ applyPreset(g, idx, actEl.getAttribute('data-p')); }
+  else if (act === 'today-filter'){ state.todayOnly = !state.todayOnly; render(); }
+}
+
+function onInput(e){
+  var t = e && e.target; if (!t || !t.getAttribute) return;
+  if (t.getAttribute('data-bk-input') !== null){
+    state.backupInput = String(t.value || '');
+    if (state.backupError) state.backupError = '';
+  }
 }
 
 function onChange(e){
   var t = e && e.target; if (!t || !t.getAttribute) return;
   var g = state.game;
+  if (t.getAttribute('data-bk-file') !== null){
+    var fs = t.files;
+    bkReadFile(fs && fs[0] ? fs[0] : null);
+    return;
+  }
   var cgf = t.getAttribute('data-cgf');
   if (cgf){
     var cgC = cgGet(g); if (!cgC) return;
@@ -3090,6 +3718,7 @@ function init(){
   var savedTab = ssGet('hp.tab'); if (savedTab === 'calc' || savedTab === 'redeem' || savedTab === 'guide' || savedTab === 'mastery') state.tab = savedTab;
   document.addEventListener('click', onClick);
   document.addEventListener('change', onChange);
+  document.addEventListener('input', onInput);
   render();
 }
 
@@ -3528,7 +4157,7 @@ function finalizeAr(plan, def, now){
     math:{ days:days, fullDays:fullDays, daily:daily, cur:cur }, groups:groups, shortCount:shortCount,
     totalCost:total, days:days, fullDays:fullDays, mora:moraNeed, rows:plan.rows,
     domains:[], openCount:0, domainCount:0, weeksNeed:plan.weeksNeed || 0, noteKeys:[],
-    owned:plan.owned, mats:plan.mats, order:plan.order, empty:!plan.order.length };
+    owned:plan.owned, mats:plan.mats, order:plan.order, matDays:{}, empty:!plan.order.length };
 }
 
 /* ── 내 게임 계산 ─────────────────────────────── */
@@ -3567,7 +4196,7 @@ function finalizeCg(plan, cg){
   return { game:'custom', dark:false, wd:new Date().getDay(), cur:0, daily:daily, cap:cg.c,
     math:{ days:days, fullDays:days, daily:daily, cur:0 }, groups:groups, shortCount:shortCount,
     totalCost:total, days:days, fullDays:days, mora:0, rows:plan.rows, domains:[], openCount:0,
-    domainCount:0, weeksNeed:0, noteKeys:[], owned:{}, mats:plan.mats, order:plan.order,
+    domainCount:0, weeksNeed:0, noteKeys:[], owned:{}, mats:plan.mats, order:plan.order, matDays:{},
     empty:!items.length };
 }
 
@@ -3633,6 +4262,7 @@ function buildManager(){
   box.appendChild(E('p', { cls:'mgr-note', text:T('mgrEmpty') }));
   var acts = E('div', { cls:'mgr-actions' });
   acts.appendChild(E('button', { cls:'chipbtn', text:T('customNew'), attrs:{ type:'button', 'data-act2':'cg-new' } }));
+  acts.appendChild(E('button', { cls:'chipbtn', text:T('backupBtn'), attrs:{ type:'button', 'data-act2':'backup-open', 'aria-label':T('backupAria') } }));
   box.appendChild(acts);
   var pres = E('div', { cls:'preset-row' });
   pres.appendChild(E('button', { cls:'chipbtn', text:T('presetBA'), attrs:{ type:'button', 'data-act2':'cg-preset', 'data-id':'ba' } }));
@@ -3680,6 +4310,7 @@ function arSlotNode(def, s, i, open){
   top.appendChild(E('button', { cls:'xbtn', attrs:{ type:'button', 'data-act':'rm', 'data-i':String(i),
     'aria-label': T('removeAria', { name:N(ch.name) }) } }, [ ico('ic-x') ]));
   art.appendChild(top);
+  art.appendChild(E('div', { cls:'char-today' }, [ E('span', { cls:'badge every', text:T('todayFarmEvery') }) ]));
   var wName = def.id === 'hsr' ? T('lcName') : T('sigWeapon');
   var sumTxt = 'Lv.' + s.lvCur + ' → ' + s.lvTgt + ' · ' + T(def.id === 'hsr' ? 'sumTrace' : 'sumForte') + ' ' + s.skCur + ' → ' + s.skTgt + ' · ' + wName + ' ' + (s.wOn === false ? T('sumExcluded') : '1 → ' + (def.id === 'hsr' ? 80 : 90));
   art.appendChild(E('div', { cls:'char-sum' }, [ E('b', { text:sumTxt }) ]));
@@ -3719,6 +4350,7 @@ function buildArRoster(def, roster){
   ensureGameState(def.id);
   var sec = E('section', { cls:'block', attrs:{ 'aria-label':T('rosterTitle') } });
   sec.appendChild(bh(T('rosterTitle'), T('rosterSub')));
+  sec.appendChild(todayFilterBar(false, roster));
   var any = false;
   roster.forEach(function(s, i){
     if (!s) return;
@@ -4149,7 +4781,10 @@ window.HP = {
   MS_ITEMS: MS_ITEMS, MS_STAGE_DEFS: MS_STAGE_DEFS, MS_GRADES: MS_GRADES, MS_GENRES: MS_GENRES, MS_TOTAL_XP: MS_TOTAL_XP,
   msState: msState, getMastery: getMastery, setMastery: setMastery, msReset: msReset, msItemById: msItemById, buildMasteryView: buildMasteryView, msBar: msBar,
   get lastCopied(){ return lastCopied; },
-  get lastCopyOk(){ return lastCopyOk; }
+  get lastCopyOk(){ return lastCopyOk; },
+  giGroupIndex: giGroupIndex, giRotations: giRotations, giCharToday: giCharToday, nextOpenAny: nextOpenAny, todayRosterCount: todayRosterCount,
+  bkCollect: bkCollect, bkSummary: bkSummary, bkEncode: bkEncode, bkDecode: bkDecode, bkApply: bkApply, bkHandleText: bkHandleText, bkDownload: bkDownload,
+  openBackup: openBackup, closeBackup: closeBackup, buildBackupModal: buildBackupModal
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
