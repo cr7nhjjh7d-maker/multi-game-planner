@@ -2,7 +2,15 @@
 <html lang="ko" data-game="genshin" data-wide>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self';">
+<!--PWA-HEAD-START-->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="application-name" content="게임 마스터">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="게임 마스터">
+<!--PWA-HEAD-END-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
 <meta name="description" content="원신 7.3 · 붕괴: 스타레일 · 명조 · 젠레스 존 제로 3.4 육성 재료 총합, 스태미나 파밍 일수, 오늘 요일 비경, 유효 리딤코드를 모바일에서 한눈에 계산하는 비공식 팬 도구. 어떤 게임이든 직접 추가해 재료·스태미나로 일수를 계산할 수 있어요.">
@@ -848,12 +856,6 @@ html[data-theme="light"] .msmodal,html[data-theme="light"] .bkmodal{ background:
 .aiflow-kw{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.5}
 
 </style>
-
-
-
-
-
-
 <!--PU-HEAD-->
 <style id="pu-css">
 /* ============================================================
@@ -874,6 +876,19 @@ html[data-pu-theme="light"]{
   --pu-barline:rgba(15,23,35,.10);
   --pu-chip:#FBFCFE;
   --pu-shadow:0 -18px 48px -18px rgba(15,23,35,.28);
+}
+html[data-pu-theme="sepia"]{
+  --pu-surface:#FBF3DF;
+  --pu-surface2:#EFE2C4;
+  --pu-ink:#33261A;
+  --pu-ink2:#5B4932;
+  --pu-muted:#7C6A50;
+  --pu-line:rgba(60,40,15,.16);
+  --pu-line2:rgba(60,40,15,.28);
+  --pu-bar:rgba(251,243,223,.94);
+  --pu-barline:rgba(60,40,15,.12);
+  --pu-chip:#F6ECD2;
+  --pu-shadow:0 -18px 48px -18px rgba(60,40,15,.28);
 }
 html[data-pu-theme="dark"], html[data-pu]:not([data-pu-theme]){
   --pu-surface:#171C26;
@@ -5042,6 +5057,14 @@ function init(){
   document.addEventListener('input', onInput);
   if (window.addEventListener) window.addEventListener('scroll', onTopScroll, { passive:true });
   render();
+  /* PWA(공개 웹만): manifest 링크가 있는 빌드에서만 서비스워커를 등록한다. 미니·파일 열기·미지원 환경은 건너뜀. */
+  try {
+    if (typeof navigator !== 'undefined' && navigator.serviceWorker && document.querySelector('link[rel="manifest"]')) {
+      if (typeof location !== 'undefined' && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      }
+    }
+  } catch (e) {}
 }
 
 /* ═════════════════════════════════════════════
@@ -7389,12 +7412,6 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 })();
 
 </script>
-
-
-
-
-
-
 <!--PU-BODY-->
 <script id="pu-js">
 window.PU_CFG={"app": "mgp", "hide": ["#btnTheme", ".langbar"], "bar": "nav", "navSel": "nav.tabbar", "note": {"ko": "비공식 팬 도구입니다(각 게임사 공식 서비스와 무관하며, 상표권은 각 권리사에 귀속). 게임 패치에 따라 내용이 달라질 수 있습니다.", "en": "An unofficial fan tool (not affiliated with any game company's official service; trademarks belong to their respective owners). Content may change with game patches.", "ja": "非公式のファンツールです（各ゲーム会社の公式サービスとは無関係で、商標権は各権利者に帰属します）。ゲームのパッチにより内容が変わる場合があります。", "zh": "非官方粉丝工具（与各游戏公司官方服务无关，商标权归各权利人所有）。内容可能随游戏更新而变化。"}, "css": "html[data-pu] .tabbar .tb-in{grid-template-columns:repeat(6,1fr) !important}html[data-pu] .tabbar button{font-size:10px;letter-spacing:-.045em;padding-left:2px;padding-right:2px}html[data-pu] .tabbar button>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}html[data-pu] .btn-top{bottom:calc(116px + env(safe-area-inset-bottom))}"};
@@ -7417,22 +7434,22 @@ window.PU_CFG={"app": "mgp", "hide": ["#btnTheme", ".langbar"], "bar": "nav", "n
   /* ---------- 문구 ---------- */
   var TX = {
     ko: { bar: '화면 설정', barShort: '설정', title: '화면 설정', close: '닫기', top: '맨 위로', list: '목록', copied: '복사했어요', copyHint: '이 기기에서는 자동 복사가 막혀 있어요. 아래 글자를 길게 눌러 복사해 주세요.', copySel: '전체 선택', copyTitle: '복사할 내용',
-      theme: '테마', light: '라이트', dark: '다크',
+      theme: '테마', light: '라이트', dark: '다크', sep: '세피아',
       font: '글자 크기', fsm: '작게', fmd: '보통', flg: '크게',
       dens: '화면 여백', dt: '촘촘', dn: '보통', dl: '여유',
       lang: '언어', note: '설정은 이 기기에 저장되어 다음에도 그대로 적용됩니다.' },
     en: { bar: 'Display', barShort: 'Display', title: 'Display settings', close: 'Close', top: 'Back to top', list: 'List', copied: 'Copied', copyHint: 'Automatic copy is blocked on this device. Press and hold the text below to copy it.', copySel: 'Select all', copyTitle: 'Text to copy',
-      theme: 'Theme', light: 'Light', dark: 'Dark',
+      theme: 'Theme', light: 'Light', dark: 'Dark', sep: 'Sepia',
       font: 'Text size', fsm: 'Small', fmd: 'Default', flg: 'Large',
       dens: 'Spacing', dt: 'Tight', dn: 'Default', dl: 'Roomy',
       lang: 'Language', note: 'Saved on this device and applied next time too.' },
     ja: { bar: '画面設定', barShort: '設定', title: '画面設定', close: '閉じる', top: 'ページ上部へ', list: '一覧', copied: 'コピーしました', copyHint: 'この端末では自動コピーが使えません。下の文字を長押ししてコピーしてください。', copySel: 'すべて選択', copyTitle: 'コピーする内容',
-      theme: 'テーマ', light: 'ライト', dark: 'ダーク',
+      theme: 'テーマ', light: 'ライト', dark: 'ダーク', sep: 'セピア',
       font: '文字サイズ', fsm: '小', fmd: '標準', flg: '大',
       dens: '余白', dt: '詰める', dn: '標準', dl: 'ゆったり',
       lang: '言語', note: '設定はこの端末に保存され、次回も適用されます。' },
     zh: { bar: '屏幕设置', barShort: '设置', title: '屏幕设置', close: '关闭', top: '回到顶部', list: '列表', copied: '已复制', copyHint: '此设备无法自动复制，请长按下方文字复制。', copySel: '全选', copyTitle: '要复制的内容',
-      theme: '主题', light: '浅色', dark: '深色',
+      theme: '主题', light: '浅色', dark: '深色', sep: '复古米色',
       font: '字号', fsm: '小', fmd: '标准', flg: '大',
       dens: '行距', dt: '紧凑', dn: '标准', dl: '宽松',
       lang: '语言', note: '设置保存在本机，下次打开同样适用。' }
@@ -7728,7 +7745,9 @@ window.PU_CFG={"app": "mgp", "hide": ["#btnTheme", ".langbar"], "bar": "nav", "n
     hd.appendChild(ttl); hd.appendChild(x);
     var body = el('div', 'pu-body'); body.id = 'puBody';
 
-    body.appendChild(group('theme', [['light', 'light'], ['dark', 'dark']], 'theme', false));
+    var themeItems = [['light', 'light'], ['dark', 'dark']];
+    if (CFG.sepia) themeItems.push(['sepia', 'sep']);
+    body.appendChild(group('theme', themeItems, 'theme', false));
     body.appendChild(group('font', [['sm', 'fsm'], ['md', 'fmd'], ['lg', 'flg']], 'font', true));
     body.appendChild(group('dens', [['tight', 'dt'], ['normal', 'dn'], ['loose', 'dl']], 'dens', false));
     if (LANGS.length > 1) {
@@ -7824,7 +7843,8 @@ window.PU_CFG={"app": "mgp", "hide": ["#btnTheme", ".langbar"], "bar": "nav", "n
   }
 
   function syncThemeAttr() {
-    var t = themeNow() === 'dark' ? 'dark' : 'light';
+    var raw = themeNow();
+    var t = raw === 'dark' ? 'dark' : (raw === 'sepia' && CFG.sepia ? 'sepia' : 'light');
     D.documentElement.setAttribute('data-pu-theme', t);
     return t;
   }
@@ -7847,7 +7867,7 @@ window.PU_CFG={"app": "mgp", "hide": ["#btnTheme", ".langbar"], "bar": "nav", "n
     var hDens = D.getElementById('puH_dens'); if (hDens) hDens.textContent = t('dens');
     var hLang = D.getElementById('puLangH'); if (hLang) hLang.textContent = t('lang');
     var note = D.getElementById('puNote'); if (note) note.textContent = t('note');
-    var k = { theme: ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
+    var k = { theme: CFG.sepia ? ['light', 'dark', 'sep'] : ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
     for (var g in k) {
       var seg = D.getElementById('puSeg_' + g);
       if (!seg) continue;
@@ -8263,8 +8283,6 @@ window.PU_CFG={"app": "mgp", "hide": ["#btnTheme", ".langbar"], "bar": "nav", "n
 })();
 
 </script>
-
-
 
 <!--VOICE-START-->
 <style id="vbStyle">
@@ -8890,6 +8908,162 @@ window.PU_CFG={"app": "mgp", "hide": ["#btnTheme", ".langbar"], "bar": "nav", "n
         en: ['result', 'copy result', 'docs', 'guide', 'reset all'],
         ja: ['結果', '結果をコピー', '書類', '案内', '全リセット'],
         zh: ['结果', '复制结果', '材料', '指南', '全部重置']
+      }
+    },
+    'parttime-pay-checker': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['시급', '임금', 'wage', 'hourly', '時給', '时薪'], sel: '#f_wage' },
+        { w: ['하루', '1일', '일일', 'daily', 'perday', 'per day', '一日', '每天', '每日'], sel: '#f_daily' },
+        { w: ['주근무일', '근무일수', '주일수', 'days', 'daysaweek', '週日数', '每周天数'], sel: '#f_days' },
+        { w: ['연장근로', '연장', '초과근로', 'overtime', '残業', '加班'], sel: '#f_ot' },
+        { w: ['야간', 'night', '夜間', '夜间'], sel: '#f_night' },
+        { w: ['휴일근로', '휴일', 'holidaywork', '休日勤務', '休日工作', '节假日'], sel: '#f_holw' },
+        { w: ['식대', 'meal', '食事代', '餐费'], sel: '#f_meal' },
+        { w: ['기타수당', '수당', 'allowance', '手当', '津贴'], sel: '#f_other' },
+        { w: ['소득세', '세금', 'incometax', '所得税', '税金'], sel: '#f_tax' }
+      ],
+      syn: [
+        { w: ['계산', '급여계산', 'calc', 'calculate', '計算', '计算'], sel: '.tab[data-tab="calc"]' },
+        { w: ['비교', 'compare', '比較', '比较'], sel: '.tab[data-tab="compare"]' },
+        { w: ['확인', '체크', '체크리스트', 'check', 'checklist', '確認', 'チェック', '清单', '确认'], sel: '.tab[data-tab="check"]' },
+        { w: ['기준', '안내', 'guide', 'reference', '基準', '案内', '标准', '指南'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['결과 확인하기', '비교', '체크리스트', '기준', '시급 10320', '전체 초기화'],
+        en: ['see result', 'compare', 'checklist', 'guide', 'wage 10320', 'reset all'],
+        ja: ['結果を見る', '比較', 'チェックリスト', '基準', '時給 10320', '全リセット'],
+        zh: ['查看结果', '比较', '清单', '标准', '时薪 10320', '全部重置']
+      }
+    },
+    'moveout-deposit-guard': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['거주기간', '거주개월', '개월', 'months', 'month', '居住期間', '居住月数', '月数'], sel: '#f_months' },
+        { w: ['보증금', 'deposit', '敷金', '保証金', '押金'], sel: '#f_deposit' },
+        { w: ['미반환', '보류금액', '공제금액', 'blocked', 'withheld', '未返還', '未返还', '控除額'], sel: '#f_blocked' },
+        { w: ['지연일수', '지연일', '연체일', 'overduedays', 'overdue', '延滞日数', '逾期天数'], sel: '#f_overdueDays' },
+        { w: ['장기수선충당금', '장기수선', '충당금', 'reserve', '積立金', '长期修缮基金', '修繕積立金'], sel: '#f_reserveMonthly' },
+        { w: ['관리비', 'mgmt', 'maintenance', '管理費', '物业费'], sel: '#f_mgmt' }
+      ],
+      syn: [
+        { w: ['추가정산', '공과금', '장기수선', '지연이자', 'extra', 'utilities', '公共料金', '公用事业费', '附加结算'], sel: '.tab[data-tab="extra"]' },
+        { w: ['정산화면', '원상복구', '계산', 'calc', 'settlement', '精算', '原状回復', '结算', '原状恢复'], sel: '.tab[data-tab="calc"]' },
+        { w: ['대응', '내용증명', '메시지', '증거', '체크리스트', 'act', 'respond', 'certmail', 'message', '対応', '内容証明', '应对', '催告函'], sel: '.tab[data-tab="act"]' },
+        { w: ['기준', '안내', '공식', 'guide', 'reference', '基準', '指南'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['정산 결과 보기', '추가 정산', '내용증명', '기준', '보증금 10000000', '전체 초기화'],
+        en: ['see result', 'extras', 'certified letter', 'basics', 'deposit 10000000', 'reset all'],
+        ja: ['精算結果を見る', '追加精算', '内容証明', '基準', '保証金 10000000', '全リセット'],
+        zh: ['查看结算结果', '附加结算', '催告函', '基准', '押金 10000000', '全部重置']
+      }
+    },
+    'onnuri-localpay-calc': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['전통시장', 'traditionalmarket', '市場', '伝統市場', '传统市场'], sel: '#f_spend_trad' },
+        { w: ['골목', '동네가게', 'alley', '路地', '小巷', '社区店'], sel: '#f_spend_alley' },
+        { w: ['외식', '음식점', 'dining', '外食', '餐饮'], sel: '#f_spend_food' },
+        { w: ['대형마트', '마트', '온라인', 'mart', 'hypermarket', '大型超市', '超市'], sel: '#f_spend_mart' },
+        { w: ['대중교통', '교통비', 'transit', '公共交通', '交通费'], sel: '#f_spend_transit' },
+        { w: ['온누리한도', '온누리 한도', '온누리 구매한도', 'onnurilimit', 'onnuri limit', 'オンヌリ上限', 'Onnuri限额'], sel: '#f_onnuri_limit' },
+        { w: ['지역화폐한도', '지역화폐 한도', '지역한도', 'locallimit', 'local limit', '地方券限额', '地方商品券限额', '地域券上限'], sel: '#f_local_limit' },
+        { w: ['지역화폐할인율', '지역화폐 할인율', '할인율', 'localrate', 'discount rate', '割引率', '地域券割引', '地方券优惠', '优惠率'], sel: '#f_local_rate' },
+        { w: ['체크피킹', '체크카드', 'checkpick', 'debit rate', 'チェック還元', '借记卡回馈'], sel: '#f_check_pick' },
+        { w: ['신용피킹', '신용카드', 'creditpick', 'credit rate', 'クレジット還元', '信用卡回馈'], sel: '#f_credit_pick' },
+        { w: ['총급여', '급여', 'salary', 'gross', '総給与', '总工资'], sel: '#f_salary' },
+        { w: ['그밖의', '기타카드', 'otherannual', 'other card', 'その他カード', '其他卡片'], sel: '#f_other_annual' }
+      ],
+      syn: [
+        { w: ['계산', 'calc', 'calculate', '計算', '计算'], sel: '.tab[data-tab="calc"]' },
+        { w: ['배분', '분배', '월배분', 'split', 'allocation', '配分', '分配'], sel: '.tab[data-tab="split"]' },
+        { w: ['체크리스트', '체크', 'checklist', 'check', 'チェック', '清单', '检查'], sel: '.tab[data-tab="check"]' },
+        { w: ['기준', '안내', 'guide', 'reference', '基準', '指南'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['배분', '체크리스트', '기준', '전통시장 300000', '총급여 40000000', '전체 초기화'],
+        en: ['split', 'checklist', 'reference', 'traditional market 300000', 'salary 40000000', 'reset all'],
+        ja: ['配分', 'チェックリスト', '基準', '伝統市場 300000', '総給与 40000000', '全リセット'],
+        zh: ['分配', '清单', '基准', '传统市场 300000', '总工资 40000000', '全部重置']
+      }
+    },
+    'utility-bill-checker': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['가스단가', '가스요금단가', 'gasrate', 'ガス単価', '燃气单价'], sel: '#f_gas_rate' },
+        { w: ['수도단가', '수도요금단가', 'waterrate', '水道単価', '水价'], sel: '#f_water_rate' },
+        { w: ['전월사용량', '전월', '지난달', 'previousmonth', 'prevmonth', '前月', '上月'], sel: '#f_elec_prev' },
+        { w: ['전년동월', '전년', '작년', 'lastyear', 'yoy', '前年同月', '前年', '去年同月'], sel: '#f_elec_yoy' },
+        { w: ['전기사용량', '전기사용', '전기요금', '전기', 'electricity', 'electric', 'kwh', '電気', '电费', '用电'], sel: '#f_elec_kwh' },
+        { w: ['가스사용량', '도시가스', '가스', 'gas', 'ガス', '燃气'], sel: '#f_gas_m3' },
+        { w: ['수도사용량', '수도', '물', 'water', '水道', '自来水', '水费'], sel: '#f_water_m3' },
+        { w: ['난방사용량', '지역난방', '난방', 'heating', 'heat', '暖房', '采暖'], sel: '#f_heat_mcal' },
+        { w: ['관리비', 'mgmt', 'maintenance', 'managementfee', '管理費', '物业费'], sel: '#f_mgmt_bill' },
+        { w: ['절감률', '목표절감률', 'cut', 'savepct', '削減率', '节约率'], sel: '#f_cut_pct' },
+        { w: ['면적', '평수', 'area', 'size', '面積', '面积', '坪数'], sel: '#f_area' }
+      ],
+      syn: [
+        { w: ['진단', '점검', '이상징후', 'diag', 'diagnose', 'checkup', '診断', '诊断'], sel: '.tab[data-tab="diag"]' },
+        { w: ['절약', '시뮬', '시뮬레이터', '캐시백', '절약계산', 'save', 'saving', 'simulator', 'cashback', '節約', 'シミュレーター', '节省', '节能', '返现'], sel: '.tab[data-tab="save"]' },
+        { w: ['체크리스트', '체크', '문의문구', 'checklist', 'check', 'draft', 'チェックリスト', 'チェック', '清单', '检查'], sel: '.tab[data-tab="check"]' },
+        { w: ['기준', '안내', '공식링크', 'guide', 'reference', 'links', '基準', '指南', '标准'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['절약', '체크리스트', '기준', '전기 320', '관리비 120000', '전체 초기화'],
+        en: ['saving', 'checklist', 'reference', 'electricity 320', 'maintenance fee 120000', 'reset all'],
+        ja: ['節約', 'チェックリスト', '基準', '電気 320', '管理費 120000', '全リセット'],
+        zh: ['节省', '清单', '基准', '用电 320', '物业费 120000', '全部重置']
+      }
+    },
+    'insurance-hike-guard': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['전환보험료', '오세대보험료', '5세대보험료', '5세대', 'switchpremium', '5thpremium', '転換保険料', '转换保费'], sel: '#f_switch_prem' },
+        { w: ['자동차보험료', '자동차보험', '차보험료', '연보험료', 'carpremium', 'carinsurance', '自動車保険料', '车险保费'], sel: '#f_a_prem' },
+        { w: ['월보험료', '실손보험료', '보험료', 'premium', 'monthlypremium', '保険料', '保费'], sel: '#f_prem' },
+        { w: ['비급여', '비급여청구', '비급여보험금', 'noncovered', 'noncoveredclaim', '非給付', '自费', '非医保'], sel: '#f_noncov' },
+        { w: ['주행거리', '연간주행거리', '마일리지', 'mileage', '走行距離', '行驶距离'], sel: '#f_a_km' }
+      ],
+      syn: [
+        { w: ['실손', '실손진단', '진단', 'diag', 'health', '診断', '医疗险', '实损'], sel: '.tab[data-tab="diag"]' },
+        { w: ['자동차', '자동차보험', '차보험', 'auto', 'car', '自動車', '车险'], sel: '.tab[data-tab="auto"]' },
+        { w: ['체크', '체크리스트', '대응', 'check', 'checklist', 'チェック', '清单', '检查'], sel: '.tab[data-tab="check"]' },
+        { w: ['기준', '안내', '공식', 'guide', 'reference', '基準', '指南', '标准'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['자동차', '체크리스트', '기준', '월보험료 40000', '비급여 120만', '전체 초기화'],
+        en: ['car insurance', 'checklist', 'reference', 'premium 40000', 'non-covered 1.2 million', 'reset all'],
+        ja: ['自動車', 'チェックリスト', '基準', '保険料 40000', '非給付 120万', '全リセット'],
+        zh: ['车险', '清单', '标准', '保费 40000', '自费 120万', '全部重置']
+      }
+    },
+    'policy-2027-checkmap': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['실손보험료', '실손', '보험료', 'silson', 'healthpremium', '医療保険料', '実損保険料', '实损保费'], sel: '#f_sil' },
+        { w: ['대중교통비', '교통비', '대중교통', 'transit', 'transport', '公共交通', '交通费'], sel: '#f_transit' },
+        { w: ['온누리상품권', '온누리', 'onnuri', 'オンヌリ', 'Onnuri'], sel: '#f_onnuri' },
+        { w: ['월세', 'rent', '家賃', '房租'], sel: '#f_rent' },
+        { w: ['월소득', '소득', '월급', 'income', 'salary', 'monthlypay', '月収', '収入', '月收入', '收入'], sel: '#f_income' }
+      ],
+      syn: [
+        { w: ['진단', '내상황', '체크맵', 'diag', 'mycheck', 'mych', '診断', '诊断'], sel: '.tab[data-tab="diag"]' },
+        { w: ['도구', '연결도구', 'tools', 'tool', 'ツール', '工具'], sel: '.tab[data-tab="tools"]' },
+        { w: ['일정', '체크리스트', 'plan', 'dates', 'checklist', '日程', '清单'], sel: '.tab[data-tab="plan"]' },
+        { w: ['기준', '공식', 'guide', 'official', '基準', '公式', '基准', '官方'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['도구', '일정', '기준', '월소득 3000000', '월세 600000', '대중교통비 1500000', '전체 초기화'],
+        en: ['tools', 'dates', 'reference', 'income 3000000', 'rent 600000', 'transit 1500000', 'reset all'],
+        ja: ['ツール', '日程', '基準', '月収 3000000', '家賃 600000', '公共交通 1500000', '全リセット'],
+        zh: ['工具', '日程', '基准', '月收入 3000000', '房租 600000', '公共交通 1500000', '全部重置']
       }
     },
     'used-trade-guard': {
